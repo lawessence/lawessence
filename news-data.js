@@ -3,7 +3,7 @@ const LEGAL_NEWS_2026 = [
     id: "sc-wellbeing",
     year: "2026",
     category: "Supreme Court",
-    date: "November 2026",
+    date: "December 2026",
     title: "Framework for Institutional Mental Health Safeguards Under Article 142",
     summary: "Key guidelines issued by the Supreme Court under Article 142 for higher education campuses.",
     image: "https://unsplash.com",
