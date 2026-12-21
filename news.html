@@ -3,24 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 Legal Updates | Law Essence</title>
+  <title>Latest Legal News | Law Essence</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .page-heading {
+    .news-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .news-header-row h1 {
       font-family: 'Oswald', sans-serif;
-      text-align: center;
       font-size: 2rem;
       text-decoration: underline;
       text-decoration-color: #7a1c1c;
       text-underline-offset: 6px;
-      margin-bottom: 24px;
       text-transform: uppercase;
+      margin: 0;
     }
-    .sub-cat {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.4rem;
-      margin: 28px 0 18px;
+    .filter-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8f9fa;
+      border: 1.5px solid #222222;
+      padding: 8px 14px;
+      border-radius: 5px;
+    }
+    .filter-control label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #111111;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .filter-control select {
+      border: 1px solid #7a1c1c;
+      background: #ffffff;
+      color: #7a1c1c;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      outline: none;
+    }
+    .filter-status {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin: 18px 0 22px;
+      font-weight: 500;
+    }
+    @media (max-width: 650px) {
+      .news-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .filter-control {
+        width: 100%;
+        justify-content: space-between;
+      }
     }
   </style>
 </head>
@@ -47,14 +91,25 @@
   </nav>
 
   <main class="container">
-    <h1 class="page-heading">2026 LEGAL UPDATES</h1>
+    <!-- Title Left + Filter Dropdown Top Right -->
+    <div class="news-header-row">
+      <h1 id="newsPageTitle">LATEST NEWS (TOP 50)</h1>
+      <div class="filter-control">
+        <label for="newsFilterSelect">Filter:</label>
+        <select id="newsFilterSelect">
+          <option value="latest" selected>Latest News (Top 50)</option>
+          <option value="2026">All 2026 News (July 2026 Onward)</option>
+          <option value="2027">All 2027 News &amp; Templates</option>
+        </select>
+      </div>
+    </div>
+
     <hr class="section-line" style="width:100%;" />
 
-    <h2 class="sub-cat">2026 NEWS &amp; DEVELOPMENTS :</h2>
-    <div id="newsList2026"></div>
+    <p class="filter-status" id="filterStatus"></p>
 
-    <h2 class="sub-cat">ARCHIVES :</h2>
-    <a href="updates.html" class="bar-btn">VIEW ALL OFFICIAL NOTICES (PDF) &amp; HIDDEN UPDATES ARCHIVE &rarr;</a>
+    <!-- Unified Chronological Feed (Newest Top -> Oldest Bottom) -->
+    <div id="unifiedNewsFeed"></div>
   </main>
 
   <footer>
@@ -71,14 +126,50 @@
   <script src="news-data.js"></script>
   <script src="search.js"></script>
   <script>
-    const newsList = document.getElementById("newsList2026");
-    if (newsList && typeof LEGAL_NEWS_2026 !== "undefined") {
-      newsList.innerHTML = LEGAL_NEWS_2026.map((item, idx) => `
-        <a href="article.html?id=${item.id}" class="bar-btn">
-          ${idx + 1}. [${item.category}] ${item.title} — ${item.date} &rarr;
-        </a>
-      `).join("");
+    const feed = document.getElementById("unifiedNewsFeed");
+    const statusText = document.getElementById("filterStatus");
+    const pageTitle = document.getElementById("newsPageTitle");
+    const filterSelect = document.getElementById("newsFilterSelect");
+
+    function renderNews(filterType) {
+      if (typeof ALL_LEGAL_NEWS === "undefined") return;
+
+      // Include all news from July 2026 onward, sorted strictly newest top -> oldest bottom
+      let items = ALL_LEGAL_NEWS
+        .filter(item => item.postedDate >= "2026-07-01")
+        .sort((a, b) => new Date(b.postedDate) - new Date(a.postedDate));
+
+      if (filterType === "latest") {
+        items = items.slice(0, 50);
+        pageTitle.textContent = "LATEST NEWS (TOP 50)";
+        statusText.textContent = `Showing Top ${items.length} Latest Legal Updates (Newest at Top to Oldest at Bottom)`;
+      } else if (filterType === "2026") {
+        items = items.filter(item => item.year === "2026");
+        pageTitle.textContent = "ALL 2026 LEGAL NEWS";
+        statusText.textContent = `Showing All ${items.length} Updates Uploaded in 2026 (July 2026 Onward, Newest First)`;
+      } else if (filterType === "2027") {
+        items = items.filter(item => item.year === "2027");
+        pageTitle.textContent = "ALL 2027 NEWS & TEMPLATES";
+        statusText.textContent = items.length
+          ? `Showing All ${items.length} Updates & Templates Uploaded in 2027 (Newest First)`
+          : "No 2027 updates or templates uploaded yet.";
+      }
+
+      feed.innerHTML = items.length
+        ? items.map((item, idx) => `
+            <a href="article.html?id=${item.id}" class="bar-btn">
+              ${idx + 1}. [${item.category}] ${item.title} — ${item.date} &rarr;
+            </a>
+          `).join("")
+        : `<p style="text-align:center;color:#555;padding:24px 0;">Check back soon for 2027 uploads.</p>`;
     }
+
+    filterSelect.addEventListener("change", (e) => {
+      renderNews(e.target.value);
+    });
+
+    // Default view: Top 50 Latest News
+    renderNews("latest");
   </script>
 </body>
 </html>
