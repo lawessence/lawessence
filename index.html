@@ -58,60 +58,10 @@
 
   <hr class="section-line" />
 
-  <!-- Latest Legal Updates — Each Card Links Directly to its 2026 News Page -->
+  <!-- Latest Legal Updates (Auto-populated from news-data.js) -->
   <section class="container">
     <h2 class="section-title">Latest Legal Updates</h2>
-    <div class="updates-grid">
-
-      <article class="update-card">
-        <a href="news-2026-sc-wellbeing.html" class="update-photo-wrap">
-          <img src="https://unsplash.com" alt="Courthouse and Gavel" />
-          <span class="update-tag">2026 • Supreme Court</span>
-        </a>
-        <div class="update-body">
-          <span class="update-date">November 2026</span>
-          <h3><a href="news-2026-sc-wellbeing.html">Framework for Institutional Mental Health Safeguards</a></h3>
-          <p>Key guidelines issued by the Supreme Court under Article 142 for higher education campuses.</p>
-        </div>
-      </article>
-
-      <article class="update-card">
-        <a href="news-2026-bns-guide.html" class="update-photo-wrap">
-          <img src="https://unsplash.com" alt="Law Books and Statutes" />
-          <span class="update-tag">2026 • Bare Acts</span>
-        </a>
-        <div class="update-body">
-          <span class="update-date">November 2026</span>
-          <h3><a href="news-2026-bns-guide.html">Bharatiya Nyaya Sanhita (BNS), 2023 Reference</a></h3>
-          <p>Updated chapter-wise statutory text and comparative provisions organized for quick lookup.</p>
-        </div>
-      </article>
-
-      <article class="update-card">
-        <a href="news-2026-constitutional-notes.html" class="update-photo-wrap">
-          <img src="https://unsplash.com" alt="Legal Study Notes" />
-          <span class="update-tag">2026 • Study Notes</span>
-        </a>
-        <div class="update-body">
-          <span class="update-date">November 2026</span>
-          <h3><a href="news-2026-constitutional-notes.html">Constitutional Law: Historical Evolution</a></h3>
-          <p>Structured exam-ready notes covering the Regulating Act 1773 through the 1935 Act.</p>
-        </div>
-      </article>
-
-      <article class="update-card">
-        <a href="news-2026-legislative-commentary.html" class="update-photo-wrap">
-          <img src="https://unsplash.com" alt="Law Library Research" />
-          <span class="update-tag">2026 • Research</span>
-        </a>
-        <div class="update-body">
-          <span class="update-date">November 2026</span>
-          <h3><a href="news-2026-legislative-commentary.html">Legislative &amp; High Court Case Commentary</a></h3>
-          <p>In-depth analytical briefs on recent parliamentary bills and landmark rulings.</p>
-        </div>
-      </article>
-
-    </div>
+    <div class="updates-grid" id="homeLatestUpdates"></div>
     <div class="center-link">
       <a href="updates.html">See More Latest Updates &rarr;</a>
     </div>
@@ -241,7 +191,7 @@
 
   <hr class="section-line" />
 
-  <!-- Notices (Links to PDFs & Hidden Updates Page) -->
+  <!-- Notices From The Office Of Law Essence (PDF Links + Hidden Updates Page) -->
   <section class="container">
     <h2 class="section-title">Notices From The Office Of Law Essence</h2>
     <div class="two-col-links">
@@ -286,6 +236,25 @@
     </div>
   </footer>
 
+  <script src="news-data.js"></script>
   <script src="search.js"></script>
+  <script>
+    const homeGrid = document.getElementById("homeLatestUpdates");
+    if (homeGrid && typeof LEGAL_NEWS_2026 !== "undefined") {
+      homeGrid.innerHTML = LEGAL_NEWS_2026.slice(0, 4).map(item => `
+        <article class="update-card">
+          <a href="article.html?id=${item.id}" class="update-photo-wrap">
+            <img src="${item.image}" alt="${item.title}" />
+            <span class="update-tag">${item.year} &bull; ${item.category}</span>
+          </a>
+          <div class="update-body">
+            <span class="update-date">${item.date}</span>
+            <h3><a href="article.html?id=${item.id}">${item.title}</a></h3>
+            <p>${item.summary}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+  </script>
 </body>
 </html>
