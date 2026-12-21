@@ -58,7 +58,7 @@
 
   <hr class="section-line" />
 
-  <!-- Latest Legal Updates (Auto-populated from news-data.js) -->
+  <!-- Latest Legal Updates (Automatically Shows Top 4 Newest Items) -->
   <section class="container">
     <h2 class="section-title">Latest Legal Updates</h2>
     <div class="updates-grid" id="homeLatestUpdates"></div>
@@ -104,9 +104,9 @@
             <li>Legislative changes and important legal developments.</li>
           </ul>
         </div>
-        <a href="news.html" class="doc-preview" title="View 2026 Legal Updates">
+        <a href="news.html" class="doc-preview" title="View Latest Legal Updates">
           <div class="doc-banner-sc">SUPREME COURT OF INDIA</div>
-          <div class="doc-caption">2026 Current Legal News</div>
+          <div class="doc-caption">Latest Legal News</div>
           <div class="doc-lines">
             <span></span><span></span><span></span>
           </div>
@@ -240,8 +240,12 @@
   <script src="search.js"></script>
   <script>
     const homeGrid = document.getElementById("homeLatestUpdates");
-    if (homeGrid && typeof LEGAL_NEWS_2026 !== "undefined") {
-      homeGrid.innerHTML = LEGAL_NEWS_2026.slice(0, 4).map(item => `
+    if (homeGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
+      const sorted = [...ALL_LEGAL_NEWS]
+        .filter(item => item.postedDate >= "2026-07-01")
+        .sort((a, b) => new Date(b.postedDate) - new Date(a.postedDate));
+
+      homeGrid.innerHTML = sorted.slice(0, 4).map(item => `
         <article class="update-card">
           <a href="article.html?id=${item.id}" class="update-photo-wrap">
             <img src="${item.image}" alt="${item.title}" />
