@@ -29,19 +29,20 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Full-Width Sticky Top Navigation */
+/* Sticky Top Navigation with Distinct Buttons & Search Bar */
 .navbar {
   width: 100%;
   background: #0a0a0a;
   color: #ffffff;
-  padding: 15px 5%;
+  padding: 12px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   position: sticky;
   top: 0;
-  z-index: 100;
-  border-bottom: 1px solid #262626;
+  z-index: 200;
+  border-bottom: 2px solid var(--maroon);
 }
 
 .brand-nav {
@@ -51,27 +52,130 @@ html, body {
   font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 28px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .nav-links a {
-  color: #cccccc;
+  display: inline-block;
+  color: #f3f4f6;
+  background: #1f1f1f;
+  border: 1px solid #3f3f3f;
+  border-radius: 4px;
   text-decoration: none;
-  font-size: 0.96rem;
-  font-weight: 500;
-  padding-bottom: 5px;
-  transition: color 0.15s;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
+.nav-links a:hover {
+  background: #333333;
+  border-color: #ffffff;
   color: #ffffff;
-  border-bottom: 2px solid #ffffff;
+}
+
+.nav-links a.active {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #ffffff;
+}
+
+/* Top Search Bar */
+.nav-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-search input {
+  width: 220px;
+  padding: 7px 34px 7px 12px;
+  border-radius: 4px;
+  border: 1px solid #444444;
+  background: #181818;
+  color: #ffffff;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.15s, width 0.2s;
+}
+
+.nav-search input::placeholder {
+  color: #9ca3af;
+}
+
+.nav-search input:focus {
+  border-color: #ffffff;
+  width: 250px;
+}
+
+.nav-search button {
+  position: absolute;
+  right: 6px;
+  background: none;
+  border: none;
+  color: #cccccc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.nav-search button:hover {
+  color: #ffffff;
+}
+
+/* Live Search Dropdown Results */
+.search-results-box {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: 320px;
+  background: #ffffff;
+  border: 1px solid #111111;
+  border-top: 4px solid var(--maroon);
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  z-index: 300;
+  display: none;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.search-results-box a {
+  display: block;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eeeeee;
+  text-decoration: none;
+  color: #111111;
+  font-size: 0.88rem;
+}
+
+.search-results-box a:hover {
+  background: #f9fafb;
+  color: var(--maroon);
+}
+
+.search-results-box small {
+  display: block;
+  color: var(--maroon);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 /* Full-Screen Responsive Sections & Dividers */
@@ -155,7 +259,7 @@ h1.section-title {
   color: #111111;
 }
 
-/* Latest Legal Updates — 4 Photo Cards with Balanced Contrast */
+/* Latest Legal Updates — 4 Photo Cards */
 .updates-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -187,6 +291,7 @@ h1.section-title {
   background: #f3f4f6;
   border-bottom: 3px solid var(--maroon);
   overflow: hidden;
+  display: block;
 }
 
 .update-photo-wrap img {
@@ -213,7 +318,6 @@ h1.section-title {
   padding: 4px 9px;
   border-radius: 3px;
   font-weight: 600;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
 }
 
 .update-body {
@@ -253,7 +357,7 @@ h1.section-title {
   line-height: 1.5;
 }
 
-/* Maroon Links for See More, Notices & Contact */
+/* Maroon Links */
 .center-link {
   text-align: center;
   margin-top: 12px;
@@ -264,7 +368,6 @@ h1.section-title {
   font-weight: 600;
   font-size: 0.98rem;
   text-decoration: underline;
-  transition: color 0.15s;
 }
 
 .center-link a:hover {
@@ -420,7 +523,7 @@ h1.section-title {
   color: #111111;
 }
 
-/* Notices & Contact Split Links — Unified Maroon Theme */
+/* Notices & Contact Split Links */
 .two-col-links {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -435,33 +538,82 @@ h1.section-title {
   text-decoration: underline;
   font-size: 1rem;
   line-height: 1.5;
-  transition: color 0.15s;
 }
 
 .two-col-links a:hover {
   color: var(--maroon-hover);
 }
 
-/* Action Buttons (Bare Acts & Years) */
+/* Action Buttons (Distinct & Clearly Clickable) */
 .bar-btn {
   display: block;
   width: 100%;
-  background: var(--btn-bg);
-  border: 1px solid #444444;
+  background: #f3f4f6;
+  border: 1.5px solid #222222;
+  border-left: 6px solid var(--maroon);
   color: #111111;
-  text-align: center;
-  padding: 14px 18px;
+  text-align: left;
+  padding: 15px 22px;
   margin-bottom: 16px;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.98rem;
-  border-radius: 4px;
-  transition: background 0.15s, border-color 0.15s;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  transition: background 0.15s, transform 0.12s, border-color 0.15s;
 }
 
 .bar-btn:hover {
-  background: var(--btn-hover);
+  background: #e5e7eb;
   border-color: var(--maroon);
+  transform: translateX(3px);
+}
+
+/* Dedicated News Article Page Styling */
+.article-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.article-meta {
+  color: var(--maroon);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+.article-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.25;
+  margin-bottom: 18px;
+  color: #111111;
+}
+
+.article-hero-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 6px;
+  border-bottom: 4px solid var(--maroon);
+  margin-bottom: 26px;
+}
+
+.article-body p {
+  margin-bottom: 18px;
+  font-size: 1.03rem;
+  color: #222222;
+  line-height: 1.8;
+}
+
+.article-body h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.3rem;
+  margin: 28px 0 12px;
+  color: #111111;
+  text-transform: uppercase;
 }
 
 /* Full-Width Footer */
@@ -524,16 +676,25 @@ footer {
 }
 
 /* Phone Breakpoint */
-@media (max-width: 650px) {
+@media (max-width: 750px) {
   .navbar {
     flex-direction: column;
-    gap: 10px;
+    align-items: stretch;
+    gap: 12px;
     padding: 12px 4%;
   }
+  .brand-nav {
+    text-align: center;
+  }
+  .nav-right {
+    flex-direction: column;
+    gap: 10px;
+  }
   .nav-links {
-    gap: 16px;
-    flex-wrap: wrap;
     justify-content: center;
+  }
+  .nav-search, .nav-search input, .nav-search input:focus {
+    width: 100%;
   }
   .hero {
     flex-direction: column;
@@ -549,10 +710,7 @@ footer {
   .two-col-links {
     grid-template-columns: 1fr;
   }
-  .about-box {
-    flex-direction: column;
-    gap: 28px;
-  }
+  .about-box,
   .resource-card {
     flex-direction: column;
   }
@@ -562,3 +720,4 @@ footer {
     min-height: 120px;
   }
 }
+
