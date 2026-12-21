@@ -8,16 +8,25 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
+  <!-- Top Navigation with Distinct Buttons & Search Bar -->
   <nav class="navbar">
     <a href="index.html" class="brand-nav">LAW ESSENCE</a>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="news.html">News</a></li>
-      <li><a href="notes.html">Notes</a></li>
-      <li><a href="bare-acts.html">Bare Acts</a></li>
-      <li><a href="research.html">Research</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="bare-acts.html">Bare Acts</a></li>
+        <li><a href="research.html">Research</a></li>
+      </ul>
+      <div class="nav-search">
+        <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
+        <button type="button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        </button>
+        <div id="searchResultsBox" class="search-results-box"></div>
+      </div>
+    </div>
   </nav>
 
   <!-- Hero Section -->
@@ -49,62 +58,62 @@
 
   <hr class="section-line" />
 
-  <!-- Latest Legal Updates with Relevant Photos -->
+  <!-- Latest Legal Updates — Each Card Links Directly to its 2026 News Page -->
   <section class="container">
     <h2 class="section-title">Latest Legal Updates</h2>
     <div class="updates-grid">
 
       <article class="update-card">
-        <a href="news.html" class="update-photo-wrap">
+        <a href="news-2026-sc-wellbeing.html" class="update-photo-wrap">
           <img src="https://unsplash.com" alt="Courthouse and Gavel" />
-          <span class="update-tag">Supreme Court</span>
+          <span class="update-tag">2026 • Supreme Court</span>
         </a>
         <div class="update-body">
           <span class="update-date">November 2026</span>
-          <h3><a href="news.html">Framework for Institutional Mental Health Safeguards</a></h3>
+          <h3><a href="news-2026-sc-wellbeing.html">Framework for Institutional Mental Health Safeguards</a></h3>
           <p>Key guidelines issued by the Supreme Court under Article 142 for higher education campuses.</p>
         </div>
       </article>
 
       <article class="update-card">
-        <a href="bare-acts.html" class="update-photo-wrap">
+        <a href="news-2026-bns-guide.html" class="update-photo-wrap">
           <img src="https://unsplash.com" alt="Law Books and Statutes" />
-          <span class="update-tag">Bare Acts</span>
+          <span class="update-tag">2026 • Bare Acts</span>
         </a>
         <div class="update-body">
           <span class="update-date">November 2026</span>
-          <h3><a href="bare-acts.html">Bharatiya Nyaya Sanhita (BNS), 2023 Reference</a></h3>
+          <h3><a href="news-2026-bns-guide.html">Bharatiya Nyaya Sanhita (BNS), 2023 Reference</a></h3>
           <p>Updated chapter-wise statutory text and comparative provisions organized for quick lookup.</p>
         </div>
       </article>
 
       <article class="update-card">
-        <a href="notes.html" class="update-photo-wrap">
+        <a href="news-2026-constitutional-notes.html" class="update-photo-wrap">
           <img src="https://unsplash.com" alt="Legal Study Notes" />
-          <span class="update-tag">Study Notes</span>
+          <span class="update-tag">2026 • Study Notes</span>
         </a>
         <div class="update-body">
           <span class="update-date">November 2026</span>
-          <h3><a href="notes.html">Constitutional Law: Historical Evolution</a></h3>
+          <h3><a href="news-2026-constitutional-notes.html">Constitutional Law: Historical Evolution</a></h3>
           <p>Structured exam-ready notes covering the Regulating Act 1773 through the 1935 Act.</p>
         </div>
       </article>
 
       <article class="update-card">
-        <a href="research.html" class="update-photo-wrap">
+        <a href="news-2026-legislative-commentary.html" class="update-photo-wrap">
           <img src="https://unsplash.com" alt="Law Library Research" />
-          <span class="update-tag">Research</span>
+          <span class="update-tag">2026 • Research</span>
         </a>
         <div class="update-body">
           <span class="update-date">November 2026</span>
-          <h3><a href="research.html">Legislative &amp; High Court Case Commentary</a></h3>
+          <h3><a href="news-2026-legislative-commentary.html">Legislative &amp; High Court Case Commentary</a></h3>
           <p>In-depth analytical briefs on recent parliamentary bills and landmark rulings.</p>
         </div>
       </article>
 
     </div>
     <div class="center-link">
-      <a href="news.html">See More Latest Updates &rarr;</a>
+      <a href="updates.html">See More Latest Updates &rarr;</a>
     </div>
   </section>
 
@@ -145,9 +154,9 @@
             <li>Legislative changes and important legal developments.</li>
           </ul>
         </div>
-        <a href="news.html" class="doc-preview" title="View Legal Updates">
+        <a href="news.html" class="doc-preview" title="View 2026 Legal Updates">
           <div class="doc-banner-sc">SUPREME COURT OF INDIA</div>
-          <div class="doc-caption">Framework for Student Well-Being</div>
+          <div class="doc-caption">2026 Current Legal News</div>
           <div class="doc-lines">
             <span></span><span></span><span></span>
           </div>
@@ -232,21 +241,21 @@
 
   <hr class="section-line" />
 
-  <!-- Notices (Maroon Links) -->
+  <!-- Notices (Links to PDFs & Hidden Updates Page) -->
   <section class="container">
     <h2 class="section-title">Notices From The Office Of Law Essence</h2>
     <div class="two-col-links">
-      <a href="terms.html">Message from Team Law Essence and TnC's - Dated : November 9, 2026.</a>
-      <a href="contact.html">Notice regarding search for mission partner - Dated : November 7, 2026.</a>
+      <a href="updates.html">Message from Team Law Essence and TnC's (PDF) - Dated : November 9, 2026.</a>
+      <a href="updates.html">Notice regarding search for mission partner (PDF) - Dated : November 7, 2026.</a>
     </div>
     <div class="center-link">
-      <a href="news.html">See More Notices &rarr;</a>
+      <a href="updates.html">See More Notices &rarr;</a>
     </div>
   </section>
 
   <hr class="section-line" />
 
-  <!-- Contact and Copyright (Maroon Links) -->
+  <!-- Contact and Copyright -->
   <section class="container">
     <h2 class="section-title">Contact And Copyright</h2>
     <div class="two-col-links">
@@ -255,7 +264,7 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Unified Footer -->
   <footer>
     <p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>
     <div class="social-strip">
@@ -277,5 +286,6 @@
     </div>
   </footer>
 
+  <script src="search.js"></script>
 </body>
 </html>
