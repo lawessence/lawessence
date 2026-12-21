@@ -8,9 +8,12 @@
 </head>
 <body>
 
-  <!-- Top Navigation with Distinct Buttons & Search Bar -->
+  <!-- Top Navigation with Logo, Distinct Buttons & Search Bar -->
   <nav class="navbar">
-    <a href="index.html" class="brand-nav">LAW ESSENCE</a>
+    <a href="index.html" class="brand-nav">
+      <img src="logo.png" alt="Law Essence" onerror="this.style.display='none';" />
+      <span>LAW ESSENCE</span>
+    </a>
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
@@ -32,23 +35,7 @@
   <!-- Hero Section -->
   <header class="hero">
     <div class="logo-emblem">
-      <img src="logo.png" alt="Law Essence Emblem" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-      <svg style="display:none;" viewBox="0 0 200 200" xmlns="http://w3.org">
-        <circle cx="100" cy="100" r="96" fill="#0a0a0a"/>
-        <circle cx="100" cy="100" r="90" fill="none" stroke="#ffffff" stroke-width="2"/>
-        <line x1="56" y1="54" x2="56" y2="144" stroke="#ffffff" stroke-width="3"/>
-        <line x1="42" y1="144" x2="70" y2="144" stroke="#ffffff" stroke-width="3"/>
-        <line x1="28" y1="72" x2="84" y2="72" stroke="#ffffff" stroke-width="2.5"/>
-        <polygon points="56,46 51,55 61,55" fill="#ffffff"/>
-        <path d="M18,104 Q28,116 38,104 Z" fill="#ffffff"/>
-        <line x1="28" y1="72" x2="20" y2="104" stroke="#ffffff" stroke-width="1.5"/>
-        <line x1="28" y1="72" x2="36" y2="104" stroke="#ffffff" stroke-width="1.5"/>
-        <path d="M74,104 Q84,116 94,104 Z" fill="#ffffff"/>
-        <line x1="84" y1="72" x2="76" y2="104" stroke="#ffffff" stroke-width="1.5"/>
-        <line x1="84" y1="72" x2="92" y2="104" stroke="#ffffff" stroke-width="1.5"/>
-        <text x="136" y="96" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="21" font-weight="bold" letter-spacing="1">LAW</text>
-        <text x="136" y="118" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="0.5">ESSENCE</text>
-      </svg>
+      <img src="logo.png" alt="Law Essence Emblem" />
     </div>
     <div class="hero-text">
       <h1>LAW ESSENCE</h1>
@@ -69,20 +56,23 @@
 
   <hr class="section-line" />
 
-  <!-- Resources -->
+  <!-- Resources (With Direct Page Buttons & Previews) -->
   <section class="container">
     <h2 class="section-title">Resources</h2>
     <div class="resources-grid">
 
       <div class="resource-card">
         <div class="resource-content">
-          <h3>Legal Notes &amp;<br/>Study Material</h3>
-          <div class="resource-underline"></div>
-          <ul>
-            <li>Structured and comprehensive legal notes.</li>
-            <li>Simplified explanations of complex legal concepts.</li>
-            <li>Designed for students and aspiring legal professionals.</li>
-          </ul>
+          <div>
+            <h3>Legal Notes &amp; Study Material</h3>
+            <div class="resource-underline"></div>
+            <ul>
+              <li>Structured and comprehensive legal notes.</li>
+              <li>Simplified explanations of complex legal concepts.</li>
+              <li>Designed for students and aspiring legal professionals.</li>
+            </ul>
+          </div>
+          <a href="notes.html" class="resource-cta">Explore Notes &rarr;</a>
         </div>
         <a href="notes.html" class="doc-preview" title="View Legal Notes">
           <div class="doc-header-maroon">CONSTITUTIONAL LAW NOTES</div>
@@ -96,13 +86,16 @@
 
       <div class="resource-card">
         <div class="resource-content">
-          <h3>Legal News &amp;<br/>Updates</h3>
-          <div class="resource-underline"></div>
-          <ul>
-            <li>Latest developments in the Indian legal system.</li>
-            <li>Important Supreme Court and High Court judgments.</li>
-            <li>Legislative changes and important legal developments.</li>
-          </ul>
+          <div>
+            <h3>Legal News &amp; Updates</h3>
+            <div class="resource-underline"></div>
+            <ul>
+              <li>Latest developments in the Indian legal system.</li>
+              <li>Important Supreme Court and High Court judgments.</li>
+              <li>Legislative changes and important legal developments.</li>
+            </ul>
+          </div>
+          <a href="news.html" class="resource-cta">Read Legal News &rarr;</a>
         </div>
         <a href="news.html" class="doc-preview" title="View Latest Legal Updates">
           <div class="doc-banner-sc">SUPREME COURT OF INDIA</div>
@@ -115,13 +108,16 @@
 
       <div class="resource-card">
         <div class="resource-content">
-          <h3>Bare Acts &amp;<br/>Legislation</h3>
-          <div class="resource-underline"></div>
-          <ul>
-            <li>Access to important Indian Bare Acts.</li>
-            <li>Central legislation and statutory provisions.</li>
-            <li>Reliable reference material for legal studies.</li>
-          </ul>
+          <div>
+            <h3>Bare Acts &amp; Legislation</h3>
+            <div class="resource-underline"></div>
+            <ul>
+              <li>Access to important Indian Bare Acts.</li>
+              <li>Central legislation and statutory provisions.</li>
+              <li>Reliable reference material for legal studies.</li>
+            </ul>
+          </div>
+          <a href="bare-acts.html" class="resource-cta">Browse Bare Acts &rarr;</a>
         </div>
         <a href="bare-acts.html" class="doc-preview" title="View Bare Acts">
           <div class="doc-header-gazette">भारत का राजपत्र<br/>The Gazette of India</div>
@@ -134,13 +130,16 @@
 
       <div class="resource-card">
         <div class="resource-content">
-          <h3>Research &amp;<br/>Legal Analysis</h3>
-          <div class="resource-underline"></div>
-          <ul>
-            <li>Research-based legal articles and publications.</li>
-            <li>Analysis of important legal issues and developments.</li>
-            <li>Resources to encourage critical legal thinking.</li>
-          </ul>
+          <div>
+            <h3>Research &amp; Legal Analysis</h3>
+            <div class="resource-underline"></div>
+            <ul>
+              <li>Research-based legal articles and publications.</li>
+              <li>Analysis of important legal issues and developments.</li>
+              <li>Resources to encourage critical legal thinking.</li>
+            </ul>
+          </div>
+          <a href="research.html" class="resource-cta">Explore Research &rarr;</a>
         </div>
         <a href="research.html" class="doc-preview" title="View Research">
           <div class="doc-header-maroon">LEGAL RESEARCH BRIEF</div>
@@ -156,7 +155,7 @@
 
   <hr class="section-line" />
 
-  <!-- About Law Essence -->
+  <!-- About Law Essence (Elevated Card) -->
   <section class="container">
     <h2 class="section-title">About Law Essence</h2>
     <div class="about-box">
@@ -166,23 +165,7 @@
       </div>
       <div class="about-brand">
         <div class="logo-emblem">
-          <img src="logo.png" alt="Law Essence Emblem" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <svg style="display:none;" viewBox="0 0 200 200" xmlns="http://w3.org">
-            <circle cx="100" cy="100" r="96" fill="#0a0a0a"/>
-            <circle cx="100" cy="100" r="90" fill="none" stroke="#ffffff" stroke-width="2"/>
-            <line x1="56" y1="54" x2="56" y2="144" stroke="#ffffff" stroke-width="3"/>
-            <line x1="42" y1="144" x2="70" y2="144" stroke="#ffffff" stroke-width="3"/>
-            <line x1="28" y1="72" x2="84" y2="72" stroke="#ffffff" stroke-width="2.5"/>
-            <polygon points="56,46 51,55 61,55" fill="#ffffff"/>
-            <path d="M18,104 Q28,116 38,104 Z" fill="#ffffff"/>
-            <line x1="28" y1="72" x2="20" y2="104" stroke="#ffffff" stroke-width="1.5"/>
-            <line x1="28" y1="72" x2="36" y2="104" stroke="#ffffff" stroke-width="1.5"/>
-            <path d="M74,104 Q84,116 94,104 Z" fill="#ffffff"/>
-            <line x1="84" y1="72" x2="76" y2="104" stroke="#ffffff" stroke-width="1.5"/>
-            <line x1="84" y1="72" x2="92" y2="104" stroke="#ffffff" stroke-width="1.5"/>
-            <text x="136" y="96" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="21" font-weight="bold" letter-spacing="1">LAW</text>
-            <text x="136" y="118" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="0.5">ESSENCE</text>
-          </svg>
+          <img src="logo.png" alt="Law Essence Emblem" />
         </div>
         <div class="handle">@lawessence_</div>
       </div>
@@ -191,12 +174,27 @@
 
   <hr class="section-line" />
 
-  <!-- Notices From The Office Of Law Essence (PDF Links + Hidden Updates Page) -->
+  <!-- Notices From The Office Of Law Essence (Interactive PDF Cards) -->
   <section class="container">
     <h2 class="section-title">Notices From The Office Of Law Essence</h2>
-    <div class="two-col-links">
-      <a href="updates.html">Message from Team Law Essence and TnC's (PDF) - Dated : November 9, 2026.</a>
-      <a href="updates.html">Notice regarding search for mission partner (PDF) - Dated : November 7, 2026.</a>
+    <div class="two-col-cards">
+      <a href="updates.html" class="action-card">
+        <div>
+          <span class="action-card-badge">Official Notice &bull; PDF</span>
+          <h3>Message from Team Law Essence and TnC's</h3>
+          <p>Dated : November 9, 2026 — Official release regarding platform terms and guidelines.</p>
+        </div>
+        <span class="action-card-link">View Notice PDF &rarr;</span>
+      </a>
+
+      <a href="updates.html" class="action-card">
+        <div>
+          <span class="action-card-badge">Official Notice &bull; PDF</span>
+          <h3>Notice Regarding Search for Mission Partner</h3>
+          <p>Dated : November 7, 2026 — Announcement inviting legal collaborators and contributors.</p>
+        </div>
+        <span class="action-card-link">View Notice PDF &rarr;</span>
+      </a>
     </div>
     <div class="center-link">
       <a href="updates.html">See More Notices &rarr;</a>
@@ -205,12 +203,27 @@
 
   <hr class="section-line" />
 
-  <!-- Contact and Copyright -->
+  <!-- Contact and Copyright (Interactive Cards) -->
   <section class="container">
     <h2 class="section-title">Contact And Copyright</h2>
-    <div class="two-col-links">
-      <a href="terms.html">Terms of Use, Copyright &amp; Trademark &rarr;</a>
-      <a href="contact.html">Contact Team Law Essence &rarr;</a>
+    <div class="two-col-cards">
+      <a href="terms.html" class="action-card">
+        <div>
+          <span class="action-card-badge">Legal &amp; IP Policy</span>
+          <h3>Terms of Use, Copyright &amp; Trademark</h3>
+          <p>Read full copyright protections, public domain bare act rules, and DMCA policies.</p>
+        </div>
+        <span class="action-card-link">Read Terms &amp; Trademark Policy &rarr;</span>
+      </a>
+
+      <a href="contact.html" class="action-card">
+        <div>
+          <span class="action-card-badge">Get In Touch</span>
+          <h3>Contact Team Law Essence</h3>
+          <p>Reach out via email, WhatsApp, Telegram, or submit an inquiry through our Google Form.</p>
+        </div>
+        <span class="action-card-link">Open Contact Us &amp; Form &rarr;</span>
+      </a>
     </div>
   </section>
 
