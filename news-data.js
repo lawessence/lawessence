@@ -16,20 +16,6 @@ const ALL_LEGAL_NEWS = [
     ]
   },
   {
-    "id": "hc-digital-privacy-nov-2026",
-    "postedDate": "2026-11-18",
-    "year": "2026",
-    "category": "High Court",
-    "date": "November 18, 2026",
-    "title": "High Court Clarifies Procedural Safeguards for Electronic Evidence Under BSA, 2023",
-    "summary": "Key ruling on certification requirements and admissibility of digital records in criminal trials.",
-    "image": "https://unsplash.com",
-    "content": [
-      "The High Court has issued an important clarification regarding the admissibility and mandatory certification of electronic records under Section 63 of the Bharatiya Sakshya Adhiniyam (BSA), 2023.",
-      "The Court reiterated that strict compliance with hash-value verification and chain-of-custody documentation is essential before primary or secondary digital evidence can be relied upon during trial."
-    ]
-  },
-  {
     "id": "parliament-bill-sep-2026",
     "postedDate": "2026-09-10",
     "year": "2026",
