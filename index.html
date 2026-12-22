@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law Essence | Building a smarter legal generation</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 
-  <!-- Top Navigation with Logo, Distinct Buttons & Search Bar -->
+  <!-- Top Navigation with Centered Circular Logo, Distinct Buttons & Search Bar -->
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
       <span class="brand-nav-logo">
-        <img src="logo.png" alt="Law Essence" onerror="this.parentElement.style.display='none';" />
+        <img src="logo.png" alt="Law Essence" />
       </span>
       <span>LAW ESSENCE</span>
     </a>
@@ -47,7 +47,7 @@
 
   <hr class="section-line" />
 
-  <!-- Latest Legal Updates (Automatically Shows Top 4 of the Top 50 Latest News) -->
+  <!-- Latest Legal Updates -->
   <section class="container">
     <h2 class="section-title">Latest Legal Updates</h2>
     <div class="updates-grid" id="homeLatestUpdates"></div>
@@ -274,8 +274,8 @@
     </div>
   </footer>
 
-  <script src="news-data.js"></script>
-  <script src="search.js"></script>
+  <script src="news-data.js?v=2"></script>
+  <script src="search.js?v=2"></script>
   <script>
     const homeGrid = document.getElementById("homeLatestUpdates");
     if (homeGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
