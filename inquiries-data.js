@@ -7,6 +7,6 @@ const ALL_INQUIRIES = [
     "email": "flash.bhai11@gmail.com",
     "concern": "Testing",
     "attachmentUrl": "inquiries/1797958857183-ba040e349ea42643b1763b7981d2770e.jpg",
-    "unread": true
+    "unread": false
   }
 ];
