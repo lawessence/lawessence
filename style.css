@@ -29,7 +29,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Sticky Top Navigation with Perfectly Centered Circular Logo */
+/* Sticky Top Navigation with Centered Circular Logo */
 .navbar {
   width: 100%;
   background: #0a0a0a;
@@ -71,22 +71,13 @@ html, body {
   flex-shrink: 0;
 }
 
-.brand-nav-logo img,
-.brand-nav > img {
+.brand-nav-logo img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   object-fit: cover;
-  object-position: center center;
-  transform: scale(1.26);
+  object-position: 50% 50%;
+  transform: scale(1.22);
   display: block;
-}
-
-.brand-nav > img {
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid #ffffff;
-  background: #000000;
 }
 
 .nav-right {
@@ -253,8 +244,8 @@ hr.section-line {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
-  transform: scale(1.26);
+  object-position: 50% 50%;
+  transform: scale(1.22);
   display: block;
 }
 
@@ -323,7 +314,7 @@ h1.section-title {
   position: relative;
   height: 155px;
   width: 100%;
-  background: #f3f4f6;
+  background: linear-gradient(135deg, #1f1f1f 0%, #3b1212 100%);
   border-bottom: 3px solid var(--maroon);
   overflow: hidden;
   display: block;
@@ -334,6 +325,7 @@ h1.section-title {
   height: 100%;
   object-fit: cover;
   display: block;
+  color: transparent;
   transition: transform 0.25s ease;
 }
 
@@ -353,6 +345,7 @@ h1.section-title {
   padding: 4px 9px;
   border-radius: 3px;
   font-weight: 600;
+  z-index: 2;
 }
 
 .update-body {
