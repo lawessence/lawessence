@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin &amp; Member Portal | Law Essence</title>
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <style>
     .portal-box {
       max-width: 1020px;
@@ -225,7 +225,8 @@
     }
     .banner-preview-box {
       width: 100%;
-      height: 240px;
+      aspect-ratio: 8 / 3;
+      max-height: 280px;
       border: 2px dashed #9ca3af;
       border-radius: 6px;
       background: #f3f4f6;
@@ -245,7 +246,8 @@
       margin-top: 18px;
       padding: 14px 18px;
       background: #f8fafc;
-      border-left: 4px solid #7a1c1c;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #7a1c1c;
       font-size: 0.92rem;
       color: #1e293b;
       display: flex;
@@ -314,9 +316,6 @@
       .portal-grid {
         grid-template-columns: 1fr;
       }
-      .banner-preview-box {
-        height: 160px;
-      }
       .data-table {
         display: block;
         overflow-x: auto;
@@ -326,7 +325,7 @@
 </head>
 <body>
 
-  <!-- Top Navigation with Login Tab -->
+  <!-- Top Navigation -->
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
       <span class="brand-nav-logo">
@@ -342,7 +341,7 @@
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html">Research</a></li>
         <li>
-          <a href="portal.html" class="login-tab-link active">
+          <a href="portal.html" class="active">
             <span class="pfp-circle">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
             </span>
@@ -356,14 +355,13 @@
   <main class="container portal-box">
     <h1 class="section-title">LAW ESSENCE — ADMIN &amp; MEMBER PORTAL</h1>
 
-    <!-- LOGIN SECTION (MEMBER OR ADMIN) -->
+    <!-- LOGIN SECTION -->
     <div id="loginSection" class="login-card">
       <div class="login-tabs">
         <button type="button" class="login-tab-btn active" id="tabMemberLogin">Member Login</button>
         <button type="button" class="login-tab-btn" id="tabAdminLogin">Admin Login</button>
       </div>
 
-      <!-- Member Login Form -->
       <form id="memberLoginForm">
         <h2>Member Sign In</h2>
         <p>Log in using the Username and Password allotted to you by the Law Essence Admin.</p>
@@ -382,7 +380,6 @@
         <button type="submit" class="btn-primary" style="width:100%;">Sign In to Member Portal &rarr;</button>
       </form>
 
-      <!-- Admin Login Form -->
       <form id="adminLoginForm" style="display:none;">
         <h2>Admin Control Login</h2>
         <p>Sign in as Administrator to register members, assign permissions, and moderate or take down live posts.</p>
@@ -404,9 +401,7 @@
       <div id="loginError" class="status-banner status-error"></div>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- ADMIN CONTROL PANEL (REGISTER MEMBERS, PERMISSIONS & TAKEDOWNS)     -->
-    <!-- =================================================================== -->
+    <!-- ADMIN CONTROL PANEL -->
     <div id="adminDashboard" style="display:none;">
       <div class="dashboard-header">
         <div>
@@ -416,7 +411,6 @@
         <button type="button" class="btn-secondary" id="adminLogoutBtn">Log Out</button>
       </div>
 
-      <!-- 1. Register / Allot New Member -->
       <div class="workspace-card">
         <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">1. Register &amp; Allot New Member Access</h2>
         <form id="registerMemberForm">
@@ -444,7 +438,7 @@
           </div>
 
           <div class="field-group">
-            <label>Allowed Upload Access (Select Which Sections Member Can Publish To):</label>
+            <label>Allowed Upload Access:</label>
             <div class="checkbox-row">
               <label><input type="checkbox" id="permNews" checked /> Upload Legal News</label>
               <label><input type="checkbox" id="permNotes" /> Upload Study Material &amp; Notes</label>
@@ -457,10 +451,8 @@
         </form>
       </div>
 
-      <!-- 2. Manage Registered Members & Permissions -->
       <div class="workspace-card">
         <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">2. Registered Members &amp; Access Permissions</h2>
-        <p style="font-size:0.88rem;color:#4b5563;">View allotted credentials, toggle active status, or revoke member access immediately.</p>
         <table class="data-table">
           <thead>
             <tr>
@@ -475,10 +467,8 @@
         </table>
       </div>
 
-      <!-- 3. Live Content Moderation & Instant Takedown -->
       <div class="workspace-card">
         <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">3. Live Posts Moderation &amp; Instant Takedown</h2>
-        <p style="font-size:0.88rem;color:#4b5563;">Review all uploaded News, Study Notes, and Research Papers. Click <strong>Take Down Post</strong> to delete any post immediately.</p>
         <div id="takedownStatus" class="status-banner"></div>
         <table class="data-table">
           <thead>
@@ -494,9 +484,7 @@
       </div>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- MEMBER DASHBOARD (4 OPTIONS BASED ON ADMIN PERMISSIONS)             -->
-    <!-- =================================================================== -->
+    <!-- MEMBER DASHBOARD -->
     <div id="memberDashboard" style="display:none;">
       <div class="dashboard-header">
         <div>
@@ -528,7 +516,6 @@
         </button>
       </div>
 
-      <!-- ID CARD WORKSPACE -->
       <div id="idCardWorkspace" class="workspace-card" style="display:none;">
         <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:16px;">Official Law Essence Member ID Card</h2>
         <div class="field-group" style="max-width:420px;margin:0 auto 18px;">
@@ -556,16 +543,15 @@
         </div>
       </div>
 
-      <!-- CONTENT PUBLISHER WORKSPACE -->
       <div id="publisherWorkspace" class="workspace-card" style="display:none;">
         <h2 id="publisherHeading" style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:18px;">Upload Content</h2>
 
         <form id="publishContentForm">
           <div class="field-group">
-            <label for="bannerImageInput">1. Upload Full-Width Banner Image (Matches Top Page Width)</label>
+            <label for="bannerImageInput">1. Upload Banner Image (Recommended: 1200 &times; 450 px — Auto-Cropped to 8:3)</label>
             <input type="file" id="bannerImageInput" accept="image/*" required />
             <div class="banner-preview-box" id="bannerPreviewBox">
-              <span style="color:#6b7280;font-size:0.9rem;">Full-width banner preview will appear here</span>
+              <span style="color:#6b7280;font-size:0.9rem;">1200 &times; 450 px cropped banner preview will appear here</span>
             </div>
           </div>
 
@@ -585,13 +571,13 @@
           </div>
 
           <div class="field-group">
-            <label for="postBodyInput">5. Content (Pre-filled with Default Format)</label>
-            <textarea id="postBodyInput" rows="12" required></textarea>
+            <label for="postBodyInput">5. Content (Minimum 500 Words Recommended)</label>
+            <textarea id="postBodyInput" rows="14" required></textarea>
           </div>
 
           <div class="author-footer-preview">
-            <div><strong>Author:</strong> <span id="previewAuthorName"></span></div>
-            <div><strong>Date of Posting:</strong> <span id="previewPostDate"></span></div>
+            <div><strong>POSTED BY:</strong> <span id="previewAuthorName"></span></div>
+            <div><strong>DATE:</strong> <span id="previewPostDate"></span></div>
           </div>
 
           <div style="margin-top:22px;">
@@ -607,14 +593,15 @@
     <p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>
   </footer>
 
-  <script src="members-data.js?v=10"></script>
-  <script src="news-data.js?v=10"></script>
+  <script src="members-data.js?v=12"></script>
+  <script src="news-data.js?v=12"></script>
   <script>
     const ADMIN_USERNAME = "@moderationteam";
     const ADMIN_PASSWORD = "Sem@123";
 
     const GITHUB_OWNER = "lawessence";
     const GITHUB_REPO = "lawessence";
+    const GITHUB_API_BASE = "https://github.com" + GITHUB_OWNER + "/" + GITHUB_REPO + "/contents/";
 
     const DEFAULT_TEMPLATES = {
       news: {
@@ -637,7 +624,7 @@
     let membersList = typeof LAW_ESSENCE_MEMBERS !== "undefined" ? [...LAW_ESSENCE_MEMBERS] : [];
     let postsList = typeof ALL_LEGAL_NEWS !== "undefined" ? [...ALL_LEGAL_NEWS] : [];
     let currentMode = "news";
-    let selectedBannerFile = null;
+    let croppedBannerBase64 = null;
 
     const tabMemberLogin = document.getElementById("tabMemberLogin");
     const tabAdminLogin = document.getElementById("tabAdminLogin");
@@ -668,40 +655,67 @@
       return d.toISOString().split("T")[0];
     }
 
+    function cropBannerTo1200x450(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const reader = new FileReader();
+        reader.onload = (e) => { img.src = e.target.result; };
+        reader.onerror = reject;
+        img.onload = () => {
+          const targetW = 1200;
+          const targetH = 450;
+          const targetRatio = targetW / targetH;
+          const srcRatio = img.width / img.height;
+
+          let sx = 0, sy = 0, sWidth = img.width, sHeight = img.height;
+          if (srcRatio > targetRatio) {
+            sWidth = img.height * targetRatio;
+            sx = (img.width - sWidth) / 2;
+          } else {
+            sHeight = img.width / targetRatio;
+            sy = (img.height - sHeight) / 2;
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, targetW, targetH);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+          resolve({ dataUrl, base64: dataUrl.split(",")[1] });
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function githubGetFile(token, path) {
-      const res = await fetch(`https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`, {
-        headers: { "Authorization": `Bearer ${token}` }
+      const res = await fetch(GITHUB_API_BASE + path, {
+        headers: { "Authorization": "Bearer " + token }
       });
       if (!res.ok) return null;
       return await res.json();
     }
 
     async function githubPutFile(token, path, base64Content, message, sha = null) {
-      const body = { message, content: base64Content };
+      const body = { message: message, content: base64Content };
       if (sha) body.sha = sha;
-      const res = await fetch(`https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`, {
+      const res = await fetch(GITHUB_API_BASE + path, {
         method: "PUT",
         headers: {
-          "Authorization": `Bearer ${token}`,
+          "Authorization": "Bearer " + token,
           "Content-Type": "application/json"
         },
         body: JSON.stringify(body)
       });
-      if (!res.ok) throw new Error("GitHub API Error (" + res.status + "). Verify your GitHub token has repo write access.");
+      if (!res.ok) {
+        throw new Error("GitHub API Error (" + res.status + "). Verify your GitHub token has repo write access.");
+      }
       return await res.json();
     }
 
     function encodeUtf8Base64(str) {
       return btoa(unescape(encodeURIComponent(str)));
-    }
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result.split(",")[1]);
-        r.onerror = reject;
-        r.readAsDataURL(file);
-      });
     }
 
     adminLoginForm.addEventListener("submit", (e) => {
@@ -794,9 +808,9 @@
 
       membersList.push(newMember);
       try {
-        await syncMembersToGitHub(token, `Register member: ${newMember.name} (${newMember.username})`);
+        await syncMembersToGitHub(token, "Register member: " + newMember.name + " (" + newMember.username + ")");
         status.className = "status-banner status-success";
-        status.textContent = `Member "${newMember.name}" registered! They can now log in with Username: ${newMember.username} and Password: ${newMember.password}.`;
+        status.textContent = 'Member "' + newMember.name + '" registered! Username: ' + newMember.username + ' | Password: ' + newMember.password;
         status.style.display = "block";
         document.getElementById("registerMemberForm").reset();
         renderAdminTables();
@@ -811,28 +825,28 @@
       const token = sessionStorage.getItem("le_admin_token");
       if (!token) return;
       membersList[idx].active = !membersList[idx].active;
-      await syncMembersToGitHub(token, `Toggle access for ${membersList[idx].username}`);
+      await syncMembersToGitHub(token, "Toggle access for " + membersList[idx].username);
       renderAdminTables();
     };
 
     window.deleteMember = async function(idx) {
       const token = sessionStorage.getItem("le_admin_token");
-      if (!token || !confirm(`Remove member ${membersList[idx].name}?`)) return;
+      if (!token || !confirm("Remove member " + membersList[idx].name + "?")) return;
       const removed = membersList.splice(idx, 1)[0];
-      await syncMembersToGitHub(token, `Remove member ${removed.username}`);
+      await syncMembersToGitHub(token, "Remove member " + removed.username);
       renderAdminTables();
     };
 
     window.takeDownPost = async function(idx) {
       const token = sessionStorage.getItem("le_admin_token");
       const status = document.getElementById("takedownStatus");
-      if (!token || !confirm(`Immediately take down "${postsList[idx].title}" from the live website?`)) return;
+      if (!token || !confirm('Immediately take down "' + postsList[idx].title + '" from the live website?')) return;
 
       const removed = postsList.splice(idx, 1)[0];
       try {
-        await syncPostsToGitHub(token, `Takedown post: ${removed.title}`);
+        await syncPostsToGitHub(token, "Takedown post: " + removed.title);
         status.className = "status-banner status-success";
-        status.textContent = `Post "${removed.title}" has been taken down and removed from the live site.`;
+        status.textContent = 'Post "' + removed.title + '" has been taken down and removed from the live site.';
         status.style.display = "block";
         renderAdminTables();
       } catch (err) {
@@ -875,7 +889,7 @@
       document.getElementById("cardMemberId").textContent = member.memberId;
       document.getElementById("cardIssueDate").textContent = formatDisplayDate(new Date());
 
-      document.getElementById("previewAuthorName").textContent = `${member.name} (${member.role})`;
+      document.getElementById("previewAuthorName").textContent = member.name + " (" + member.role + ")";
       document.getElementById("previewPostDate").textContent = formatDisplayDate(new Date());
 
       document.getElementById("optNews").style.display = member.permissions.news ? "block" : "none";
@@ -920,14 +934,12 @@
       r.readAsDataURL(file);
     });
 
-    document.getElementById("bannerImageInput").addEventListener("change", (e) => {
-      selectedBannerFile = e.target.files[0];
-      if (!selectedBannerFile) return;
-      const r = new FileReader();
-      r.onload = () => {
-        document.getElementById("bannerPreviewBox").innerHTML = `<img src="${r.result}" alt="Banner Preview" />`;
-      };
-      r.readAsDataURL(selectedBannerFile);
+    document.getElementById("bannerImageInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const cropped = await cropBannerTo1200x450(file);
+      croppedBannerBase64 = cropped.base64;
+      document.getElementById("bannerPreviewBox").innerHTML = `<img src="${cropped.dataUrl}" alt="1200x450 Cropped Banner" />`;
     });
 
     document.getElementById("publishContentForm").addEventListener("submit", async (e) => {
@@ -936,10 +948,10 @@
       const submitBtn = document.getElementById("publishSubmitBtn");
       const member = JSON.parse(sessionStorage.getItem("le_member_user") || "null");
 
-      if (!member || !selectedBannerFile) return;
+      if (!member || !croppedBannerBase64) return;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Uploading Full-Width Banner & Publishing...";
+      submitBtn.textContent = "Uploading 1200×450 Banner & Publishing...";
       statusBox.style.display = "none";
 
       try {
@@ -949,11 +961,9 @@
         const slug = document.getElementById("postTitleInput").value.trim()
           .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "-" + Date.now().toString().slice(-4);
 
-        const ext = selectedBannerFile.name.split(".").pop() || "jpg";
-        const bannerPath = `images/${slug}.${ext}`;
-        const bannerBase64 = await fileToBase64(selectedBannerFile);
+        const bannerPath = "images/" + slug + ".jpg";
 
-        await githubPutFile(member.token, bannerPath, bannerBase64, `Upload banner ${bannerPath}`);
+        await githubPutFile(member.token, bannerPath, croppedBannerBase64, "Upload 1200x450 banner " + bannerPath);
 
         const paragraphs = document.getElementById("postBodyInput").value
           .split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
@@ -965,7 +975,7 @@
           year: String(now.getFullYear()),
           category: document.getElementById("categoryInput").value.trim(),
           date: displayDate,
-          author: `${member.name} (${member.role})`,
+          author: member.name + " (" + member.role + ")",
           title: document.getElementById("postTitleInput").value.trim(),
           summary: document.getElementById("postSummaryInput").value.trim(),
           image: bannerPath,
@@ -973,13 +983,14 @@
         };
 
         postsList.unshift(newEntry);
-        await syncPostsToGitHub(member.token, `Publish ${currentMode}: ${newEntry.title} by ${member.name}`);
+        await syncPostsToGitHub(member.token, "Publish " + currentMode + ": " + newEntry.title + " by " + member.name);
 
         statusBox.className = "status-banner status-success";
-        statusBox.innerHTML = `Published live! Your ${currentMode} post with full-width banner, Author (<strong>${newEntry.author}</strong>), and Date (<strong>${displayDate}</strong>) is now live.`;
+        statusBox.innerHTML = "Published live! Your " + currentMode + " post with 1200&times;450 top banner, POSTED BY (<strong>" + newEntry.author + "</strong>), and Date (<strong>" + displayDate + "</strong>) is now live.";
         statusBox.style.display = "block";
         document.getElementById("publishContentForm").reset();
-        document.getElementById("bannerPreviewBox").innerHTML = `<span style="color:#6b7280;font-size:0.9rem;">Full-width banner preview will appear here</span>`;
+        croppedBannerBase64 = null;
+        document.getElementById("bannerPreviewBox").innerHTML = `<span style="color:#6b7280;font-size:0.9rem;">1200 &times; 450 px cropped banner preview will appear here</span>`;
       } catch (err) {
         statusBox.className = "status-banner status-error";
         statusBox.textContent = "Error: " + err.message;
