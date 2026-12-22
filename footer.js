@@ -7,22 +7,26 @@
 
   var navbar = document.querySelector(".navbar");
   var navRight = document.querySelector(".nav-right");
+  var brandNav = document.querySelector(".brand-nav");
+
   if (navbar && navRight) {
     var toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
     toggleBtn.className = "mobile-menu-btn";
     toggleBtn.setAttribute("aria-label", "Open Menu");
     toggleBtn.innerHTML = "&#9776;";
-    toggleBtn.style.cssText = "background:transparent;border:1.5px solid #444;color:#fff;font-size:1.3rem;padding:5px 10px;border-radius:5px;cursor:pointer;flex-shrink:0;";
+    toggleBtn.style.cssText = "background:transparent;border:1.5px solid #444;color:#fff;font-size:1.25rem;width:36px;height:36px;align-items:center;justify-content:center;border-radius:5px;cursor:pointer;flex-shrink:0;padding:0;";
     navbar.insertBefore(toggleBtn, navbar.firstChild);
 
     var searchShortcutBtn = document.createElement("button");
     searchShortcutBtn.type = "button";
     searchShortcutBtn.className = "mobile-search-btn";
     searchShortcutBtn.setAttribute("aria-label", "Search");
+    searchShortcutBtn.style.cssText = "background:transparent;border:1.5px solid #444;color:#fff;width:36px;height:36px;align-items:center;justify-content:center;border-radius:5px;cursor:pointer;flex-shrink:0;padding:0;appearance:none;-webkit-appearance:none;";
     searchShortcutBtn.innerHTML =
-      '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">' +
-      '<path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>' +
+      '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:block;">' +
+      '<circle cx="11" cy="11" r="7"></circle>' +
+      '<line x1="20" y1="20" x2="16.2" y2="16.2"></line>' +
       '</svg>';
     navbar.insertBefore(searchShortcutBtn, navRight);
 
@@ -50,10 +54,13 @@
       var searchInp = navRight.querySelector(".nav-search input");
 
       if (isMobile) {
-        navbar.style.cssText = "background:#000;color:#fff;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;padding:10px 14px;border-bottom:3px solid #c41e3a;position:sticky;top:0;z-index:1000;";
+        navbar.style.cssText = "background:#000;color:#fff;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:3px solid #c41e3a;position:sticky;top:0;z-index:1000;width:100%;box-sizing:border-box;";
         toggleBtn.style.display = "inline-flex";
         searchShortcutBtn.style.display = "inline-flex";
         closeBtn.style.display = "block";
+        if (brandNav) {
+          brandNav.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:1.18rem;letter-spacing:1.2px;color:#fff;white-space:nowrap;";
+        }
         navRight.style.cssText = "position:fixed;top:0;left:" + (isDrawerOpen ? "0" : "-300px") + ";width:270px;height:100vh;background:#000;border-right:3px solid #7a1c1c;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px 18px 28px;gap:12px;z-index:1100;overflow-y:auto;transition:left 0.25s ease;";
         if (ul) ul.style.cssText = "list-style:none;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;margin:0;padding:0;";
         listItems.forEach(function(li) { li.style.width = "100%"; });
@@ -69,6 +76,7 @@
         toggleBtn.style.display = "none";
         searchShortcutBtn.style.display = "none";
         closeBtn.style.display = "none";
+        if (brandNav) brandNav.style.cssText = "";
         navRight.style.cssText = "";
         if (ul) ul.style.cssText = "";
         listItems.forEach(function(li) { li.style.cssText = ""; });
