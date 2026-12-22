@@ -14,19 +14,5 @@ const ALL_LEGAL_NEWS = [
     "content": [
       "History of the Indian Constitution"
     ]
-  },
-  {
-    "id": "sc-bail-guidelines-jul-2026",
-    "postedDate": "2026-07-15",
-    "year": "2026",
-    "category": "Supreme Court",
-    "date": "July 15, 2026",
-    "title": "Supreme Court Reiterates Bail Principles & Timely Disposal of Undertrial Applications",
-    "summary": "Directions issued to trial courts on adherence to statutory timelines under BNSS, 2023.",
-    "image": "https://unsplash.com",
-    "content": [
-      "Reaffirming that bail is the rule and jail is the exception, the Supreme Court has directed subordinate courts to decide regular and anticipatory bail applications expeditiously.",
-      "The Bench highlighted specific provisions of the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 governing maximum detention periods for undertrial prisoners."
-    ]
   }
 ];
