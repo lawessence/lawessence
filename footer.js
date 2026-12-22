@@ -109,13 +109,19 @@
     '8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 ' +
     '6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 
+  var igUrl = "https://instagram.com" + "lawessence_/";
+  var waUrl = "https://whatsapp.com" + "919410779900";
+  var mailUrl = "mailto:" + "moderation.team.lawessence@gmail.com";
+  var tgUrl = "https://t.me" + "lawessence";
+  var xUrl = "https://x.com" + "lawessence_";
+
   footerEl.innerHTML =
     '<p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>' +
     '<div class="social-strip">' +
-      '<a href="https://instagram.com_" target="_blank" rel="noopener" title="Instagram (@lawessence_)">' + igSvg + '</a>' +
-      '<a href="https://wa.me" target="_blank" rel="noopener" title="WhatsApp (+91-9410779900)">' + waSvg + '</a>' +
-      '<a href="mailto:moderation.team.lawessence@gmail.com" title="Email (moderation.team.lawessence@gmail.com)">' + mailSvg + '</a>' +
-      '<a href="https://t.me" target="_blank" rel="noopener" title="Telegram (@lawessence)">' + tgSvg + '</a>' +
-      '<a href="https://x.com_" target="_blank" rel="noopener" title="X (@lawessence_)">' + xSvg + '</a>' +
+      '<a href="' + igUrl + '" target="_blank" rel="noopener" title="Instagram (@lawessence_)">' + igSvg + '</a>' +
+      '<a href="' + waUrl + '" target="_blank" rel="noopener" title="WhatsApp (+91-9410779900)">' + waSvg + '</a>' +
+      '<a href="' + mailUrl + '" title="Email (moderation.team.lawessence@gmail.com)">' + mailSvg + '</a>' +
+      '<a href="' + tgUrl + '" target="_blank" rel="noopener" title="Telegram (@lawessence)">' + tgSvg + '</a>' +
+      '<a href="' + xUrl + '" target="_blank" rel="noopener" title="X (@lawessence_)">' + xSvg + '</a>' +
     '</div>';
 })();
