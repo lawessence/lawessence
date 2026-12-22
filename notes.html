@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Legal Notes &amp; Study Material | Law Essence</title>
-  <link rel="stylesheet" href="style.css?v=29" />
+  <link rel="stylesheet" href="style.css?v=30" />
   <style>
     .doc-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
     .btn-view-doc {
@@ -35,11 +35,24 @@
         <li><a href="notes.html" class="active">Notes</a></li>
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html">Research</a></li>
-        <li><a href="portal.html"><span>Login</span></a></li>
+        <li>
+          <a href="portal.html">
+            <span class="pfp-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+            </span>
+            <span>Login</span>
+          </a>
+        </li>
       </ul>
       <div class="nav-search">
         <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
-        <button type="button" aria-label="Search">&#128269;</button>
+        <button type="button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
         <div id="searchResultsBox" class="search-results-box"></div>
       </div>
     </div>
@@ -58,9 +71,9 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=29"></script>
-  <script src="news-data.js?v=29"></script>
-  <script src="search.js?v=29"></script>
+  <script src="footer.js?v=30"></script>
+  <script src="news-data.js?v=30"></script>
+  <script src="search.js?v=30"></script>
   <script>
     var notesGrid = document.getElementById("portalNotesGrid");
     var noNotesMsg = document.getElementById("noNotesMsg");
