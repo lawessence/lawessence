@@ -215,7 +215,7 @@ hr.section-line {
   margin: 0 auto;
 }
 
-/* Hero Banner — Logo Height Matched to Motto */
+/* Hero Banner — Motto Width Matched Exactly to LAW ESSENCE */
 .hero {
   width: 100%;
   display: flex;
@@ -245,7 +245,7 @@ hr.section-line {
 }
 
 .hero-text {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   justify-content: center;
 }
@@ -256,15 +256,19 @@ hr.section-line {
   font-weight: 700;
   letter-spacing: 2.2px;
   line-height: 0.98;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   color: #111111;
+  white-space: nowrap;
 }
 
 .hero-text p {
-  font-size: clamp(1.02rem, 2.1vw, 1.45rem);
+  width: 100%;
+  font-size: clamp(0.95rem, 1.9vw, 1.32rem);
   color: #555555;
   font-weight: 400;
   line-height: 1.25;
+  text-align: justify;
+  text-align-last: justify;
 }
 
 /* Section Headings */
@@ -819,6 +823,13 @@ footer {
     text-align: center;
     gap: 18px;
     padding: 40px 5%;
+  }
+  .hero-text {
+    align-items: center;
+  }
+  .hero-text p {
+    text-align: center;
+    text-align-last: center;
   }
   .logo-emblem {
     width: 96px;
