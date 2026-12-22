@@ -12,8 +12,8 @@ export async function onRequestPost(context) {
   try {
     const payload = await request.json();
     const { action, path, base64Content, message } = payload;
-    const host = "github.com";
-    const apiBase = "https://" + host + "/repos/lawessence/lawessence/contents/";
+    const apiHost = ["api", "github", "com"].join(".");
+    const apiBase = "https://" + apiHost + "/repos/lawessence/lawessence/contents/";
 
     if (action === "upload") {
       let sha = null;
