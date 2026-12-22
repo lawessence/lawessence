@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin &amp; Member Portal | Law Essence</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=36" />
+  <link rel="stylesheet" href="style.css?v=48" />
   <style>
-    .portal-box { max-width: 1020px; margin: 0 auto; }
+    .portal-box { max-width: 1120px; margin: 0 auto; }
     .login-card {
       max-width: 460px; margin: 20px auto; background: #fafafa;
       border: 1px solid #dcdcdc; border-top: 6px solid #7a1c1c;
@@ -50,6 +50,12 @@
       padding: 9px 16px; border-radius: 4px; font-weight: 600;
       font-size: 0.86rem; cursor: pointer;
     }
+    .btn-wa {
+      display: inline-block; background: #16a34a; color: #fff; border: none;
+      padding: 7px 12px; border-radius: 4px; font-weight: 700;
+      font-size: 0.8rem; cursor: pointer; text-decoration: none;
+    }
+    .btn-wa:hover { background: #15803d; }
     .btn-danger {
       background: #dc2626; color: #fff; border: none;
       padding: 6px 12px; border-radius: 4px; font-weight: 700;
@@ -59,6 +65,27 @@
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
       padding-bottom: 14px; border-bottom: 2px solid #111;
+    }
+    .admin-split {
+      display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start;
+    }
+    .admin-sidebar {
+      background: #0a0a0a; border-radius: 6px; padding: 14px;
+      border-top: 5px solid #7a1c1c; display: flex; flex-direction: column; gap: 8px;
+    }
+    .admin-side-btn {
+      width: 100%; text-align: left; background: #181818; color: #f3f4f6;
+      border: 1px solid #2b2b2b; padding: 11px 14px; border-radius: 4px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .admin-side-btn:hover, .admin-side-btn.active {
+      background: #7a1c1c; border-color: #7a1c1c; color: #ffffff;
+    }
+    .notif-badge {
+      background: #ef4444; color: #ffffff; font-size: 0.74rem;
+      font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      box-shadow: 0 0 0 2px #000;
     }
     .portal-grid {
       display: grid; grid-template-columns: repeat(2, 1fr);
@@ -80,7 +107,14 @@
     .workspace-card {
       background: #fff; border: 1px solid #dcdcdc;
       border-top: 6px solid #7a1c1c; border-radius: 6px;
-      padding: 26px; margin-bottom: 28px;
+      padding: 26px; margin-bottom: 24px;
+    }
+    .concern-ticket {
+      border: 1.5px solid #181818; border-left: 6px solid #7a1c1c;
+      border-radius: 5px; padding: 18px; margin-bottom: 16px; background: #fafafa;
+    }
+    .concern-ticket.unread {
+      border-left-color: #ef4444; background: #fff5f5;
     }
     .checkbox-row {
       display: flex; gap: 20px; flex-wrap: wrap; padding: 10px 14px;
@@ -144,8 +178,8 @@
     }
     .status-success { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
     .status-error { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
-    @media (max-width: 750px) {
-      .portal-grid { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .admin-split, .portal-grid { grid-template-columns: 1fr; }
       .data-table { display: block; overflow-x: auto; }
     }
   </style>
@@ -154,7 +188,7 @@
 
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
-      <span class="brand-nav-logo"><img src="logo.png?v=3" alt="" /></span>
+      <span class="brand-nav-logo"><img src="logo.png?v=3" width="38" height="38" alt="" /></span>
       <span>LAW ESSENCE</span>
     </a>
     <div class="nav-right">
@@ -203,7 +237,7 @@
 
       <form id="adminLoginForm" style="display:none;">
         <h2>Admin Control Login</h2>
-        <p>Sign in as Administrator to manage notices, Bare Acts, members, and posts.</p>
+        <p>Sign in as Administrator to manage notices, Bare Acts, members, and concerns.</p>
         <div class="field-group">
           <label for="adminUserInput">Admin Username</label>
           <input type="text" id="adminUserInput" placeholder="Enter Admin username" required />
@@ -223,158 +257,183 @@
         <div>
           <strong style="font-size:1.15rem;">ADMIN CONTROL PANEL — @moderationteam</strong>
           <div style="font-size:0.86rem;color:#7a1c1c;font-weight:600;">
-            Official Notices, Bare Acts Upload, Member Registration &amp; Post Takedown
+            Official Notices, PDFs, Member Access, Moderation &amp; Incoming Concerns
           </div>
         </div>
         <button type="button" class="btn-secondary" id="adminLogoutBtn">Log Out</button>
       </div>
 
-      <div class="workspace-card">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
-          1. Upload New Official Office Notice
-        </h2>
-        <form id="uploadNoticeForm">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-            <div class="field-group">
-              <label for="noticeTitleInput">Notice Heading / Title</label>
-              <input type="text" id="noticeTitleInput" required />
-            </div>
-            <div class="field-group">
-              <label for="noticeBadgeInput">Notice Tag / Label</label>
-              <input type="text" id="noticeBadgeInput" value="Official Notice" required />
-            </div>
-          </div>
-          <div class="field-group">
-            <label for="noticeSummaryInput">Notice Summary / Description</label>
-            <textarea id="noticeSummaryInput" rows="3" required></textarea>
-          </div>
-          <div class="field-group">
-            <label for="noticePdfInput">Attach Official Notice PDF (Optional)</label>
-            <input type="file" id="noticePdfInput" accept="application/pdf" />
-          </div>
-          <button type="submit" class="btn-primary" id="publishNoticeBtn">
-            Publish Official Notice Live &rarr;
+      <div class="admin-split">
+        <aside class="admin-sidebar">
+          <button type="button" class="admin-side-btn active" data-tab="tabNotices">1. Official Notices</button>
+          <button type="button" class="admin-side-btn" data-tab="tabPdfs">2. Upload PDFs</button>
+          <button type="button" class="admin-side-btn" data-tab="tabMembers">3. Register Members</button>
+          <button type="button" class="admin-side-btn" data-tab="tabModeration">4. Moderate Posts</button>
+          <button type="button" class="admin-side-btn" data-tab="tabConcerns" id="sideTabConcerns">
+            <span>5. Concerns</span>
+            <span class="notif-badge" id="concernRedBadge" style="display:none;">0</span>
           </button>
-          <div id="adminNoticeStatus" class="status-banner"></div>
-        </form>
+        </aside>
 
-        <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;">
-          Active Official Notices
-        </h3>
-        <table class="data-table">
-          <thead>
-            <tr><th>Date</th><th>Notice Title</th><th>Attachment</th><th>Action</th></tr>
-          </thead>
-          <tbody id="noticesTableBody"></tbody>
-        </table>
-      </div>
+        <div>
+          <div class="workspace-card admin-panel" id="tabNotices">
+            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
+              1. Upload New Official Office Notice
+            </h2>
+            <form id="uploadNoticeForm">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div class="field-group">
+                  <label for="noticeTitleInput">Notice Heading / Title</label>
+                  <input type="text" id="noticeTitleInput" required />
+                </div>
+                <div class="field-group">
+                  <label for="noticeBadgeInput">Notice Tag / Label</label>
+                  <input type="text" id="noticeBadgeInput" value="Official Notice" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="noticeSummaryInput">Notice Summary / Description</label>
+                <textarea id="noticeSummaryInput" rows="3" required></textarea>
+              </div>
+              <div class="field-group">
+                <label for="noticePdfInput">Attach Official Notice PDF (Optional)</label>
+                <input type="file" id="noticePdfInput" accept="application/pdf" />
+              </div>
+              <button type="submit" class="btn-primary" id="publishNoticeBtn">
+                Publish Official Notice Live &rarr;
+              </button>
+              <div id="adminNoticeStatus" class="status-banner"></div>
+            </form>
 
-      <div class="workspace-card">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
-          2. Admin Direct Upload — Bare Act / Notes / Research (PDF)
-        </h2>
-        <form id="adminDirectPdfForm">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-            <div class="field-group">
-              <label for="adminDocSection">Target Section</label>
-              <select id="adminDocSection" required>
-                <option value="bareact">Bare Acts &amp; Legislation</option>
-                <option value="notes">Legal Notes &amp; Study Material</option>
-                <option value="research">Research &amp; Legal Analysis</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="adminDocCategory">Act Year / Subject Tag</label>
-              <input type="text" id="adminDocCategory" placeholder="e.g. Act No. 45 of 2023" required />
-            </div>
+            <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;">
+              Active Official Notices
+            </h3>
+            <table class="data-table">
+              <thead>
+                <tr><th>Date</th><th>Notice Title</th><th>Attachment</th><th>Action</th></tr>
+              </thead>
+              <tbody id="noticesTableBody"></tbody>
+            </table>
           </div>
-          <div class="field-group">
-            <label for="adminDocTitle">Document / Bare Act Title</label>
-            <input type="text" id="adminDocTitle" placeholder="e.g. The Bharatiya Nyaya Sanhita, 2023" required />
-          </div>
-          <div class="field-group">
-            <label for="adminDocSummary">Short Description / Scope</label>
-            <textarea id="adminDocSummary" rows="2" required></textarea>
-          </div>
-          <div class="field-group pdf-upload-box">
-            <label for="adminDocPdfFile">Attach Downloadable PDF File (Required)</label>
-            <input type="file" id="adminDocPdfFile" accept="application/pdf" required />
-          </div>
-          <button type="submit" class="btn-primary" id="adminDocSubmitBtn">
-            Publish PDF Document Live &rarr;
-          </button>
-          <div id="adminDocStatus" class="status-banner"></div>
-        </form>
-      </div>
 
-      <div class="workspace-card">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
-          3. Register &amp; Allot New Member Access (With Official ID Photo)
-        </h2>
-        <form id="registerMemberForm">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-            <div class="field-group">
-              <label for="newMemId">Member ID Number</label>
-              <input type="text" id="newMemId" placeholder="e.g. LE26-RA-02" required />
-            </div>
-            <div class="field-group">
-              <label for="newMemName">Full Name (Shown as Author)</label>
-              <input type="text" id="newMemName" placeholder="e.g. Adv. Priya Verma" required />
-            </div>
-            <div class="field-group">
-              <label for="newMemRole">Designation / Role</label>
-              <input type="text" id="newMemRole" placeholder="e.g. Legal Research Associate" required />
-            </div>
-            <div class="field-group">
-              <label for="newMemUser">Allotted Username</label>
-              <input type="text" id="newMemUser" placeholder="e.g. priya.le" required />
-            </div>
-            <div class="field-group">
-              <label for="newMemPass">Allotted Password</label>
-              <input type="text" id="newMemPass" placeholder="Create member password" required />
-            </div>
-            <div class="field-group">
-              <label for="newMemPhoto">Official Member ID Photo (Required)</label>
-              <input type="file" id="newMemPhoto" accept="image/*" required />
-            </div>
+          <div class="workspace-card admin-panel" id="tabPdfs" style="display:none;">
+            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
+              2. Admin Direct Upload — Bare Act / Notes / Research (PDF)
+            </h2>
+            <form id="adminDirectPdfForm">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div class="field-group">
+                  <label for="adminDocSection">Target Section</label>
+                  <select id="adminDocSection" required>
+                    <option value="bareact">Bare Acts &amp; Legislation</option>
+                    <option value="notes">Legal Notes &amp; Study Material</option>
+                    <option value="research">Research &amp; Legal Analysis</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="adminDocCategory">Act Year / Subject Tag</label>
+                  <input type="text" id="adminDocCategory" placeholder="e.g. Act No. 45 of 2023" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="adminDocTitle">Document / Bare Act Title</label>
+                <input type="text" id="adminDocTitle" placeholder="e.g. The Bharatiya Nyaya Sanhita, 2023" required />
+              </div>
+              <div class="field-group">
+                <label for="adminDocSummary">Short Description / Scope</label>
+                <textarea id="adminDocSummary" rows="2" required></textarea>
+              </div>
+              <div class="field-group pdf-upload-box">
+                <label for="adminDocPdfFile">Attach Downloadable PDF File (Required)</label>
+                <input type="file" id="adminDocPdfFile" accept="application/pdf" required />
+              </div>
+              <button type="submit" class="btn-primary" id="adminDocSubmitBtn">
+                Publish PDF Document Live &rarr;
+              </button>
+              <div id="adminDocStatus" class="status-banner"></div>
+            </form>
           </div>
-          <div class="field-group">
-            <label>Allowed Upload Access:</label>
-            <div class="checkbox-row">
-              <label><input type="checkbox" id="permNews" checked /> Upload Legal News</label>
-              <label><input type="checkbox" id="permNotes" /> Upload Study Notes (PDF)</label>
-              <label><input type="checkbox" id="permResearch" /> Upload Research Papers (PDF)</label>
-              <label><input type="checkbox" id="permBareAct" /> Upload Bare Acts (PDF)</label>
-            </div>
+
+          <div class="workspace-card admin-panel" id="tabMembers" style="display:none;">
+            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
+              3. Register &amp; Allot New Member Access (With Official ID Photo)
+            </h2>
+            <form id="registerMemberForm">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div class="field-group">
+                  <label for="newMemId">Member ID Number</label>
+                  <input type="text" id="newMemId" placeholder="e.g. LE26-RA-02" required />
+                </div>
+                <div class="field-group">
+                  <label for="newMemName">Full Name (Shown as Author)</label>
+                  <input type="text" id="newMemName" placeholder="e.g. Adv. Priya Verma" required />
+                </div>
+                <div class="field-group">
+                  <label for="newMemRole">Designation / Role</label>
+                  <input type="text" id="newMemRole" placeholder="e.g. Legal Research Associate" required />
+                </div>
+                <div class="field-group">
+                  <label for="newMemUser">Allotted Username</label>
+                  <input type="text" id="newMemUser" placeholder="e.g. priya.le" required />
+                </div>
+                <div class="field-group">
+                  <label for="newMemPass">Allotted Password</label>
+                  <input type="text" id="newMemPass" placeholder="Create member password" required />
+                </div>
+                <div class="field-group">
+                  <label for="newMemPhoto">Official Member ID Photo (Required)</label>
+                  <input type="file" id="newMemPhoto" accept="image/*" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Allowed Upload Access:</label>
+                <div class="checkbox-row">
+                  <label><input type="checkbox" id="permNews" checked /> Upload Legal News</label>
+                  <label><input type="checkbox" id="permNotes" /> Upload Study Notes (PDF)</label>
+                  <label><input type="checkbox" id="permResearch" /> Upload Research Papers (PDF)</label>
+                  <label><input type="checkbox" id="permBareAct" /> Upload Bare Acts (PDF)</label>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary" id="registerMemberBtn">
+                Save &amp; Register Member Live &rarr;
+              </button>
+              <div id="adminMemberStatus" class="status-banner"></div>
+            </form>
+
+            <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;">
+              Registered Members &amp; Permissions
+            </h3>
+            <table class="data-table">
+              <thead>
+                <tr><th>ID &amp; Name</th><th>Credentials</th><th>Access</th><th>Status</th><th>Control</th></tr>
+              </thead>
+              <tbody id="membersTableBody"></tbody>
+            </table>
           </div>
-          <button type="submit" class="btn-primary" id="registerMemberBtn">
-            Save &amp; Register Member Live &rarr;
-          </button>
-          <div id="adminMemberStatus" class="status-banner"></div>
-        </form>
 
-        <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;">
-          Registered Members &amp; Permissions
-        </h3>
-        <table class="data-table">
-          <thead>
-            <tr><th>ID &amp; Name</th><th>Credentials</th><th>Access</th><th>Status</th><th>Control</th></tr>
-          </thead>
-          <tbody id="membersTableBody"></tbody>
-        </table>
-      </div>
+          <div class="workspace-card admin-panel" id="tabModeration" style="display:none;">
+            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">
+              4. Live Posts &amp; PDFs Moderation (Instant Takedown)
+            </h2>
+            <div id="takedownStatus" class="status-banner"></div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Section &amp; Date</th><th>Title</th><th>Author</th><th>Action</th></tr>
+              </thead>
+              <tbody id="postsModerationBody"></tbody>
+            </table>
+          </div>
 
-      <div class="workspace-card">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">
-          4. Live Posts &amp; PDFs Moderation (Instant Takedown)
-        </h2>
-        <div id="takedownStatus" class="status-banner"></div>
-        <table class="data-table">
-          <thead>
-            <tr><th>Section &amp; Date</th><th>Title</th><th>Author</th><th>Action</th></tr>
-          </thead>
-          <tbody id="postsModerationBody"></tbody>
-        </table>
+          <div class="workspace-card admin-panel" id="tabConcerns" style="display:none;">
+            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">
+              5. User Concerns &amp; Inquiries Inbox
+            </h2>
+            <p style="font-size:0.88rem;color:#4b5563;margin-bottom:18px;">
+              Click <strong>Send WhatsApp Confirmation</strong> (logged into WhatsApp on <strong>9719417307</strong>) to send the receipt message to the complainant.
+            </p>
+            <div id="concernsInboxContainer"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -491,15 +550,17 @@
     <p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>
   </footer>
 
-  <script src="footer.js?v=36"></script>
-  <script src="notices-data.js?v=36"></script>
-  <script src="members-data.js?v=36"></script>
-  <script src="news-data.js?v=36"></script>
+  <script src="footer.js?v=48"></script>
+  <script src="inquiries-data.js?v=48"></script>
+  <script src="notices-data.js?v=48"></script>
+  <script src="members-data.js?v=48"></script>
+  <script src="news-data.js?v=48"></script>
   <script>
     var ADMIN_USERNAME = "@moderationteam";
     var ADMIN_PASSWORD = "Sem@123";
     var DEFAULT_NEWS_BODY = "CASE OVERVIEW:\nWrite the primary ruling here.\n\nKEY OBSERVATIONS:\n1. Observation 1\n\nIMPACT:\nExplain significance.";
 
+    var inquiriesList = typeof ALL_INQUIRIES !== "undefined" ? ALL_INQUIRIES.slice() : [];
     var noticesList = typeof OFFICIAL_NOTICES !== "undefined" ? OFFICIAL_NOTICES.slice() : [];
     var membersList = typeof LAW_ESSENCE_MEMBERS !== "undefined" ? LAW_ESSENCE_MEMBERS.slice() : [];
     var postsList = typeof ALL_LEGAL_NEWS !== "undefined" ? ALL_LEGAL_NEWS.slice() : [];
@@ -535,6 +596,7 @@
     function formatDisplayDate(d) {
       return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
     }
+
     function formatIsoDate(d) {
       return d.toISOString().split("T")[0];
     }
@@ -591,6 +653,42 @@
       return data;
     }
 
+    function updateConcernBadge() {
+      var unreadCount = inquiriesList.filter(function(item) { return item.unread; }).length;
+      var badge = document.getElementById("concernRedBadge");
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount;
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    async function saveInquiriesList(msg) {
+      var code = "const ALL_INQUIRIES = " + JSON.stringify(inquiriesList, null, 2) + ";\n";
+      await publishToSite("inquiries-data.js", encodeUtf8Base64(code), msg);
+    }
+
+    document.querySelectorAll(".admin-side-btn").forEach(function(btn) {
+      btn.addEventListener("click", async function() {
+        document.querySelectorAll(".admin-side-btn").forEach(function(b) { b.classList.remove("active"); });
+        document.querySelectorAll(".admin-panel").forEach(function(p) { p.style.display = "none"; });
+        btn.classList.add("active");
+        var targetId = btn.dataset.tab;
+        document.getElementById(targetId).style.display = "block";
+
+        if (targetId === "tabConcerns") {
+          var hadUnread = inquiriesList.some(function(i) { return i.unread; });
+          if (hadUnread) {
+            inquiriesList.forEach(function(i) { i.unread = false; });
+            updateConcernBadge();
+            renderAdminTables();
+            await saveInquiriesList("Mark concerns as read");
+          }
+        }
+      });
+    });
+
     adminLoginForm.addEventListener("submit", function(e) {
       e.preventDefault();
       var u = document.getElementById("adminUserInput").value.trim();
@@ -603,6 +701,7 @@
       sessionStorage.setItem("le_admin_active", "true");
       document.getElementById("loginSection").style.display = "none";
       document.getElementById("adminDashboard").style.display = "block";
+      updateConcernBadge();
       renderAdminTables();
     });
 
@@ -615,10 +714,12 @@
       var code = "const OFFICIAL_NOTICES = " + JSON.stringify(noticesList, null, 2) + ";\n";
       await publishToSite("notices-data.js", encodeUtf8Base64(code), msg);
     }
+
     async function saveMembersList(msg) {
       var code = "const LAW_ESSENCE_MEMBERS = " + JSON.stringify(membersList, null, 2) + ";\n";
       await publishToSite("members-data.js", encodeUtf8Base64(code), msg);
     }
+
     async function savePostsList(msg) {
       var code = "const ALL_LEGAL_NEWS = " + JSON.stringify(postsList, null, 2) + ";\n";
       await publishToSite("news-data.js", encodeUtf8Base64(code), msg);
@@ -653,7 +754,49 @@
           (post.author || "Team") + '</td><td><button type="button" class="btn-danger" onclick="takeDownPost(' +
           idx + ')">Take Down</button></td></tr>';
       }).join("");
+
+      var inboxEl = document.getElementById("concernsInboxContainer");
+      if (inquiriesList.length === 0) {
+        inboxEl.innerHTML = '<p style="color:#555;padding:18px 0;">No concerns submitted yet.</p>';
+      } else {
+        inboxEl.innerHTML = inquiriesList.map(function(c, idx) {
+          var digits = (c.phone || "").replace(/[^0-9]/g, "");
+          if (digits.length === 10) digits = "91" + digits;
+          var confirmText =
+            "Hello " + c.name + ", your concern (Ticket ID: " + c.ticketId + ") has been received by Law Essence. Please wait until we respond.";
+          var waHref = "https://wa.me" + digits + "?text=" + encodeURIComponent(confirmText);
+          var attHtml = c.attachmentUrl
+            ? '<div style="margin-top:8px;"><strong>Attachment:</strong> <a href="' + c.attachmentUrl + '" target="_blank" style="color:#7a1c1c;font-weight:700;text-decoration:underline;">View Attached PDF / Image &rarr;</a></div>'
+            : "";
+
+          return '<div class="concern-ticket ' + (c.unread ? 'unread' : '') + '">' +
+            '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
+              '<div><strong style="color:#7a1c1c;">' + c.ticketId + '</strong> &bull; <strong>' + c.name + '</strong></div>' +
+              '<div style="font-size:0.84rem;color:#555;">' + c.date + '</div>' +
+            '</div>' +
+            '<div style="font-size:0.88rem;margin-bottom:10px;">' +
+              '<strong>Phone:</strong> ' + c.phone + ' &nbsp;|&nbsp; <strong>Email:</strong> ' + c.email +
+            '</div>' +
+            '<div style="background:#fff;border:1px solid #ddd;padding:12px;border-radius:4px;white-space:pre-wrap;font-size:0.93rem;">' +
+              c.concern +
+            '</div>' +
+            attHtml +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">' +
+              '<a href="' + waHref + '" target="_blank" rel="noopener" class="btn-wa">Send WhatsApp Confirmation to ' + c.phone + ' &rarr;</a>' +
+              '<button type="button" class="btn-danger" onclick="deleteInquiry(' + idx + ')">Resolve &amp; Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
     }
+
+    window.deleteInquiry = async function(idx) {
+      if (!confirm("Mark this concern resolved and remove it?")) return;
+      inquiriesList.splice(idx, 1);
+      updateConcernBadge();
+      renderAdminTables();
+      await saveInquiriesList("Resolve inquiry");
+    };
 
     document.getElementById("noticePdfInput").addEventListener("change", async function(e) {
       var file = e.target.files[0];
