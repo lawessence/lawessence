@@ -5,7 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us | Law Essence</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=46" />
+  <link rel="stylesheet" href="style.css?v=48" />
+  <style>
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .maroon-id {
+      color: #7a1c1c;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .maroon-id:hover {
+      text-decoration: underline;
+    }
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-field {
+      margin-bottom: 16px;
+    }
+    .form-field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+    .form-field input[type="text"],
+    .form-field input[type="tel"],
+    .form-field input[type="email"],
+    .form-field input[type="file"],
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #181818;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: #111111;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: #7a1c1c;
+    }
+    .word-counter {
+      text-align: right;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+    .submit-inquiry-btn {
+      background: #7a1c1c;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .submit-inquiry-btn:hover {
+      background: #000000;
+    }
+    .receipt-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: #ecfdf5;
+      border: 1.5px solid #059669;
+      border-left: 6px solid #059669;
+      border-radius: 5px;
+      color: #065f46;
+      font-size: 0.96rem;
+    }
+    @media (max-width: 720px) {
+      .inquiry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -49,43 +137,195 @@
       CONTACT TEAM LAW ESSENCE
     </h1>
 
-    <div class="contact-layout">
+    <div class="contact-stack">
       <div class="contact-info-box">
         <h2>Direct Channels</h2>
         <div class="contact-item">
           <strong>Official Email</strong>
-          <span>moderation.team.lawessence@gmail.com</span>
+          <a href="mailto:moderation.team.lawessence@gmail.com" class="maroon-id">moderation.team.lawessence@gmail.com</a>
         </div>
         <div class="contact-item">
           <strong>WhatsApp Helpline</strong>
-          <span>+91-9410779900</span>
+          <a href="https://wa.me" target="_blank" rel="noopener" class="maroon-id">+91-9410779900</a>
         </div>
         <div class="contact-item">
           <strong>Telegram Handle</strong>
-          <span>@lawessence</span>
+          <a href="https://t.me" target="_blank" rel="noopener" class="maroon-id">@lawessence</a>
         </div>
         <div class="contact-item">
-          <strong>Instagram &amp; X (Twitter)</strong>
-          <span>@lawessence_</span>
+          <strong>Instagram Account</strong>
+          <a href="https://instagram.com_" target="_blank" rel="noopener" class="maroon-id">@lawessence_</a>
+        </div>
+        <div class="contact-item" style="margin-bottom:0;">
+          <strong>X (Twitter) Account</strong>
+          <a href="https://x.com_" target="_blank" rel="noopener" class="maroon-id">@lawessence_</a>
         </div>
       </div>
 
       <div class="contact-form-box">
-        <h2>Submit an Inquiry</h2>
-        <p style="font-size:0.95rem;color:#333;margin-bottom:22px;line-height:1.6;">
-          Click below to submit your academic query, research submission, or feedback directly through our official Google Form.
+        <h2>Submit an Inquiry / Concern</h2>
+        <p style="font-size:0.92rem;color:#4b5563;margin-bottom:20px;">
+          Fill out the mandatory fields below. Your concern will be routed directly to the Law Essence Moderation Portal.
         </p>
-        <a href="https://forms.gle" target="_blank" rel="noopener" class="bar-btn" style="background:#7a1c1c;">
-          Open Official Inquiry Form &rarr;
-        </a>
+
+        <form id="directInquiryForm">
+          <div class="inquiry-grid">
+            <div class="form-field">
+              <label for="inqName">Full Name *</label>
+              <input type="text" id="inqName" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-field">
+              <label for="inqPhone">Phone Number (WhatsApp) *</label>
+              <input type="tel" id="inqPhone" placeholder="e.g. 9876543210" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="inqEmail">Email Address *</label>
+            <input type="email" id="inqEmail" placeholder="Enter your email address" required />
+          </div>
+
+          <div class="form-field">
+            <label for="inqConcern">Your Concern / Inquiry (Max 1000 Words) *</label>
+            <textarea id="inqConcern" rows="7" placeholder="Describe your query, submission, or concern in detail..." required></textarea>
+            <div class="word-counter" id="wordCounterText">0 / 1000 words</div>
+          </div>
+
+          <div class="form-field">
+            <label for="inqAttachment">Attach Relevant PDF or Image (Optional)</label>
+            <input type="file" id="inqAttachment" accept="application/pdf,image/*" />
+          </div>
+
+          <button type="submit" class="submit-inquiry-btn" id="inqSubmitBtn">
+            Submit Concern &rarr;
+          </button>
+        </form>
+
+        <div class="receipt-box" id="inquiryReceiptBox"></div>
       </div>
     </div>
   </main>
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=46"></script>
-  <script src="news-data.js?v=46"></script>
-  <script src="search.js?v=46"></script>
+  <script src="footer.js?v=48"></script>
+  <script src="inquiries-data.js?v=48"></script>
+  <script src="news-data.js?v=48"></script>
+  <script src="search.js?v=48"></script>
+  <script>
+    var concernBox = document.getElementById("inqConcern");
+    var counterEl = document.getElementById("wordCounterText");
+
+    function countWords(text) {
+      var trimmed = text.trim();
+      return trimmed ? trimmed.split(/\s+/).length : 0;
+    }
+
+    concernBox.addEventListener("input", function() {
+      var words = countWords(concernBox.value);
+      counterEl.textContent = words + " / 1000 words";
+      counterEl.style.color = words > 1000 ? "#dc2626" : "#4b5563";
+    });
+
+    function fileToBase64(file) {
+      return new Promise(function(resolve, reject) {
+        var r = new FileReader();
+        r.onload = function() { resolve(r.result.split(",")[1]); };
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function encodeUtf8Base64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    document.getElementById("directInquiryForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      var name = document.getElementById("inqName").value.trim();
+      var phone = document.getElementById("inqPhone").value.trim();
+      var email = document.getElementById("inqEmail").value.trim();
+      var concern = concernBox.value.trim();
+      var fileInput = document.getElementById("inqAttachment");
+      var submitBtn = document.getElementById("inqSubmitBtn");
+      var receiptBox = document.getElementById("inquiryReceiptBox");
+
+      var words = countWords(concern);
+      if (words > 1000) {
+        alert("Please keep your concern within 1000 words (currently " + words + " words).");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting Concern...";
+      var attachmentUrl = "";
+
+      try {
+        if (fileInput.files && fileInput.files[0]) {
+          submitBtn.textContent = "Uploading Attachment...";
+          var file = fileInput.files[0];
+          var b64 = await fileToBase64(file);
+          var cleanFile = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
+          var uploadPath = "inquiries/" + Date.now() + "-" + cleanFile;
+
+          var upRes = await fetch("/api/publish", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "upload",
+              path: uploadPath,
+              base64Content: b64,
+              message: "Inquiry attachment from " + name
+            })
+          });
+          if (!upRes.ok) throw new Error("Attachment upload failed.");
+          attachmentUrl = uploadPath;
+        }
+
+        var existingList = typeof ALL_INQUIRIES !== "undefined" ? ALL_INQUIRIES.slice() : [];
+        var ticketId = "LE-" + Date.now().toString().slice(-6);
+        var nowStr = new Date().toLocaleString("en-IN", {
+          day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+
+        existingList.unshift({
+          ticketId: ticketId,
+          date: nowStr,
+          name: name,
+          phone: phone,
+          email: email,
+          concern: concern,
+          attachmentUrl: attachmentUrl,
+          unread: true
+        });
+
+        var jsCode = "const ALL_INQUIRIES = " + JSON.stringify(existingList, null, 2) + ";\n";
+        var saveRes = await fetch("/api/publish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "upload",
+            path: "inquiries-data.js",
+            base64Content: encodeUtf8Base64(jsCode),
+            message: "New concern " + ticketId + " from " + name
+          })
+        });
+        if (!saveRes.ok) throw new Error("Could not save inquiry.");
+
+        document.getElementById("directInquiryForm").reset();
+        counterEl.textContent = "0 / 1000 words";
+
+        receiptBox.style.display = "block";
+        receiptBox.innerHTML =
+          "<strong>Concern Received! (Ticket ID: " + ticketId + ")</strong>" +
+          "<p style='margin-top:6px;'>Thank you, <strong>" + name + "</strong>. Your concern has been received by the Law Essence team. Please wait until we respond.</p>";
+      } catch (err) {
+        alert("Submission error: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Concern →";
+      }
+    });
+  </script>
 </body>
 </html>
