@@ -12,5 +12,18 @@ const LAW_ESSENCE_MEMBERS = [
       "notes": true,
       "research": true
     }
+  },
+  {
+    "memberId": "LE26VD010",
+    "name": "Ved Dixit",
+    "role": "Owner",
+    "username": "@lawessence.veddixit",
+    "password": "veddixit.le.010",
+    "active": true,
+    "permissions": {
+      "news": true,
+      "notes": true,
+      "research": true
+    }
   }
 ];
