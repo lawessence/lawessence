@@ -20,7 +20,6 @@
     searchShortcutBtn.type = "button";
     searchShortcutBtn.className = "mobile-search-btn";
     searchShortcutBtn.setAttribute("aria-label", "Search");
-    searchShortcutBtn.style.cssText = "background:transparent;border:1.5px solid #444;color:#fff;padding:6px 9px;border-radius:5px;cursor:pointer;margin-left:auto;flex-shrink:0;";
     searchShortcutBtn.innerHTML =
       '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">' +
       '<path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>' +
@@ -44,18 +43,26 @@
 
     function applyResponsiveLayout() {
       var isMobile = window.innerWidth <= 900;
+      var ul = navRight.querySelector(".nav-links");
+      var listItems = navRight.querySelectorAll(".nav-links li");
+      var links = navRight.querySelectorAll(".nav-links a");
+      var searchBox = navRight.querySelector(".nav-search");
+      var searchInp = navRight.querySelector(".nav-search input");
+
       if (isMobile) {
         navbar.style.cssText = "background:#000;color:#fff;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;padding:10px 14px;border-bottom:3px solid #c41e3a;position:sticky;top:0;z-index:1000;";
         toggleBtn.style.display = "inline-flex";
         searchShortcutBtn.style.display = "inline-flex";
         closeBtn.style.display = "block";
         navRight.style.cssText = "position:fixed;top:0;left:" + (isDrawerOpen ? "0" : "-300px") + ";width:270px;height:100vh;background:#000;border-right:3px solid #7a1c1c;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px 18px 28px;gap:12px;z-index:1100;overflow-y:auto;transition:left 0.25s ease;";
-        var ul = navRight.querySelector(".nav-links");
-        if (ul) ul.style.cssText = "list-style:none;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;";
-        var searchBox = navRight.querySelector(".nav-search");
+        if (ul) ul.style.cssText = "list-style:none;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;margin:0;padding:0;";
+        listItems.forEach(function(li) { li.style.width = "100%"; });
+        links.forEach(function(a) {
+          var isActive = a.classList.contains("active");
+          a.style.cssText = "display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding:12px 16px;font-size:1rem;font-weight:600;border-radius:5px;border:1px solid " + (isActive ? "#7a1c1c" : "#262626") + ";background:" + (isActive ? "#7a1c1c" : "#141414") + ";color:#ffffff;box-sizing:border-box;";
+        });
         if (searchBox) searchBox.style.cssText = "position:relative;display:flex;width:100%;margin-top:8px;";
-        var searchInp = navRight.querySelector(".nav-search input");
-        if (searchInp) searchInp.style.width = "100%";
+        if (searchInp) searchInp.style.cssText = "width:100%;padding:11px 36px 11px 14px;border-radius:5px;border:1.5px solid #333;background:#141414;color:#fff;font-size:0.95rem;box-sizing:border-box;";
       } else {
         isDrawerOpen = false;
         navbar.style.cssText = "";
@@ -63,12 +70,11 @@
         searchShortcutBtn.style.display = "none";
         closeBtn.style.display = "none";
         navRight.style.cssText = "";
-        var ulDesk = navRight.querySelector(".nav-links");
-        if (ulDesk) ulDesk.style.cssText = "";
-        var searchDesk = navRight.querySelector(".nav-search");
-        if (searchDesk) searchDesk.style.cssText = "";
-        var inpDesk = navRight.querySelector(".nav-search input");
-        if (inpDesk) inpDesk.style.width = "";
+        if (ul) ul.style.cssText = "";
+        listItems.forEach(function(li) { li.style.cssText = ""; });
+        links.forEach(function(a) { a.style.cssText = ""; });
+        if (searchBox) searchBox.style.cssText = "";
+        if (searchInp) searchInp.style.cssText = "";
         backdrop.style.display = "none";
         document.body.style.overflow = "";
       }
