@@ -16,21 +16,6 @@ const ALL_LEGAL_NEWS = [
     ]
   },
   {
-    "id": "sc-wellbeing-dec-2026",
-    "postedDate": "2026-12-20",
-    "year": "2026",
-    "category": "Supreme Court",
-    "date": "December 20, 2026",
-    "title": "Supreme Court Issues Article 142 Framework for Student Mental Health Safeguards",
-    "summary": "Landmark directives issued by the Supreme Court for universities and higher education campuses.",
-    "image": "https://unsplash.com",
-    "content": [
-      "In a landmark intervention exercising its plenary powers under Article 142 of the Constitution of India, the Supreme Court has laid down comprehensive institutional safeguards aimed at protecting student mental health across universities, coaching centers, and professional institutions.",
-      "The Bench emphasized that educational institutions bear a constitutional duty of care toward students residing on or attending their campuses, linking psychological well-being directly to the Right to Life and Dignity under Article 21.",
-      "Institutions have been directed to establish accessible counseling cells, conduct periodic mental health audits, and ensure grievance redressal mechanisms operate without academic retaliation."
-    ]
-  },
-  {
     "id": "hc-digital-privacy-nov-2026",
     "postedDate": "2026-11-18",
     "year": "2026",
