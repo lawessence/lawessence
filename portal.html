@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin &amp; Member Portal | Law Essence</title>
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=16" />
   <style>
     .portal-box {
       max-width: 1020px;
       margin: 0 auto;
     }
     .login-card {
-      max-width: 480px;
+      max-width: 460px;
       margin: 20px auto;
       background: #fafafa;
       border: 1px solid #dcdcdc;
@@ -325,7 +325,7 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
+  <!-- Unified Top Navigation -->
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
       <span class="brand-nav-logo">
@@ -355,7 +355,7 @@
   <main class="container portal-box">
     <h1 class="section-title">LAW ESSENCE — ADMIN &amp; MEMBER PORTAL</h1>
 
-    <!-- LOGIN SECTION -->
+    <!-- LOGIN SECTION (ONLY USERNAME & PASSWORD — ZERO GITHUB FIELDS) -->
     <div id="loginSection" class="login-card">
       <div class="login-tabs">
         <button type="button" class="login-tab-btn active" id="tabMemberLogin">Member Login</button>
@@ -364,25 +364,21 @@
 
       <form id="memberLoginForm">
         <h2>Member Sign In</h2>
-        <p>Log in using the Username and Password allotted to you by the Law Essence Admin.</p>
+        <p>Log in with your allotted Law Essence Username and Password to publish directly on the website.</p>
         <div class="field-group">
-          <label for="memUserInput">Member Username</label>
-          <input type="text" id="memUserInput" placeholder="Enter allotted username" required />
+          <label for="memUserInput">Username</label>
+          <input type="text" id="memUserInput" placeholder="Enter your username" required />
         </div>
         <div class="field-group">
-          <label for="memPassInput">Member Password</label>
-          <input type="password" id="memPassInput" placeholder="Enter allotted password" required />
+          <label for="memPassInput">Password</label>
+          <input type="password" id="memPassInput" placeholder="Enter your password" required />
         </div>
-        <div class="field-group">
-          <label for="memTokenInput">GitHub Publishing Token</label>
-          <input type="password" id="memTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" required />
-        </div>
-        <button type="submit" class="btn-primary" style="width:100%;">Sign In to Member Portal &rarr;</button>
+        <button type="submit" class="btn-primary" style="width:100%;">Sign In to Portal &rarr;</button>
       </form>
 
       <form id="adminLoginForm" style="display:none;">
         <h2>Admin Control Login</h2>
-        <p>Sign in as Administrator to register members, assign permissions, and moderate or take down live posts.</p>
+        <p>Sign in as Administrator to register members, manage access permissions, and moderate live posts.</p>
         <div class="field-group">
           <label for="adminUserInput">Admin Username</label>
           <input type="text" id="adminUserInput" placeholder="Enter Admin username" required />
@@ -390,10 +386,6 @@
         <div class="field-group">
           <label for="adminPassInput">Admin Password</label>
           <input type="password" id="adminPassInput" placeholder="Enter Admin password" required />
-        </div>
-        <div class="field-group">
-          <label for="adminTokenInput">GitHub Master Token</label>
-          <input type="password" id="adminTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" required />
         </div>
         <button type="submit" class="btn-primary" style="width:100%;">Open Admin Control Panel &rarr;</button>
       </form>
@@ -512,7 +504,7 @@
 
         <button type="button" class="portal-option" data-mode="research" id="optResearch">
           <h3>4. Upload Research Paper</h3>
-          <p>Publish legal research articles and case commentaries.</p>
+          <p>Publish official research papers (viewable &amp; downloadable by visitors).</p>
         </button>
       </div>
 
@@ -555,6 +547,11 @@
             </div>
           </div>
 
+          <div class="field-group" id="pdfAttachmentGroup" style="display:none;">
+            <label for="researchPdfInput">Upload Downloadable Research Paper PDF (Optional — Visitors Can View &amp; Download)</label>
+            <input type="file" id="researchPdfInput" accept="application/pdf" />
+          </div>
+
           <div class="field-group">
             <label for="categoryInput">2. Category / Subject Tag</label>
             <input type="text" id="categoryInput" required />
@@ -589,19 +586,33 @@
     </div>
   </main>
 
+  <!-- Unified Footer with Official Colored Social Logos & Direct Links -->
   <footer>
     <p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>
+    <div class="social-strip">
+      <a href="https://instagram.com_" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram (@lawessence_)">
+        <svg viewBox="0 0 24 24"><defs><linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path fill="url(#igGrad)" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.2 1.4C1.2 2.7.8 3.4.5 4.2.2 5 .1 5.9 0 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.2 2.1.5 2.9.3.8.7 1.5 1.4 2.2.7.7 1.3 1.1 2.2 1.4.8.3 1.6.5 2.9.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.1-.2 2.9-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.3 1.4-2.2.3-.8.5-1.6.5-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.2-2.1-.5-2.9-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.3-1.1-2.2-1.4-.8-.3-1.6-.5-2.9-.5C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+      </a>
+      <a href="https://wa.me" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp (+91-9410779900)">
+        <svg viewBox="0 0 24 24"><path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+      </a>
+      <a href="mailto:moderation.team.lawessence@gmail.com" aria-label="Email" title="Email (moderation.team.lawessence@gmail.com)">
+        <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+      <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram (@lawessence)">
+        <svg viewBox="0 0 24 24"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+      <a href="https://x.com_" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (@lawessence_)">
+        <svg viewBox="0 0 24 24"><path fill="#000000" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+    </div>
   </footer>
 
-  <script src="members-data.js?v=12"></script>
-  <script src="news-data.js?v=12"></script>
+  <script src="members-data.js?v=16"></script>
+  <script src="news-data.js?v=16"></script>
   <script>
     const ADMIN_USERNAME = "@moderationteam";
     const ADMIN_PASSWORD = "Sem@123";
-
-    const GITHUB_OWNER = "lawessence";
-    const GITHUB_REPO = "lawessence";
-    const GITHUB_API_BASE = "https://github.com" + GITHUB_OWNER + "/" + GITHUB_REPO + "/contents/";
 
     const DEFAULT_TEMPLATES = {
       news: {
@@ -615,7 +626,7 @@
         body: "1. INTRODUCTION & CONCEPT:\nDefine the legal doctrine, statutory provision, or constitutional principle clearly.\n\n2. ESSENTIAL INGREDIENTS / ELEMENTS:\n- Point 1:\n- Point 2:\n- Point 3:\n\n3. LANDMARK CASE LAWS:\n- Case 1 (Year) — Principle laid down.\n- Case 2 (Year) — Principle laid down.\n\n4. EXAM & REVISION SUMMARY:\nKey takeaways for quick revision."
       },
       research: {
-        heading: "Upload Research Paper & Legal Analysis",
+        heading: "Upload Official Research Paper",
         category: "Research Paper",
         body: "ABSTRACT:\nProvide a concise summary of the research question, methodology, and central thesis.\n\n1. INTRODUCTION:\nIntroduce the legal issue and background context.\n\n2. CRITICAL ANALYSIS & STATUTORY FRAMEWORK:\nAnalyze relevant statutes, judicial precedents, and comparative perspectives.\n\n3. CONCLUSION & RECOMMENDATIONS:\nSummarize findings and propose concrete legal or policy reforms."
       }
@@ -625,6 +636,7 @@
     let postsList = typeof ALL_LEGAL_NEWS !== "undefined" ? [...ALL_LEGAL_NEWS] : [];
     let currentMode = "news";
     let croppedBannerBase64 = null;
+    let selectedPdfBase64 = null;
 
     const tabMemberLogin = document.getElementById("tabMemberLogin");
     const tabAdminLogin = document.getElementById("tabAdminLogin");
@@ -689,67 +701,60 @@
       });
     }
 
-    async function githubGetFile(token, path) {
-      const res = await fetch(GITHUB_API_BASE + path, {
-        headers: { "Authorization": "Bearer " + token }
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result.split(",")[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
       });
-      if (!res.ok) return null;
-      return await res.json();
-    }
-
-    async function githubPutFile(token, path, base64Content, message, sha = null) {
-      const body = { message: message, content: base64Content };
-      if (sha) body.sha = sha;
-      const res = await fetch(GITHUB_API_BASE + path, {
-        method: "PUT",
-        headers: {
-          "Authorization": "Bearer " + token,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) {
-        throw new Error("GitHub API Error (" + res.status + "). Verify your GitHub token has repo write access.");
-      }
-      return await res.json();
     }
 
     function encodeUtf8Base64(str) {
       return btoa(unescape(encodeURIComponent(str)));
     }
 
+    // Calls Cloudflare Function (/api/publish) — Zero GitHub Exposure
+    async function publishToSite(path, base64Content, message) {
+      const res = await fetch("/api/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "upload", path: path, base64Content: base64Content, message: message })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Publishing failed.");
+      return data;
+    }
+
     adminLoginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const u = document.getElementById("adminUserInput").value.trim();
       const p = document.getElementById("adminPassInput").value.trim();
-      const t = document.getElementById("adminTokenInput").value.trim();
 
       if (u !== ADMIN_USERNAME || p !== ADMIN_PASSWORD) {
         loginError.textContent = "Invalid Admin Username or Password.";
         loginError.style.display = "block";
         return;
       }
-      sessionStorage.setItem("le_admin_token", t);
+      sessionStorage.setItem("le_admin_active", "true");
       document.getElementById("loginSection").style.display = "none";
       document.getElementById("adminDashboard").style.display = "block";
       renderAdminTables();
     });
 
     document.getElementById("adminLogoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("le_admin_token");
+      sessionStorage.removeItem("le_admin_active");
       location.reload();
     });
 
-    async function syncMembersToGitHub(token, commitMsg) {
-      const existing = await githubGetFile(token, "members-data.js");
-      const contentStr = "// Registered Law Essence Team Members & Access Permissions (Managed via Admin Portal)\nconst LAW_ESSENCE_MEMBERS = " + JSON.stringify(membersList, null, 2) + ";\n";
-      await githubPutFile(token, "members-data.js", encodeUtf8Base64(contentStr), commitMsg, existing ? existing.sha : null);
+    async function saveMembersList(commitMsg) {
+      const contentStr = "// Registered Law Essence Team Members & Access Permissions (Managed via Portal)\nconst LAW_ESSENCE_MEMBERS = " + JSON.stringify(membersList, null, 2) + ";\n";
+      await publishToSite("members-data.js", encodeUtf8Base64(contentStr), commitMsg);
     }
 
-    async function syncPostsToGitHub(token, commitMsg) {
-      const existing = await githubGetFile(token, "news-data.js");
-      const contentStr = "// Legal Publications & News (Managed via Law Essence Portal)\nconst ALL_LEGAL_NEWS = " + JSON.stringify(postsList, null, 2) + ";\n";
-      await githubPutFile(token, "news-data.js", encodeUtf8Base64(contentStr), commitMsg, existing ? existing.sha : null);
+    async function savePostsList(commitMsg) {
+      const contentStr = "// Legal Publications & News (Managed via Portal)\nconst ALL_LEGAL_NEWS = " + JSON.stringify(postsList, null, 2) + ";\n";
+      await publishToSite("news-data.js", encodeUtf8Base64(contentStr), commitMsg);
     }
 
     function renderAdminTables() {
@@ -788,9 +793,7 @@
 
     document.getElementById("registerMemberForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const token = sessionStorage.getItem("le_admin_token");
       const status = document.getElementById("adminMemberStatus");
-      if (!token) return;
 
       const newMember = {
         memberId: document.getElementById("newMemId").value.trim(),
@@ -808,7 +811,7 @@
 
       membersList.push(newMember);
       try {
-        await syncMembersToGitHub(token, "Register member: " + newMember.name + " (" + newMember.username + ")");
+        await saveMembersList("Register member: " + newMember.name + " (" + newMember.username + ")");
         status.className = "status-banner status-success";
         status.textContent = 'Member "' + newMember.name + '" registered! Username: ' + newMember.username + ' | Password: ' + newMember.password;
         status.style.display = "block";
@@ -822,29 +825,25 @@
     });
 
     window.toggleMemberStatus = async function(idx) {
-      const token = sessionStorage.getItem("le_admin_token");
-      if (!token) return;
       membersList[idx].active = !membersList[idx].active;
-      await syncMembersToGitHub(token, "Toggle access for " + membersList[idx].username);
+      await saveMembersList("Toggle access for " + membersList[idx].username);
       renderAdminTables();
     };
 
     window.deleteMember = async function(idx) {
-      const token = sessionStorage.getItem("le_admin_token");
-      if (!token || !confirm("Remove member " + membersList[idx].name + "?")) return;
+      if (!confirm("Remove member " + membersList[idx].name + "?")) return;
       const removed = membersList.splice(idx, 1)[0];
-      await syncMembersToGitHub(token, "Remove member " + removed.username);
+      await saveMembersList("Remove member " + removed.username);
       renderAdminTables();
     };
 
     window.takeDownPost = async function(idx) {
-      const token = sessionStorage.getItem("le_admin_token");
       const status = document.getElementById("takedownStatus");
-      if (!token || !confirm('Immediately take down "' + postsList[idx].title + '" from the live website?')) return;
+      if (!confirm('Immediately take down "' + postsList[idx].title + '" from the live website?')) return;
 
       const removed = postsList.splice(idx, 1)[0];
       try {
-        await syncPostsToGitHub(token, "Takedown post: " + removed.title);
+        await savePostsList("Takedown post: " + removed.title);
         status.className = "status-banner status-success";
         status.textContent = 'Post "' + removed.title + '" has been taken down and removed from the live site.';
         status.style.display = "block";
@@ -860,11 +859,10 @@
       e.preventDefault();
       const u = document.getElementById("memUserInput").value.trim();
       const p = document.getElementById("memPassInput").value.trim();
-      const t = document.getElementById("memTokenInput").value.trim();
 
       const found = membersList.find(m => m.username === u && m.password === p);
       if (!found) {
-        loginError.textContent = "Invalid Member Username or Password.";
+        loginError.textContent = "Invalid Username or Password.";
         loginError.style.display = "block";
         return;
       }
@@ -874,8 +872,8 @@
         return;
       }
 
-      sessionStorage.setItem("le_member_user", JSON.stringify({ ...found, token: t }));
-      openMemberDashboard({ ...found, token: t });
+      sessionStorage.setItem("le_member_user", JSON.stringify(found));
+      openMemberDashboard(found);
     });
 
     function openMemberDashboard(member) {
@@ -910,6 +908,7 @@
 
         const idCardWs = document.getElementById("idCardWorkspace");
         const pubWs = document.getElementById("publisherWorkspace");
+        const pdfGroup = document.getElementById("pdfAttachmentGroup");
 
         if (currentMode === "idcard") {
           idCardWs.style.display = "block";
@@ -917,6 +916,7 @@
         } else {
           idCardWs.style.display = "none";
           pubWs.style.display = "block";
+          pdfGroup.style.display = currentMode === "research" ? "block" : "none";
           const tpl = DEFAULT_TEMPLATES[currentMode];
           document.getElementById("publisherHeading").textContent = tpl.heading;
           document.getElementById("categoryInput").value = tpl.category;
@@ -942,6 +942,12 @@
       document.getElementById("bannerPreviewBox").innerHTML = `<img src="${cropped.dataUrl}" alt="1200x450 Cropped Banner" />`;
     });
 
+    document.getElementById("researchPdfInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) { selectedPdfBase64 = null; return; }
+      selectedPdfBase64 = await fileToBase64(file);
+    });
+
     document.getElementById("publishContentForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusBox = document.getElementById("publishStatus");
@@ -951,7 +957,7 @@
       if (!member || !croppedBannerBase64) return;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Uploading 1200×450 Banner & Publishing...";
+      submitBtn.textContent = "Publishing Live to Website...";
       statusBox.style.display = "none";
 
       try {
@@ -962,8 +968,13 @@
           .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "-" + Date.now().toString().slice(-4);
 
         const bannerPath = "images/" + slug + ".jpg";
+        await publishToSite(bannerPath, croppedBannerBase64, "Upload banner " + bannerPath);
 
-        await githubPutFile(member.token, bannerPath, croppedBannerBase64, "Upload 1200x450 banner " + bannerPath);
+        let pdfPath = null;
+        if (currentMode === "research" && selectedPdfBase64) {
+          pdfPath = "papers/" + slug + ".pdf";
+          await publishToSite(pdfPath, selectedPdfBase64, "Upload research paper PDF " + pdfPath);
+        }
 
         const paragraphs = document.getElementById("postBodyInput").value
           .split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
@@ -979,17 +990,19 @@
           title: document.getElementById("postTitleInput").value.trim(),
           summary: document.getElementById("postSummaryInput").value.trim(),
           image: bannerPath,
+          pdfUrl: pdfPath,
           content: paragraphs
         };
 
         postsList.unshift(newEntry);
-        await syncPostsToGitHub(member.token, "Publish " + currentMode + ": " + newEntry.title + " by " + member.name);
+        await savePostsList("Publish " + currentMode + ": " + newEntry.title + " by " + member.name);
 
         statusBox.className = "status-banner status-success";
         statusBox.innerHTML = "Published live! Your " + currentMode + " post with 1200&times;450 top banner, POSTED BY (<strong>" + newEntry.author + "</strong>), and Date (<strong>" + displayDate + "</strong>) is now live.";
         statusBox.style.display = "block";
         document.getElementById("publishContentForm").reset();
         croppedBannerBase64 = null;
+        selectedPdfBase64 = null;
         document.getElementById("bannerPreviewBox").innerHTML = `<span style="color:#6b7280;font-size:0.9rem;">1200 &times; 450 px cropped banner preview will appear here</span>`;
       } catch (err) {
         statusBox.className = "status-banner status-error";
