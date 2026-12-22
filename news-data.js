@@ -1,9 +1,11 @@
-const LEGAL_NEWS_2026 = [
+// Add every new update at the top with postedDate: "YYYY-MM-DD" (July 2026 onward)
+const ALL_LEGAL_NEWS = [
   {
-    id: "sc-wellbeing",
+    id: "sc-wellbeing-dec-2026",
+    postedDate: "2026-12-20",
     year: "2026",
     category: "Supreme Court",
-    date: "December 2026",
+    date: "December 20, 2026",
     title: "Framework for Institutional Mental Health Safeguards Under Article 142",
     summary: "Key guidelines issued by the Supreme Court under Article 142 for higher education campuses.",
     image: "https://unsplash.com",
@@ -14,10 +16,11 @@ const LEGAL_NEWS_2026 = [
     ]
   },
   {
-    id: "bns-2023-reference",
+    id: "bns-2023-reference-nov-2026",
+    postedDate: "2026-11-18",
     year: "2026",
     category: "Bare Acts",
-    date: "November 2026",
+    date: "November 18, 2026",
     title: "Bharatiya Nyaya Sanhita (BNS), 2023 Reference & Comparative Guide",
     summary: "Updated chapter-wise statutory text and comparative provisions organized for quick lookup.",
     image: "https://unsplash.com",
@@ -27,28 +30,30 @@ const LEGAL_NEWS_2026 = [
     ]
   },
   {
-    id: "constitutional-history",
+    id: "constitutional-history-sep-2026",
+    postedDate: "2026-09-10",
     year: "2026",
     category: "Study Notes",
-    date: "November 2026",
+    date: "September 10, 2026",
     title: "Constitutional Law: Historical Evolution (1773 to 1935)",
     summary: "Structured exam-ready notes covering the Regulating Act 1773 through the 1935 Act.",
     image: "https://unsplash.com",
     content: [
-      "Our latest Constitutional Law study module traces the legislative milestones that shaped India's constitutional framework, beginning with the Regulating Act of 1773 and Pitt's India Act of 1784.",
+      "Our Constitutional Law study module traces the legislative milestones that shaped India's constitutional framework, beginning with the Regulating Act of 1773 and Pitt's India Act of 1784.",
       "The notes break down the Charter Acts, the Government of India Act 1858, the Morley-Minto and Montagu-Chelmsford Reforms, and the federal structure introduced under the Government of India Act, 1935."
     ]
   },
   {
-    id: "legislative-commentary",
+    id: "legislative-commentary-jul-2026",
+    postedDate: "2026-07-15",
     year: "2026",
     category: "Research",
-    date: "November 2026",
-    title: "Legislative & High Court Case Commentary",
-    summary: "In-depth analytical briefs on recent parliamentary bills and landmark rulings.",
+    date: "July 15, 2026",
+    title: "Legislative & High Court Case Commentary (July 2026 Edition)",
+    summary: "In-depth analytical briefs on parliamentary bills and landmark High Court rulings.",
     image: "https://unsplash.com",
     content: [
-      "This research brief examines recent High Court decisions on administrative discretion, natural justice, and statutory interpretation across India.",
+      "This research brief examines High Court decisions on administrative discretion, natural justice, and statutory interpretation across India.",
       "Designed for mooters and legal researchers, the commentary outlines the ratio decidendi, dissenting observations, and practical implications for ongoing litigation."
     ]
   }
