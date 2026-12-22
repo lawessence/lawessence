@@ -29,7 +29,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Sticky Top Navigation with Transparent Logo on Clean White Circle */
+/* Sticky Top Navigation with Flush Circular Logo */
 .navbar {
   width: 100%;
   background: #0a0a0a;
@@ -55,16 +55,16 @@ html, body {
   white-space: nowrap;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
 
 .brand-nav-logo {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   overflow: hidden;
-  background: #ffffff;
-  padding: 2px;
+  background: #000000;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -74,7 +74,8 @@ html, body {
 .brand-nav-logo img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  transform: scale(1.06);
   display: block;
 }
 
@@ -214,7 +215,7 @@ hr.section-line {
   margin: 0 auto;
 }
 
-/* Hero Banner — Transparent Logo on White Background, Height Matched to Motto */
+/* Hero Banner — Logo Height Matched to Motto */
 .hero {
   width: 100%;
   display: flex;
