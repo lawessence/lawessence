@@ -90,12 +90,15 @@ html, body {
 .nav-links {
   list-style: none;
   display: flex;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
 
 .nav-links a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: #f3f4f6;
   background: #1f1f1f;
   border: 1px solid #3f3f3f;
@@ -117,6 +120,26 @@ html, body {
   background: var(--maroon);
   border-color: var(--maroon);
   color: #ffffff;
+}
+
+/* Round Black & White WhatsApp-Style Default Profile Circle inside Login Tab */
+.pfp-circle {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #d1d5db;
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pfp-circle svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
 }
 
 /* Top Search Bar */
@@ -826,6 +849,12 @@ footer {
     text-align: center;
     gap: 18px;
     padding: 40px 5%;
+  }
+  .hero-text {
+    align-items: center;
+  }
+  .hero-text p {
+    text-align: center;
   }
   .logo-emblem {
     width: 96px;
