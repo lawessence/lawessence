@@ -16,20 +16,6 @@ const ALL_LEGAL_NEWS = [
     ]
   },
   {
-    "id": "parliament-bill-sep-2026",
-    "postedDate": "2026-09-10",
-    "year": "2026",
-    "category": "Legislation",
-    "date": "September 10, 2026",
-    "title": "Union Ministry Notifies Updated Rules on Institutional Arbitration & Mediation",
-    "summary": "New procedural timelines introduced to accelerate commercial dispute resolution across India.",
-    "image": "https://unsplash.com",
-    "content": [
-      "The Ministry of Law and Justice has notified revised operational rules aimed at strengthening institutional arbitration and pre-litigation mediation frameworks.",
-      "The notification sets strict timelines for arbitrator appointments and encourages online dispute resolution (ODR) mechanisms for commercial and civil claims."
-    ]
-  },
-  {
     "id": "sc-bail-guidelines-jul-2026",
     "postedDate": "2026-07-15",
     "year": "2026",
