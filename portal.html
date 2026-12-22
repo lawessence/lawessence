@@ -4,49 +4,149 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin &amp; Member Portal | Law Essence</title>
-  <link rel="stylesheet" href="style.css?v=25" />
+  <link rel="stylesheet" href="style.css?v=28" />
   <style>
     .portal-box { max-width: 1020px; margin: 0 auto; }
-    .login-card { max-width: 460px; margin: 20px auto; background: #fafafa; border: 1px solid #dcdcdc; border-top: 6px solid #7a1c1c; border-radius: 6px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .login-card {
+      max-width: 460px; margin: 20px auto; background: #fafafa;
+      border: 1px solid #dcdcdc; border-top: 6px solid #7a1c1c;
+      border-radius: 6px; padding: 32px;
+    }
     .login-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
-    .login-tab-btn { flex: 1; padding: 10px; border: 1.5px solid #222222; background: #ffffff; font-weight: 700; font-size: 0.9rem; border-radius: 4px; cursor: pointer; }
-    .login-tab-btn.active { background: #7a1c1c; border-color: #7a1c1c; color: #ffffff; }
-    .login-card h2 { font-family: 'Oswald', sans-serif; font-size: 1.5rem; margin-bottom: 8px; text-transform: uppercase; color: #111111; }
+    .login-tab-btn {
+      flex: 1; padding: 10px; border: 1.5px solid #222;
+      background: #fff; font-weight: 700; font-size: 0.9rem;
+      border-radius: 4px; cursor: pointer;
+    }
+    .login-tab-btn.active { background: #7a1c1c; border-color: #7a1c1c; color: #fff; }
+    .login-card h2 {
+      font-family: 'Oswald', sans-serif; font-size: 1.5rem;
+      margin-bottom: 8px; text-transform: uppercase; color: #111;
+    }
     .login-card p { font-size: 0.9rem; color: #4b5563; margin-bottom: 18px; }
     .field-group { margin-bottom: 16px; }
-    .field-group label { display: block; font-weight: 700; font-size: 0.84rem; text-transform: uppercase; margin-bottom: 6px; color: #111111; }
-    .field-group input[type="text"], .field-group input[type="password"], .field-group input[type="file"], .field-group select, .field-group textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 5px; font-family: inherit; font-size: 0.95rem; background: #ffffff; color: #111111; }
-    .field-group input:focus, .field-group textarea:focus { outline: none; border-color: #7a1c1c; }
-    .btn-primary { background: #7a1c1c; color: #ffffff; border: none; padding: 11px 20px; border-radius: 5px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+    .field-group label {
+      display: block; font-weight: 700; font-size: 0.84rem;
+      text-transform: uppercase; margin-bottom: 6px; color: #111;
+    }
+    .field-group input[type="text"],
+    .field-group input[type="password"],
+    .field-group input[type="file"],
+    .field-group select,
+    .field-group textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 5px; font-family: inherit; font-size: 0.95rem;
+      background: #fff; color: #111;
+    }
+    .btn-primary {
+      background: #7a1c1c; color: #fff; border: none;
+      padding: 11px 20px; border-radius: 5px; font-weight: 700;
+      font-size: 0.95rem; cursor: pointer;
+    }
     .btn-primary:hover { background: #561212; }
-    .btn-secondary { background: #1f1f1f; color: #ffffff; border: none; padding: 9px 16px; border-radius: 4px; font-weight: 600; font-size: 0.86rem; cursor: pointer; }
-    .btn-danger { background: #dc2626; color: #ffffff; border: none; padding: 6px 12px; border-radius: 4px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-    .dashboard-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid #111111; }
-    .portal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 28px; }
-    .portal-option { background: #fafafa; border: 1.5px solid #d4d4d4; border-left: 6px solid #7a1c1c; border-radius: 6px; padding: 22px; cursor: pointer; text-align: left; }
-    .portal-option:hover, .portal-option.selected { border-color: #7a1c1c; background: #fff8f8; }
-    .portal-option h3 { font-family: 'Oswald', sans-serif; font-size: 1.25rem; text-transform: uppercase; margin-bottom: 5px; color: #111111; }
+    .btn-secondary {
+      background: #1f1f1f; color: #fff; border: none;
+      padding: 9px 16px; border-radius: 4px; font-weight: 600;
+      font-size: 0.86rem; cursor: pointer;
+    }
+    .btn-danger {
+      background: #dc2626; color: #fff; border: none;
+      padding: 6px 12px; border-radius: 4px; font-weight: 700;
+      font-size: 0.8rem; cursor: pointer;
+    }
+    .dashboard-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+      padding-bottom: 14px; border-bottom: 2px solid #111;
+    }
+    .portal-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 20px; margin-bottom: 28px;
+    }
+    .portal-option {
+      background: #fafafa; border: 1.5px solid #d4d4d4;
+      border-left: 6px solid #7a1c1c; border-radius: 6px;
+      padding: 22px; cursor: pointer; text-align: left;
+    }
+    .portal-option:hover, .portal-option.selected {
+      border-color: #7a1c1c; background: #fff8f8;
+    }
+    .portal-option h3 {
+      font-family: 'Oswald', sans-serif; font-size: 1.25rem;
+      text-transform: uppercase; margin-bottom: 5px; color: #111;
+    }
     .portal-option p { font-size: 0.88rem; color: #4b5563; margin: 0; }
-    .workspace-card { background: #ffffff; border: 1px solid #dcdcdc; border-top: 6px solid #7a1c1c; border-radius: 6px; padding: 26px; margin-bottom: 28px; }
-    .checkbox-row { display: flex; gap: 20px; flex-wrap: wrap; padding: 10px 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; }
-    .checkbox-row label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; text-transform: none; margin: 0; cursor: pointer; }
+    .workspace-card {
+      background: #fff; border: 1px solid #dcdcdc;
+      border-top: 6px solid #7a1c1c; border-radius: 6px;
+      padding: 26px; margin-bottom: 28px;
+    }
+    .checkbox-row {
+      display: flex; gap: 20px; flex-wrap: wrap; padding: 10px 14px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px;
+    }
+    .checkbox-row label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 600; font-size: 0.9rem; text-transform: none;
+      margin: 0; cursor: pointer;
+    }
     .data-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
-    .data-table th, .data-table td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; vertical-align: middle; }
-    .data-table th { background: #111111; color: #ffffff; font-family: 'Oswald', sans-serif; text-transform: uppercase; }
-    .badge-perm { display: inline-block; background: #fdf2f2; color: #7a1c1c; border: 1px solid #e5c3c3; padding: 2px 7px; border-radius: 3px; font-size: 0.75rem; font-weight: 700; margin-right: 4px; }
-    .banner-preview-box { width: 100%; aspect-ratio: 8 / 3; max-height: 280px; border: 2px dashed #9ca3af; border-radius: 6px; background: #f3f4f6; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 8px; }
+    .data-table th, .data-table td {
+      border: 1px solid #e2e8f0; padding: 10px 12px;
+      text-align: left; vertical-align: middle;
+    }
+    .data-table th {
+      background: #111; color: #fff;
+      font-family: 'Oswald', sans-serif; text-transform: uppercase;
+    }
+    .badge-perm {
+      display: inline-block; background: #fdf2f2; color: #7a1c1c;
+      border: 1px solid #e5c3c3; padding: 2px 7px; border-radius: 3px;
+      font-size: 0.75rem; font-weight: 700; margin-right: 4px;
+    }
+    .banner-preview-box {
+      width: 100%; aspect-ratio: 8 / 3; max-height: 280px;
+      border: 2px dashed #9ca3af; border-radius: 6px; background: #f3f4f6;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; margin-top: 8px;
+    }
     .banner-preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pdf-upload-box { padding: 16px; background: #fdf2f2; border: 1.5px dashed #7a1c1c; border-radius: 6px; }
-    .author-footer-preview { margin-top: 18px; padding: 14px 18px; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #7a1c1c; font-size: 0.92rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .id-card-wrap { max-width: 420px; margin: 10px auto; background: #0a0a0a; color: #ffffff; border-radius: 10px; border-top: 8px solid #7a1c1c; padding: 24px; }
-    .id-card-top { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #333333; padding-bottom: 14px; margin-bottom: 16px; }
-    .id-card-top img { width: 48px; height: 48px; border-radius: 50%; background: #ffffff; object-fit: cover; }
+    .pdf-upload-box {
+      padding: 16px; background: #fdf2f2;
+      border: 1.5px dashed #7a1c1c; border-radius: 6px;
+    }
+    .author-footer-preview {
+      margin-top: 18px; padding: 14px 18px; background: #f8fafc;
+      border: 1px solid #cbd5e1; border-left: 5px solid #7a1c1c;
+      font-size: 0.92rem; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .id-card-wrap {
+      max-width: 420px; margin: 10px auto; background: #0a0a0a;
+      color: #fff; border-radius: 10px; border-top: 8px solid #7a1c1c;
+      padding: 24px;
+    }
+    .id-card-top {
+      display: flex; align-items: center; gap: 14px;
+      border-bottom: 1px solid #333; padding-bottom: 14px; margin-bottom: 16px;
+    }
+    .id-card-top img { width: 48px; height: 48px; border-radius: 50%; background: #fff; object-fit: cover; }
     .id-card-body { display: flex; gap: 16px; align-items: center; }
-    .id-photo { width: 90px; height: 105px; border-radius: 6px; border: 2px solid #7a1c1c; object-fit: cover; background: #1f1f1f; flex-shrink: 0; }
-    .status-banner { margin-top: 16px; padding: 12px 16px; border-radius: 5px; font-weight: 600; font-size: 0.92rem; display: none; }
+    .id-photo {
+      width: 90px; height: 105px; border-radius: 6px;
+      border: 2px solid #7a1c1c; object-fit: cover; background: #1f1f1f;
+      flex-shrink: 0;
+    }
+    .status-banner {
+      margin-top: 16px; padding: 12px 16px; border-radius: 5px;
+      font-weight: 600; font-size: 0.92rem; display: none;
+    }
     .status-success { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
     .status-error { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
-    @media (max-width: 750px) { .portal-grid { grid-template-columns: 1fr; } .data-table { display: block; overflow-x: auto; } }
+    @media (max-width: 750px) {
+      .portal-grid { grid-template-columns: 1fr; }
+      .data-table { display: block; overflow-x: auto; }
+    }
   </style>
 </head>
 <body>
@@ -63,12 +163,7 @@
         <li><a href="notes.html">Notes</a></li>
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html">Research</a></li>
-        <li>
-          <a href="portal.html" class="active">
-            <span class="pfp-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></span>
-            <span>Login</span>
-          </a>
-        </li>
+        <li><a href="portal.html" class="active"><span>Login</span></a></li>
       </ul>
     </div>
   </nav>
@@ -84,17 +179,29 @@
 
       <form id="memberLoginForm">
         <h2>Member Sign In</h2>
-        <p>Log in with your allotted Law Essence Username and Password to publish directly on the website.</p>
-        <div class="field-group"><label for="memUserInput">Username</label><input type="text" id="memUserInput" placeholder="Enter your username" required /></div>
-        <div class="field-group"><label for="memPassInput">Password</label><input type="password" id="memPassInput" placeholder="Enter your password" required /></div>
+        <p>Log in with your allotted Username and Password to publish directly.</p>
+        <div class="field-group">
+          <label for="memUserInput">Username</label>
+          <input type="text" id="memUserInput" placeholder="Enter your username" required />
+        </div>
+        <div class="field-group">
+          <label for="memPassInput">Password</label>
+          <input type="password" id="memPassInput" placeholder="Enter your password" required />
+        </div>
         <button type="submit" class="btn-primary" style="width:100%;">Sign In to Portal &rarr;</button>
       </form>
 
       <form id="adminLoginForm" style="display:none;">
         <h2>Admin Control Login</h2>
-        <p>Sign in as Administrator to register members, upload official notices, and moderate live posts.</p>
-        <div class="field-group"><label for="adminUserInput">Admin Username</label><input type="text" id="adminUserInput" placeholder="Enter Admin username" required /></div>
-        <div class="field-group"><label for="adminPassInput">Admin Password</label><input type="password" id="adminPassInput" placeholder="Enter Admin password" required /></div>
+        <p>Sign in as Administrator to manage notices, Bare Acts, members, and posts.</p>
+        <div class="field-group">
+          <label for="adminUserInput">Admin Username</label>
+          <input type="text" id="adminUserInput" placeholder="Enter Admin username" required />
+        </div>
+        <div class="field-group">
+          <label for="adminPassInput">Admin Password</label>
+          <input type="password" id="adminPassInput" placeholder="Enter Admin password" required />
+        </div>
         <button type="submit" class="btn-primary" style="width:100%;">Open Admin Control Panel &rarr;</button>
       </form>
 
@@ -105,65 +212,151 @@
       <div class="dashboard-header">
         <div>
           <strong style="font-size:1.15rem;">ADMIN CONTROL PANEL — @moderationteam</strong>
-          <div style="font-size:0.86rem;color:#7a1c1c;font-weight:600;">Official Notices, Member Registration &amp; Instant Post Takedown</div>
+          <div style="font-size:0.86rem;color:#7a1c1c;font-weight:600;">
+            Official Notices, Bare Acts Upload, Member Registration &amp; Post Takedown
+          </div>
         </div>
         <button type="button" class="btn-secondary" id="adminLogoutBtn">Log Out</button>
       </div>
 
       <div class="workspace-card">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">1. Upload New Official Office Notice</h2>
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
+          1. Upload New Official Office Notice
+        </h2>
         <form id="uploadNoticeForm">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-            <div class="field-group"><label for="noticeTitleInput">Notice Heading / Title</label><input type="text" id="noticeTitleInput" placeholder="e.g. Call for Student Editors — Batch 2027" required /></div>
-            <div class="field-group"><label for="noticeBadgeInput">Notice Tag / Label</label><input type="text" id="noticeBadgeInput" value="Official Notice" required /></div>
+            <div class="field-group">
+              <label for="noticeTitleInput">Notice Heading / Title</label>
+              <input type="text" id="noticeTitleInput" required />
+            </div>
+            <div class="field-group">
+              <label for="noticeBadgeInput">Notice Tag / Label</label>
+              <input type="text" id="noticeBadgeInput" value="Official Notice" required />
+            </div>
           </div>
-          <div class="field-group"><label for="noticeSummaryInput">Notice Summary / Description</label><textarea id="noticeSummaryInput" rows="3" placeholder="Enter full details of the official notice..." required></textarea></div>
-          <div class="field-group"><label for="noticePdfInput">Attach Official Notice PDF (Optional)</label><input type="file" id="noticePdfInput" accept="application/pdf" /></div>
-          <button type="submit" class="btn-primary" id="publishNoticeBtn">Publish Official Notice Live &rarr;</button>
+          <div class="field-group">
+            <label for="noticeSummaryInput">Notice Summary / Description</label>
+            <textarea id="noticeSummaryInput" rows="3" required></textarea>
+          </div>
+          <div class="field-group">
+            <label for="noticePdfInput">Attach Official Notice PDF (Optional)</label>
+            <input type="file" id="noticePdfInput" accept="application/pdf" />
+          </div>
+          <button type="submit" class="btn-primary" id="publishNoticeBtn">
+            Publish Official Notice Live &rarr;
+          </button>
           <div id="adminNoticeStatus" class="status-banner"></div>
         </form>
 
-        <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;font-size:1.1rem;">Active Official Notices</h3>
+        <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;">
+          Active Official Notices
+        </h3>
         <table class="data-table">
-          <thead><tr><th>Date</th><th>Notice Title</th><th>Attachment</th><th>Action</th></tr></thead>
+          <thead>
+            <tr><th>Date</th><th>Notice Title</th><th>Attachment</th><th>Action</th></tr>
+          </thead>
           <tbody id="noticesTableBody"></tbody>
         </table>
       </div>
 
       <div class="workspace-card">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">2. Register &amp; Allot New Member Access</h2>
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
+          2. Admin Direct Upload — Bare Act / Notes / Research (PDF)
+        </h2>
+        <form id="adminDirectPdfForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="field-group">
+              <label for="adminDocSection">Target Section</label>
+              <select id="adminDocSection" required>
+                <option value="bareact">Bare Acts &amp; Legislation</option>
+                <option value="notes">Legal Notes &amp; Study Material</option>
+                <option value="research">Research &amp; Legal Analysis</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="adminDocCategory">Act Year / Subject Tag</label>
+              <input type="text" id="adminDocCategory" placeholder="e.g. Act No. 45 of 2023" required />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="adminDocTitle">Document / Bare Act Title</label>
+            <input type="text" id="adminDocTitle" placeholder="e.g. The Bharatiya Nyaya Sanhita, 2023" required />
+          </div>
+          <div class="field-group">
+            <label for="adminDocSummary">Short Description / Scope</label>
+            <textarea id="adminDocSummary" rows="2" required></textarea>
+          </div>
+          <div class="field-group pdf-upload-box">
+            <label for="adminDocPdfFile">Attach Downloadable PDF File (Required)</label>
+            <input type="file" id="adminDocPdfFile" accept="application/pdf" required />
+          </div>
+          <button type="submit" class="btn-primary" id="adminDocSubmitBtn">
+            Publish PDF Document Live &rarr;
+          </button>
+          <div id="adminDocStatus" class="status-banner"></div>
+        </form>
+      </div>
+
+      <div class="workspace-card">
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
+          3. Register &amp; Allot New Member Access
+        </h2>
         <form id="registerMemberForm">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-            <div class="field-group"><label for="newMemId">Member ID Number</label><input type="text" id="newMemId" placeholder="e.g. LE26-RA-02" required /></div>
-            <div class="field-group"><label for="newMemName">Full Name (Shown as Author)</label><input type="text" id="newMemName" placeholder="e.g. Adv. Priya Verma" required /></div>
-            <div class="field-group"><label for="newMemRole">Designation / Role</label><input type="text" id="newMemRole" placeholder="e.g. Legal Research Associate" required /></div>
-            <div class="field-group"><label for="newMemUser">Allotted Username</label><input type="text" id="newMemUser" placeholder="e.g. priya.le" required /></div>
-            <div class="field-group"><label for="newMemPass">Allotted Password</label><input type="text" id="newMemPass" placeholder="Create member password" required /></div>
+            <div class="field-group">
+              <label for="newMemId">Member ID Number</label>
+              <input type="text" id="newMemId" placeholder="e.g. LE26-RA-02" required />
+            </div>
+            <div class="field-group">
+              <label for="newMemName">Full Name (Shown as Author)</label>
+              <input type="text" id="newMemName" placeholder="e.g. Adv. Priya Verma" required />
+            </div>
+            <div class="field-group">
+              <label for="newMemRole">Designation / Role</label>
+              <input type="text" id="newMemRole" placeholder="e.g. Legal Research Associate" required />
+            </div>
+            <div class="field-group">
+              <label for="newMemUser">Allotted Username</label>
+              <input type="text" id="newMemUser" placeholder="e.g. priya.le" required />
+            </div>
+            <div class="field-group">
+              <label for="newMemPass">Allotted Password</label>
+              <input type="text" id="newMemPass" placeholder="Create member password" required />
+            </div>
           </div>
           <div class="field-group">
             <label>Allowed Upload Access:</label>
             <div class="checkbox-row">
               <label><input type="checkbox" id="permNews" checked /> Upload Legal News</label>
-              <label><input type="checkbox" id="permNotes" /> Upload Study Material &amp; Notes (PDF)</label>
+              <label><input type="checkbox" id="permNotes" /> Upload Study Notes (PDF)</label>
               <label><input type="checkbox" id="permResearch" /> Upload Research Papers (PDF)</label>
+              <label><input type="checkbox" id="permBareAct" /> Upload Bare Acts (PDF)</label>
             </div>
           </div>
           <button type="submit" class="btn-primary">Save &amp; Register Member Live &rarr;</button>
           <div id="adminMemberStatus" class="status-banner"></div>
         </form>
 
-        <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;font-size:1.1rem;">Registered Members &amp; Permissions</h3>
+        <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;">
+          Registered Members &amp; Permissions
+        </h3>
         <table class="data-table">
-          <thead><tr><th>ID &amp; Name</th><th>Username / Password</th><th>Allowed Access</th><th>Status</th><th>Control</th></tr></thead>
+          <thead>
+            <tr><th>ID &amp; Name</th><th>Credentials</th><th>Access</th><th>Status</th><th>Control</th></tr>
+          </thead>
           <tbody id="membersTableBody"></tbody>
         </table>
       </div>
 
       <div class="workspace-card">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">3. Live Posts Moderation &amp; Instant Takedown</h2>
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">
+          4. Live Posts &amp; PDFs Moderation (Instant Takedown)
+        </h2>
         <div id="takedownStatus" class="status-banner"></div>
         <table class="data-table">
-          <thead><tr><th>Section &amp; Date</th><th>Title</th><th>Author</th><th>Action</th></tr></thead>
+          <thead>
+            <tr><th>Section &amp; Date</th><th>Title</th><th>Author</th><th>Action</th></tr>
+          </thead>
           <tbody id="postsModerationBody"></tbody>
         </table>
       </div>
@@ -179,21 +372,44 @@
       </div>
 
       <div class="portal-grid">
-        <button type="button" class="portal-option" data-mode="idcard" id="optIdCard"><h3>1. Member ID Card</h3><p>View your official Law Essence Team Identification Card.</p></button>
-        <button type="button" class="portal-option" data-mode="news" id="optNews"><h3>2. Upload Legal News</h3><p>Publish Supreme Court, High Court, or legislative updates.</p></button>
-        <button type="button" class="portal-option" data-mode="notes" id="optNotes"><h3>3. Upload Study Material &amp; Notes (PDF)</h3><p>Attach and publish downloadable PDF study notes.</p></button>
-        <button type="button" class="portal-option" data-mode="research" id="optResearch"><h3>4. Upload Research Paper (PDF)</h3><p>Attach and publish downloadable official research papers.</p></button>
+        <button type="button" class="portal-option" data-mode="idcard" id="optIdCard">
+          <h3>1. Member ID Card</h3>
+          <p>View your official Law Essence Team Identification Card.</p>
+        </button>
+        <button type="button" class="portal-option" data-mode="news" id="optNews">
+          <h3>2. Upload Legal News</h3>
+          <p>Publish legal news updates (with top banner).</p>
+        </button>
+        <button type="button" class="portal-option" data-mode="notes" id="optNotes">
+          <h3>3. Upload Study Notes (PDF)</h3>
+          <p>Attach and publish downloadable PDF study notes.</p>
+        </button>
+        <button type="button" class="portal-option" data-mode="research" id="optResearch">
+          <h3>4. Upload Research Paper (PDF)</h3>
+          <p>Attach and publish downloadable research papers.</p>
+        </button>
+        <button type="button" class="portal-option" data-mode="bareact" id="optBareAct">
+          <h3>5. Upload Bare Act (PDF)</h3>
+          <p>Attach and publish verified Bare Act PDFs.</p>
+        </button>
       </div>
 
       <div id="idCardWorkspace" class="workspace-card" style="display:none;">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:16px;">Official Law Essence Member ID Card</h2>
-        <div class="field-group" style="max-width:420px;margin:0 auto 18px;"><label for="idPhotoInput">Upload Passport Photo (Optional)</label><input type="file" id="idPhotoInput" accept="image/*" /></div>
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:16px;">
+          Official Law Essence Member ID Card
+        </h2>
+        <div class="field-group" style="max-width:420px;margin:0 auto 18px;">
+          <label for="idPhotoInput">Upload Passport Photo (Optional)</label>
+          <input type="file" id="idPhotoInput" accept="image/*" />
+        </div>
         <div class="id-card-wrap">
           <div class="id-card-top">
             <img src="logo.png?v=3" alt="Law Essence" />
             <div>
-              <div style="font-family:'Cinzel',serif;font-weight:700;font-size:1.2rem;letter-spacing:1.5px;">LAW ESSENCE</div>
-              <div style="font-size:0.75rem;color:#cccccc;">Building a smarter legal generation</div>
+              <div style="font-family:'Cinzel',serif;font-weight:700;font-size:1.2rem;letter-spacing:1.5px;">
+                LAW ESSENCE
+              </div>
+              <div style="font-size:0.75rem;color:#ccc;">Building a smarter legal generation</div>
             </div>
           </div>
           <div class="id-card-body">
@@ -210,43 +426,65 @@
       </div>
 
       <div id="publisherWorkspace" class="workspace-card" style="display:none;">
-        <h2 id="publisherHeading" style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:18px;">Upload Content</h2>
+        <h2 id="publisherHeading" style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:18px;">
+          Upload Content
+        </h2>
         <form id="publishContentForm">
           <div class="field-group" id="bannerFieldGroup">
-            <label for="bannerImageInput" id="bannerFieldLabel">1. Upload Banner Image (Recommended: 1200 &times; 450 px — Auto-Cropped to 8:3)</label>
+            <label for="bannerImageInput">1. Upload Top Banner Image (1200 &times; 450 px)</label>
             <input type="file" id="bannerImageInput" accept="image/*" />
-            <div class="banner-preview-box" id="bannerPreviewBox"><span style="color:#6b7280;font-size:0.9rem;">1200 &times; 450 px cropped banner preview will appear here</span></div>
+            <div class="banner-preview-box" id="bannerPreviewBox">
+              <span style="color:#6b7280;font-size:0.9rem;">1200 &times; 450 px cropped banner preview</span>
+            </div>
           </div>
+
           <div class="field-group pdf-upload-box" id="pdfAttachmentGroup" style="display:none;">
-            <label for="documentPdfInput" id="pdfFieldLabel">Attach Downloadable PDF Document</label>
+            <label for="documentPdfInput" id="pdfFieldLabel">1. Attach Downloadable PDF Document</label>
             <input type="file" id="documentPdfInput" accept="application/pdf" />
           </div>
-          <div class="field-group"><label for="categoryInput">Subject / Category Tag</label><input type="text" id="categoryInput" required /></div>
-          <div class="field-group"><label for="postTitleInput">Heading / Document Title</label><input type="text" id="postTitleInput" placeholder="Enter title..." required /></div>
-          <div class="field-group"><label for="postSummaryInput" id="summaryFieldLabel">Short Summary / Abstract</label><textarea id="postSummaryInput" rows="3" placeholder="Provide a clear overview or abstract..." required></textarea></div>
-          <div class="field-group" id="newsTextBodyGroup"><label for="postBodyInput">Full Legal News Article (Minimum 500 Words Recommended)</label><textarea id="postBodyInput" rows="14"></textarea></div>
+
+          <div class="field-group">
+            <label for="categoryInput" id="categoryFieldLabel">Subject / Category Tag</label>
+            <input type="text" id="categoryInput" required />
+          </div>
+          <div class="field-group">
+            <label for="postTitleInput">Heading / Document Title</label>
+            <input type="text" id="postTitleInput" placeholder="Enter title..." required />
+          </div>
+          <div class="field-group">
+            <label for="postSummaryInput" id="summaryFieldLabel">Short Summary / Abstract</label>
+            <textarea id="postSummaryInput" rows="3" required></textarea>
+          </div>
+          <div class="field-group" id="newsTextBodyGroup">
+            <label for="postBodyInput">Full Legal News Article (Minimum 500 Words Recommended)</label>
+            <textarea id="postBodyInput" rows="14"></textarea>
+          </div>
+
           <div class="author-footer-preview">
             <div><strong>POSTED BY:</strong> <span id="previewAuthorName"></span></div>
             <div><strong>DATE:</strong> <span id="previewPostDate"></span></div>
           </div>
-          <div style="margin-top:22px;"><button type="submit" class="btn-primary" id="publishSubmitBtn">Publish Live to Website &rarr;</button></div>
+          <div style="margin-top:22px;">
+            <button type="submit" class="btn-primary" id="publishSubmitBtn">
+              Publish Live to Website &rarr;
+            </button>
+          </div>
           <div id="publishStatus" class="status-banner"></div>
         </form>
       </div>
     </div>
   </main>
 
-  <footer>
-    <p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>
-  </footer>
+  <footer id="siteFooter"></footer>
 
-  <script src="notices-data.js?v=25"></script>
-  <script src="members-data.js?v=25"></script>
-  <script src="news-data.js?v=25"></script>
+  <script src="footer.js?v=28"></script>
+  <script src="notices-data.js?v=28"></script>
+  <script src="members-data.js?v=28"></script>
+  <script src="news-data.js?v=28"></script>
   <script>
     var ADMIN_USERNAME = "@moderationteam";
     var ADMIN_PASSWORD = "Sem@123";
-    var DEFAULT_NEWS_BODY = "CASE / DEVELOPMENT OVERVIEW:\nWrite the primary legal development, court bench details, and core ruling here.\n\nKEY LEGAL OBSERVATIONS:\n1. First key ratio or statutory interpretation.\n2. Second key observation or directive issued.\n\nSIGNIFICANCE & IMPACT:\nExplain how this ruling or legislative update impacts legal practitioners, students, and citizens.";
+    var DEFAULT_NEWS_BODY = "CASE OVERVIEW:\nWrite the primary ruling here.\n\nKEY OBSERVATIONS:\n1. Observation 1\n\nIMPACT:\nExplain significance.";
 
     var noticesList = typeof OFFICIAL_NOTICES !== "undefined" ? OFFICIAL_NOTICES.slice() : [];
     var membersList = typeof LAW_ESSENCE_MEMBERS !== "undefined" ? LAW_ESSENCE_MEMBERS.slice() : [];
@@ -255,6 +493,7 @@
     var croppedBannerBase64 = null;
     var selectedPdfBase64 = null;
     var selectedNoticePdfBase64 = null;
+    var selectedAdminDocPdfBase64 = null;
 
     var tabMemberLogin = document.getElementById("tabMemberLogin");
     var tabAdminLogin = document.getElementById("tabAdminLogin");
@@ -358,32 +597,44 @@
     });
 
     async function saveNoticesList(msg) {
-      await publishToSite("notices-data.js", encodeUtf8Base64("const OFFICIAL_NOTICES = " + JSON.stringify(noticesList, null, 2) + ";\n"), msg);
+      var code = "const OFFICIAL_NOTICES = " + JSON.stringify(noticesList, null, 2) + ";\n";
+      await publishToSite("notices-data.js", encodeUtf8Base64(code), msg);
     }
     async function saveMembersList(msg) {
-      await publishToSite("members-data.js", encodeUtf8Base64("const LAW_ESSENCE_MEMBERS = " + JSON.stringify(membersList, null, 2) + ";\n"), msg);
+      var code = "const LAW_ESSENCE_MEMBERS = " + JSON.stringify(membersList, null, 2) + ";\n";
+      await publishToSite("members-data.js", encodeUtf8Base64(code), msg);
     }
     async function savePostsList(msg) {
-      await publishToSite("news-data.js", encodeUtf8Base64("const ALL_LEGAL_NEWS = " + JSON.stringify(postsList, null, 2) + ";\n"), msg);
+      var code = "const ALL_LEGAL_NEWS = " + JSON.stringify(postsList, null, 2) + ";\n";
+      await publishToSite("news-data.js", encodeUtf8Base64(code), msg);
     }
 
     function renderAdminTables() {
       document.getElementById("noticesTableBody").innerHTML = noticesList.map(function(n, idx) {
-        var att = n.pdfUrl ? '<a href="' + n.pdfUrl + '" target="_blank" style="color:#7a1c1c;font-weight:700;">View PDF</a>' : "Text Notice";
-        return '<tr><td><strong>' + n.date + '</strong></td><td><strong>' + n.title + '</strong><br/><small style="color:#555;">' + n.summary + '</small></td><td>' + att + '</td><td><button type="button" class="btn-danger" onclick="deleteNotice(' + idx + ')">Remove Notice</button></td></tr>';
+        var att = n.pdfUrl ? '<a href="' + n.pdfUrl + '" target="_blank">View PDF</a>' : "Text";
+        return '<tr><td>' + n.date + '</td><td><strong>' + n.title + '</strong></td><td>' + att +
+          '</td><td><button type="button" class="btn-danger" onclick="deleteNotice(' + idx + ')">Remove</button></td></tr>';
       }).join("");
 
       document.getElementById("membersTableBody").innerHTML = membersList.map(function(m, idx) {
         var perms = (m.permissions.news ? '<span class="badge-perm">News</span>' : "") +
-                    (m.permissions.notes ? '<span class="badge-perm">Notes (PDF)</span>' : "") +
-                    (m.permissions.research ? '<span class="badge-perm">Research (PDF)</span>' : "") || "None";
-        var st = m.active ? '<strong style="color:#15803d;">Active</strong>' : '<strong style="color:#b91c1c;">Suspended</strong>';
+                    (m.permissions.notes ? '<span class="badge-perm">Notes</span>' : "") +
+                    (m.permissions.research ? '<span class="badge-perm">Research</span>' : "") +
+                    (m.permissions.bareact ? '<span class="badge-perm">Bare Acts</span>' : "") || "None";
+        var st = m.active ? "Active" : "Suspended";
         var btnTxt = m.active ? "Suspend" : "Activate";
-        return '<tr><td><strong>' + m.memberId + '</strong><br/>' + m.name + '<br/><small style="color:#666;">' + m.role + '</small></td><td>User: <code>' + m.username + '</code><br/>Pass: <code>' + m.password + '</code></td><td>' + perms + '</td><td>' + st + '</td><td><button type="button" class="btn-secondary" onclick="toggleMemberStatus(' + idx + ')">' + btnTxt + '</button> <button type="button" class="btn-danger" onclick="deleteMember(' + idx + ')" style="margin-top:4px;">Remove</button></td></tr>';
+        return '<tr><td><strong>' + m.memberId + '</strong><br/>' + m.name + '</td><td>' + m.username +
+          ' / ' + m.password + '</td><td>' + perms + '</td><td>' + st +
+          '</td><td><button type="button" class="btn-secondary" onclick="toggleMemberStatus(' + idx + ')">' +
+          btnTxt + '</button> <button type="button" class="btn-danger" onclick="deleteMember(' + idx + ')">Remove</button></td></tr>';
       }).join("");
 
       document.getElementById("postsModerationBody").innerHTML = postsList.map(function(post, idx) {
-        return '<tr><td><strong>' + (post.section || "news").toUpperCase() + '</strong><br/><small>' + post.date + '</small></td><td><a href="article.html?id=' + post.id + '" target="_blank" style="color:#7a1c1c;font-weight:600;">' + post.title + '</a></td><td>' + (post.author || "Editorial Team") + '</td><td><button type="button" class="btn-danger" onclick="takeDownPost(' + idx + ')">Take Down Post</button></td></tr>';
+        var link = post.pdfUrl ? post.pdfUrl : ("article.html?id=" + post.id);
+        return '<tr><td>' + (post.section || "news").toUpperCase() + '<br/>' + post.date +
+          '</td><td><a href="' + link + '" target="_blank">' + post.title + '</a></td><td>' +
+          (post.author || "Team") + '</td><td><button type="button" class="btn-danger" onclick="takeDownPost(' +
+          idx + ')">Take Down</button></td></tr>';
       }).join("");
     }
 
@@ -396,23 +647,25 @@
       e.preventDefault();
       var status = document.getElementById("adminNoticeStatus");
       var btn = document.getElementById("publishNoticeBtn");
-      btn.disabled = true;
-      btn.textContent = "Publishing Official Notice...";
-      status.style.display = "none";
+      btn.disabled = true; btn.textContent = "Publishing..."; status.style.display = "none";
       try {
         var now = new Date();
         var displayDate = formatDisplayDate(now);
         var title = document.getElementById("noticeTitleInput").value.trim();
         var badge = document.getElementById("noticeBadgeInput").value.trim();
         var summary = document.getElementById("noticeSummaryInput").value.trim();
-        var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "-" + Date.now().toString().slice(-4);
+        var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
         var pdfPath = null;
         if (selectedNoticePdfBase64) {
           pdfPath = "notices/" + slug + ".pdf";
-          await publishToSite(pdfPath, selectedNoticePdfBase64, "Upload Official Notice PDF " + pdfPath);
+          await publishToSite(pdfPath, selectedNoticePdfBase64, "Upload Notice PDF");
         }
-        noticesList.unshift({ id: slug, badge: pdfPath ? badge + " • PDF" : badge, date: displayDate, title: title, summary: "Dated : " + displayDate + " — " + summary, link: pdfPath || "updates.html", pdfUrl: pdfPath });
-        await saveNoticesList("Publish Official Notice: " + title);
+        noticesList.unshift({
+          id: slug, badge: pdfPath ? badge + " • PDF" : badge, date: displayDate,
+          title: title, summary: "Dated : " + displayDate + " — " + summary,
+          link: pdfPath || "updates.html", pdfUrl: pdfPath
+        });
+        await saveNoticesList("Publish Notice: " + title);
         status.className = "status-banner status-success";
         status.textContent = 'Official Notice "' + title + '" published live!';
         status.style.display = "block";
@@ -421,18 +674,62 @@
         renderAdminTables();
       } catch (err) {
         status.className = "status-banner status-error";
-        status.textContent = "Error: " + err.message;
+        status.textContent = err.message;
         status.style.display = "block";
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Publish Official Notice Live →";
+        btn.disabled = false; btn.textContent = "Publish Official Notice Live →";
+      }
+    });
+
+    document.getElementById("adminDocPdfFile").addEventListener("change", async function(e) {
+      var file = e.target.files[0];
+      selectedAdminDocPdfBase64 = file ? await fileToBase64(file) : null;
+    });
+
+    document.getElementById("adminDirectPdfForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      var status = document.getElementById("adminDocStatus");
+      var btn = document.getElementById("adminDocSubmitBtn");
+      if (!selectedAdminDocPdfBase64) return;
+      btn.disabled = true; btn.textContent = "Uploading PDF..."; status.style.display = "none";
+      try {
+        var now = new Date();
+        var isoDate = formatIsoDate(now);
+        var displayDate = formatDisplayDate(now);
+        var sec = document.getElementById("adminDocSection").value;
+        var cat = document.getElementById("adminDocCategory").value.trim();
+        var title = document.getElementById("adminDocTitle").value.trim();
+        var summary = document.getElementById("adminDocSummary").value.trim();
+        var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
+        var folder = sec === "bareact" ? "bare-acts-pdfs/" : (sec === "notes" ? "notes-pdfs/" : "papers/");
+        var pdfPath = folder + slug + ".pdf";
+        await publishToSite(pdfPath, selectedAdminDocPdfBase64, "Admin upload PDF");
+
+        postsList.unshift({
+          id: slug, section: sec, postedDate: isoDate, year: String(now.getFullYear()),
+          category: cat, date: displayDate, author: "Office of Law Essence",
+          title: title, summary: summary, image: "", pdfUrl: pdfPath, content: [summary]
+        });
+        await savePostsList("Admin publish " + sec + ": " + title);
+        status.className = "status-banner status-success";
+        status.textContent = 'PDF "' + title + '" published live!';
+        status.style.display = "block";
+        document.getElementById("adminDirectPdfForm").reset();
+        selectedAdminDocPdfBase64 = null;
+        renderAdminTables();
+      } catch (err) {
+        status.className = "status-banner status-error";
+        status.textContent = err.message;
+        status.style.display = "block";
+      } finally {
+        btn.disabled = false; btn.textContent = "Publish PDF Document Live →";
       }
     });
 
     window.deleteNotice = async function(idx) {
-      if (!confirm('Remove Official Notice "' + noticesList[idx].title + '"?')) return;
-      var removed = noticesList.splice(idx, 1)[0];
-      await saveNoticesList("Remove Official Notice: " + removed.title);
+      if (!confirm("Remove this notice?")) return;
+      noticesList.splice(idx, 1);
+      await saveNoticesList("Remove Notice");
       renderAdminTables();
     };
 
@@ -446,13 +743,18 @@
         username: document.getElementById("newMemUser").value.trim(),
         password: document.getElementById("newMemPass").value.trim(),
         active: true,
-        permissions: { news: document.getElementById("permNews").checked, notes: document.getElementById("permNotes").checked, research: document.getElementById("permResearch").checked }
+        permissions: {
+          news: document.getElementById("permNews").checked,
+          notes: document.getElementById("permNotes").checked,
+          research: document.getElementById("permResearch").checked,
+          bareact: document.getElementById("permBareAct").checked
+        }
       };
       membersList.push(newMember);
       try {
         await saveMembersList("Register member: " + newMember.name);
         status.className = "status-banner status-success";
-        status.textContent = 'Member "' + newMember.name + '" registered! Username: ' + newMember.username + ' | Password: ' + newMember.password;
+        status.textContent = 'Member "' + newMember.name + '" registered live!';
         status.style.display = "block";
         document.getElementById("registerMemberForm").reset();
         renderAdminTables();
@@ -465,25 +767,25 @@
 
     window.toggleMemberStatus = async function(idx) {
       membersList[idx].active = !membersList[idx].active;
-      await saveMembersList("Toggle access for " + membersList[idx].username);
+      await saveMembersList("Toggle member status");
       renderAdminTables();
     };
 
     window.deleteMember = async function(idx) {
-      if (!confirm("Remove member " + membersList[idx].name + "?")) return;
-      var removed = membersList.splice(idx, 1)[0];
-      await saveMembersList("Remove member " + removed.username);
+      if (!confirm("Remove this member?")) return;
+      membersList.splice(idx, 1);
+      await saveMembersList("Remove member");
       renderAdminTables();
     };
 
     window.takeDownPost = async function(idx) {
       var status = document.getElementById("takedownStatus");
-      if (!confirm('Immediately take down "' + postsList[idx].title + '"?')) return;
-      var removed = postsList.splice(idx, 1)[0];
+      if (!confirm("Take down this post?")) return;
+      postsList.splice(idx, 1);
       try {
-        await savePostsList("Takedown post: " + removed.title);
+        await savePostsList("Takedown post");
         status.className = "status-banner status-success";
-        status.textContent = 'Post "' + removed.title + '" has been taken down.';
+        status.textContent = "Post taken down from live site.";
         status.style.display = "block";
         renderAdminTables();
       } catch (err) {
@@ -498,8 +800,16 @@
       var u = document.getElementById("memUserInput").value.trim();
       var p = document.getElementById("memPassInput").value.trim();
       var found = membersList.find(function(m) { return m.username === u && m.password === p; });
-      if (!found) { loginError.textContent = "Invalid Username or Password."; loginError.style.display = "block"; return; }
-      if (!found.active) { loginError.textContent = "Your member access is currently suspended."; loginError.style.display = "block"; return; }
+      if (!found) {
+        loginError.textContent = "Invalid Username or Password.";
+        loginError.style.display = "block";
+        return;
+      }
+      if (!found.active) {
+        loginError.textContent = "Your access is suspended.";
+        loginError.style.display = "block";
+        return;
+      }
       sessionStorage.setItem("le_member_user", JSON.stringify(found));
       document.getElementById("loginSection").style.display = "none";
       document.getElementById("memberDashboard").style.display = "block";
@@ -514,6 +824,7 @@
       document.getElementById("optNews").style.display = found.permissions.news ? "block" : "none";
       document.getElementById("optNotes").style.display = found.permissions.notes ? "block" : "none";
       document.getElementById("optResearch").style.display = found.permissions.research ? "block" : "none";
+      document.getElementById("optBareAct").style.display = found.permissions.bareact ? "block" : "none";
     });
 
     document.getElementById("memberLogoutBtn").addEventListener("click", function() {
@@ -528,41 +839,53 @@
         currentMode = btn.dataset.mode;
         var idCardWs = document.getElementById("idCardWorkspace");
         var pubWs = document.getElementById("publisherWorkspace");
+        var bannerGroup = document.getElementById("bannerFieldGroup");
+        var bannerInput = document.getElementById("bannerImageInput");
         var pdfGroup = document.getElementById("pdfAttachmentGroup");
         var pdfInput = document.getElementById("documentPdfInput");
         var textBodyGroup = document.getElementById("newsTextBodyGroup");
         var textBodyInput = document.getElementById("postBodyInput");
-        var bannerInput = document.getElementById("bannerImageInput");
 
-        if (currentMode === "idcard") { idCardWs.style.display = "block"; pubWs.style.display = "none"; return; }
+        if (currentMode === "idcard") {
+          idCardWs.style.display = "block";
+          pubWs.style.display = "none";
+          return;
+        }
         idCardWs.style.display = "none";
         pubWs.style.display = "block";
         document.getElementById("publishStatus").style.display = "none";
+        croppedBannerBase64 = null;
+        selectedPdfBase64 = null;
 
         if (currentMode === "news") {
           document.getElementById("publisherHeading").textContent = "Upload Legal News & Judgments";
-          document.getElementById("bannerFieldLabel").innerHTML = "1. Upload Top Banner Image (Required — Auto-Cropped to 1200 &times; 450 px)";
-          bannerInput.required = true; pdfGroup.style.display = "none"; pdfInput.required = false;
+          bannerGroup.style.display = "block"; bannerInput.required = true;
+          pdfGroup.style.display = "none"; pdfInput.required = false;
           textBodyGroup.style.display = "block"; textBodyInput.required = true;
+          document.getElementById("categoryFieldLabel").textContent = "Subject / Court Tag";
           document.getElementById("categoryInput").value = "Supreme Court";
-          document.getElementById("summaryFieldLabel").textContent = "Short Summary (1–2 Sentences)";
+          document.getElementById("summaryFieldLabel").textContent = "Short Summary";
           textBodyInput.value = DEFAULT_NEWS_BODY;
-        } else if (currentMode === "notes") {
-          document.getElementById("publisherHeading").textContent = "Upload Study Material & Legal Notes (PDF)";
-          document.getElementById("bannerFieldLabel").innerHTML = "Cover Thumbnail Image (Optional — Auto-Cropped to 1200 &times; 450 px)";
-          bannerInput.required = false; pdfGroup.style.display = "block"; pdfInput.required = true;
-          document.getElementById("pdfFieldLabel").textContent = "1. Attach Study Notes PDF File (Required — Visitors Can View & Download)";
+        } else {
+          bannerGroup.style.display = "none"; bannerInput.required = false;
+          pdfGroup.style.display = "block"; pdfInput.required = true;
           textBodyGroup.style.display = "none"; textBodyInput.required = false; textBodyInput.value = "";
-          document.getElementById("categoryInput").value = "Constitutional Law";
-          document.getElementById("summaryFieldLabel").textContent = "Brief Description of Notes";
-        } else if (currentMode === "research") {
-          document.getElementById("publisherHeading").textContent = "Upload Official Research Paper (PDF)";
-          document.getElementById("bannerFieldLabel").innerHTML = "Cover Thumbnail Image (Optional — Auto-Cropped to 1200 &times; 450 px)";
-          bannerInput.required = false; pdfGroup.style.display = "block"; pdfInput.required = true;
-          document.getElementById("pdfFieldLabel").textContent = "1. Attach Research Paper PDF File (Required — Visitors Can View & Download)";
-          textBodyGroup.style.display = "none"; textBodyInput.required = false; textBodyInput.value = "";
-          document.getElementById("categoryInput").value = "Research Paper";
-          document.getElementById("summaryFieldLabel").textContent = "Research Abstract / Overview";
+          if (currentMode === "notes") {
+            document.getElementById("publisherHeading").textContent = "Upload Study Notes (PDF)";
+            document.getElementById("pdfFieldLabel").textContent = "1. Attach Study Notes PDF File";
+            document.getElementById("categoryFieldLabel").textContent = "Subject Tag";
+            document.getElementById("categoryInput").value = "Constitutional Law";
+          } else if (currentMode === "research") {
+            document.getElementById("publisherHeading").textContent = "Upload Research Paper (PDF)";
+            document.getElementById("pdfFieldLabel").textContent = "1. Attach Research Paper PDF File";
+            document.getElementById("categoryFieldLabel").textContent = "Research Area";
+            document.getElementById("categoryInput").value = "Research Paper";
+          } else if (currentMode === "bareact") {
+            document.getElementById("publisherHeading").textContent = "Upload Bare Act (PDF)";
+            document.getElementById("pdfFieldLabel").textContent = "1. Attach Verified Bare Act PDF File";
+            document.getElementById("categoryFieldLabel").textContent = "Act Number & Year";
+            document.getElementById("categoryInput").value = "Act No. 45 of 2023";
+          }
         }
       });
     });
@@ -580,7 +903,7 @@
       if (!file) { croppedBannerBase64 = null; return; }
       var cropped = await cropBannerTo1200x450(file);
       croppedBannerBase64 = cropped.base64;
-      document.getElementById("bannerPreviewBox").innerHTML = '<img src="' + cropped.dataUrl + '" alt="1200x450 Cropped Banner" />';
+      document.getElementById("bannerPreviewBox").innerHTML = '<img src="' + cropped.dataUrl + '" alt="Banner" />';
     });
 
     document.getElementById("documentPdfInput").addEventListener("change", async function(e) {
@@ -601,34 +924,33 @@
         statusBox.style.display = "block";
         return;
       }
-      if ((currentMode === "notes" || currentMode === "research") && !selectedPdfBase64) {
+      if (currentMode !== "news" && !selectedPdfBase64) {
         statusBox.className = "status-banner status-error";
         statusBox.textContent = "Please attach the PDF document before publishing.";
         statusBox.style.display = "block";
         return;
       }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Publishing Live to Website...";
-      statusBox.style.display = "none";
+      submitBtn.disabled = true; submitBtn.textContent = "Publishing..."; statusBox.style.display = "none";
 
       try {
         var now = new Date();
         var isoDate = formatIsoDate(now);
         var displayDate = formatDisplayDate(now);
-        var slug = document.getElementById("postTitleInput").value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "-" + Date.now().toString().slice(-4);
+        var rawTitle = document.getElementById("postTitleInput").value.trim();
+        var slug = rawTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
 
-        var bannerPath = "logo.png?v=3";
-        if (croppedBannerBase64) {
+        var bannerPath = "";
+        if (currentMode === "news" && croppedBannerBase64) {
           bannerPath = "images/" + slug + ".jpg";
-          await publishToSite(bannerPath, croppedBannerBase64, "Upload banner " + bannerPath);
+          await publishToSite(bannerPath, croppedBannerBase64, "Upload banner");
         }
 
         var pdfPath = null;
-        if ((currentMode === "notes" || currentMode === "research") && selectedPdfBase64) {
-          var folder = currentMode === "notes" ? "notes-pdfs/" : "papers/";
+        if (currentMode !== "news" && selectedPdfBase64) {
+          var folder = currentMode === "bareact" ? "bare-acts-pdfs/" : (currentMode === "notes" ? "notes-pdfs/" : "papers/");
           pdfPath = folder + slug + ".pdf";
-          await publishToSite(pdfPath, selectedPdfBase64, "Upload PDF " + pdfPath);
+          await publishToSite(pdfPath, selectedPdfBase64, "Upload PDF");
         }
 
         var summaryText = document.getElementById("postSummaryInput").value.trim();
@@ -636,30 +958,26 @@
           ? document.getElementById("postBodyInput").value.split(/\n\s*\n/).map(function(p) { return p.trim(); }).filter(Boolean)
           : [summaryText];
 
-        var newEntry = {
+        postsList.unshift({
           id: slug, section: currentMode, postedDate: isoDate, year: String(now.getFullYear()),
           category: document.getElementById("categoryInput").value.trim(), date: displayDate,
-          author: member.name + " (" + member.role + ")", title: document.getElementById("postTitleInput").value.trim(),
+          author: member.name + " (" + member.role + ")", title: rawTitle,
           summary: summaryText, image: bannerPath, pdfUrl: pdfPath, content: paragraphs
-        };
+        });
 
-        postsList.unshift(newEntry);
-        await savePostsList("Publish " + currentMode + ": " + newEntry.title);
+        await savePostsList("Publish " + currentMode + ": " + rawTitle);
 
         statusBox.className = "status-banner status-success";
-        statusBox.innerHTML = "Published live! Your " + currentMode + " publication with POSTED BY (<strong>" + newEntry.author + "</strong>) and Date (<strong>" + displayDate + "</strong>) is now live.";
+        statusBox.textContent = 'Published live! "' + rawTitle + '" is now live on the website.';
         statusBox.style.display = "block";
         document.getElementById("publishContentForm").reset();
-        croppedBannerBase64 = null;
-        selectedPdfBase64 = null;
-        document.getElementById("bannerPreviewBox").innerHTML = '<span style="color:#6b7280;font-size:0.9rem;">1200 &times; 450 px cropped banner preview will appear here</span>';
+        croppedBannerBase64 = null; selectedPdfBase64 = null;
       } catch (err) {
         statusBox.className = "status-banner status-error";
-        statusBox.textContent = "Error: " + err.message;
+        statusBox.textContent = err.message;
         statusBox.style.display = "block";
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Publish Live to Website →";
+        submitBtn.disabled = false; submitBtn.textContent = "Publish Live to Website →";
       }
     });
   </script>
