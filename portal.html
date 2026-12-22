@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin &amp; Member Portal | Law Essence</title>
-  <link rel="stylesheet" href="style.css?v=28" />
+  <link rel="icon" type="image/png" href="logo.png?v=3" />
+  <link rel="stylesheet" href="style.css?v=36" />
   <style>
     .portal-box { max-width: 1020px; margin: 0 auto; }
     .login-card {
@@ -163,7 +164,16 @@
         <li><a href="notes.html">Notes</a></li>
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html">Research</a></li>
-        <li><a href="portal.html" class="active"><span>Login</span></a></li>
+        <li>
+          <a href="portal.html" class="active">
+            <span class="pfp-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+            </span>
+            <span>Login</span>
+          </a>
+        </li>
       </ul>
     </div>
   </nav>
@@ -299,7 +309,7 @@
 
       <div class="workspace-card">
         <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">
-          3. Register &amp; Allot New Member Access
+          3. Register &amp; Allot New Member Access (With Official ID Photo)
         </h2>
         <form id="registerMemberForm">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
@@ -323,6 +333,10 @@
               <label for="newMemPass">Allotted Password</label>
               <input type="text" id="newMemPass" placeholder="Create member password" required />
             </div>
+            <div class="field-group">
+              <label for="newMemPhoto">Official Member ID Photo (Required)</label>
+              <input type="file" id="newMemPhoto" accept="image/*" required />
+            </div>
           </div>
           <div class="field-group">
             <label>Allowed Upload Access:</label>
@@ -333,7 +347,9 @@
               <label><input type="checkbox" id="permBareAct" /> Upload Bare Acts (PDF)</label>
             </div>
           </div>
-          <button type="submit" class="btn-primary">Save &amp; Register Member Live &rarr;</button>
+          <button type="submit" class="btn-primary" id="registerMemberBtn">
+            Save &amp; Register Member Live &rarr;
+          </button>
           <div id="adminMemberStatus" class="status-banner"></div>
         </form>
 
@@ -398,10 +414,6 @@
         <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:16px;">
           Official Law Essence Member ID Card
         </h2>
-        <div class="field-group" style="max-width:420px;margin:0 auto 18px;">
-          <label for="idPhotoInput">Upload Passport Photo (Optional)</label>
-          <input type="file" id="idPhotoInput" accept="image/*" />
-        </div>
         <div class="id-card-wrap">
           <div class="id-card-top">
             <img src="logo.png?v=3" alt="Law Essence" />
@@ -475,12 +487,14 @@
     </div>
   </main>
 
-  <footer id="siteFooter"></footer>
+  <footer>
+    <p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>
+  </footer>
 
-  <script src="footer.js?v=28"></script>
-  <script src="notices-data.js?v=28"></script>
-  <script src="members-data.js?v=28"></script>
-  <script src="news-data.js?v=28"></script>
+  <script src="footer.js?v=36"></script>
+  <script src="notices-data.js?v=36"></script>
+  <script src="members-data.js?v=36"></script>
+  <script src="news-data.js?v=36"></script>
   <script>
     var ADMIN_USERNAME = "@moderationteam";
     var ADMIN_PASSWORD = "Sem@123";
@@ -494,6 +508,7 @@
     var selectedPdfBase64 = null;
     var selectedNoticePdfBase64 = null;
     var selectedAdminDocPdfBase64 = null;
+    var selectedMemberPhotoBase64 = null;
 
     var tabMemberLogin = document.getElementById("tabMemberLogin");
     var tabAdminLogin = document.getElementById("tabAdminLogin");
@@ -623,8 +638,10 @@
                     (m.permissions.bareact ? '<span class="badge-perm">Bare Acts</span>' : "") || "None";
         var st = m.active ? "Active" : "Suspended";
         var btnTxt = m.active ? "Suspend" : "Activate";
-        return '<tr><td><strong>' + m.memberId + '</strong><br/>' + m.name + '</td><td>' + m.username +
-          ' / ' + m.password + '</td><td>' + perms + '</td><td>' + st +
+        var photoSrc = m.photoUrl || "logo.png?v=3";
+        var photoThumb = '<img src="' + photoSrc + '" style="width:36px;height:42px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px;" />';
+        return '<tr><td>' + photoThumb + '<strong>' + m.memberId + '</strong><br/>' + m.name + '</td><td>' +
+          m.username + ' / ' + m.password + '</td><td>' + perms + '</td><td>' + st +
           '</td><td><button type="button" class="btn-secondary" onclick="toggleMemberStatus(' + idx + ')">' +
           btnTxt + '</button> <button type="button" class="btn-danger" onclick="deleteMember(' + idx + ')">Remove</button></td></tr>';
       }).join("");
@@ -733,35 +750,58 @@
       renderAdminTables();
     };
 
+    document.getElementById("newMemPhoto").addEventListener("change", async function(e) {
+      var file = e.target.files[0];
+      selectedMemberPhotoBase64 = file ? await fileToBase64(file) : null;
+    });
+
     document.getElementById("registerMemberForm").addEventListener("submit", async function(e) {
       e.preventDefault();
       var status = document.getElementById("adminMemberStatus");
-      var newMember = {
-        memberId: document.getElementById("newMemId").value.trim(),
-        name: document.getElementById("newMemName").value.trim(),
-        role: document.getElementById("newMemRole").value.trim(),
-        username: document.getElementById("newMemUser").value.trim(),
-        password: document.getElementById("newMemPass").value.trim(),
-        active: true,
-        permissions: {
-          news: document.getElementById("permNews").checked,
-          notes: document.getElementById("permNotes").checked,
-          research: document.getElementById("permResearch").checked,
-          bareact: document.getElementById("permBareAct").checked
-        }
-      };
-      membersList.push(newMember);
+      var btn = document.getElementById("registerMemberBtn");
+      if (!selectedMemberPhotoBase64) {
+        status.className = "status-banner status-error";
+        status.textContent = "Please upload the member's official ID Card photo.";
+        status.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true; btn.textContent = "Saving Member & ID Photo..."; status.style.display = "none";
       try {
+        var uname = document.getElementById("newMemUser").value.trim();
+        var cleanUser = uname.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        var photoPath = "id-photos/" + cleanUser + "-" + Date.now().toString().slice(-4) + ".jpg";
+        await publishToSite(photoPath, selectedMemberPhotoBase64, "Upload ID photo for " + uname);
+
+        var newMember = {
+          memberId: document.getElementById("newMemId").value.trim(),
+          name: document.getElementById("newMemName").value.trim(),
+          role: document.getElementById("newMemRole").value.trim(),
+          username: uname,
+          password: document.getElementById("newMemPass").value.trim(),
+          photoUrl: photoPath,
+          active: true,
+          permissions: {
+            news: document.getElementById("permNews").checked,
+            notes: document.getElementById("permNotes").checked,
+            research: document.getElementById("permResearch").checked,
+            bareact: document.getElementById("permBareAct").checked
+          }
+        };
+        membersList.push(newMember);
         await saveMembersList("Register member: " + newMember.name);
         status.className = "status-banner status-success";
-        status.textContent = 'Member "' + newMember.name + '" registered live!';
+        status.textContent = 'Member "' + newMember.name + '" & official ID photo registered live!';
         status.style.display = "block";
         document.getElementById("registerMemberForm").reset();
+        selectedMemberPhotoBase64 = null;
         renderAdminTables();
       } catch (err) {
         status.className = "status-banner status-error";
         status.textContent = err.message;
         status.style.display = "block";
+      } finally {
+        btn.disabled = false; btn.textContent = "Save & Register Member Live →";
       }
     });
 
@@ -815,6 +855,7 @@
       document.getElementById("memberDashboard").style.display = "block";
       document.getElementById("welcomeMemberText").textContent = "Welcome, " + found.name;
       document.getElementById("welcomeRoleText").textContent = found.role + " • ID: " + found.memberId;
+      document.getElementById("idPhotoPreview").src = found.photoUrl || "logo.png?v=3";
       document.getElementById("cardMemberName").textContent = found.name;
       document.getElementById("cardMemberRole").textContent = found.role;
       document.getElementById("cardMemberId").textContent = found.memberId;
@@ -888,14 +929,6 @@
           }
         }
       });
-    });
-
-    document.getElementById("idPhotoInput").addEventListener("change", function(e) {
-      var file = e.target.files[0];
-      if (!file) return;
-      var r = new FileReader();
-      r.onload = function() { document.getElementById("idPhotoPreview").src = r.result; };
-      r.readAsDataURL(file);
     });
 
     document.getElementById("bannerImageInput").addEventListener("change", async function(e) {
