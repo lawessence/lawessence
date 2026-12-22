@@ -2,11 +2,12 @@
 
 :root {
   --bg-white: #ffffff;
-  --text-black: #111111;
+  --text-black: #0f0f0f;
   --text-muted: #4b5563;
   --maroon: #7a1c1c;
   --maroon-dark: #561212;
-  --border-light: #dcdcdc;
+  --border-light: #e5e7eb;
+  --border-dark: #1f1f1f;
   --nav-bg: #0a0a0a;
 }
 
@@ -30,7 +31,7 @@ a {
 }
 
 /* ==========================================================================
-   1. TOP NAVIGATION BAR (ORIGINAL DESKTOP LOOK)
+   1. TOP NAVIGATION BAR (ORIGINAL DESKTOP DESIGN)
    ========================================================================== */
 .navbar {
   background-color: var(--nav-bg);
@@ -799,11 +800,11 @@ footer {
 .mobile-search-btn {
   display: none;
   background: transparent;
-  border: 1.5px solid #444444;
+  border: 1.5px solid #444;
   color: #ffffff;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   line-height: 1;
-  padding: 6px 10px;
+  padding: 6px 11px;
   border-radius: 5px;
   cursor: pointer;
   flex-shrink: 0;
@@ -840,39 +841,39 @@ footer {
   .navbar {
     position: sticky;
     top: 0;
-    z-index: 1000;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
+    z-index: 1000 !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px 14px !important;
   }
 
   .mobile-menu-btn {
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
   }
 
   .mobile-search-btn {
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    margin-left: auto;
-    padding: 7px 9px;
+    margin-left: auto !important;
+    padding: 7px 9px !important;
   }
 
   .brand-nav {
-    font-size: 1.15rem;
-    letter-spacing: 1px;
-    gap: 8px;
-    white-space: nowrap;
+    font-size: 1.15rem !important;
+    letter-spacing: 1px !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
   }
 
   .brand-nav-logo {
-    width: 30px;
-    height: 30px;
+    width: 30px !important;
+    height: 30px !important;
   }
 
   .mobile-close-btn {
@@ -880,48 +881,48 @@ footer {
   }
 
   .nav-right {
-    position: fixed;
-    top: 0;
-    left: -300px;
-    right: auto;
-    width: 270px;
-    height: 100vh;
-    background: #0a0a0a;
-    border-right: 3px solid #7a1c1c;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 12px 18px 28px;
-    gap: 16px;
-    z-index: 1100;
-    overflow-y: auto;
-    transition: left 0.25s ease;
+    position: fixed !important;
+    top: 0 !important;
+    left: -300px !important;
+    right: auto !important;
+    width: 280px !important;
+    height: 100vh !important;
+    background: #0a0a0a !important;
+    border-right: 3px solid #7a1c1c !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 12px 18px 28px !important;
+    gap: 16px !important;
+    z-index: 1100 !important;
+    overflow-y: auto !important;
+    transition: left 0.25s ease !important;
   }
 
   .nav-right.drawer-open {
-    left: 0;
+    left: 0 !important;
   }
 
   .nav-links {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-    width: 100%;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
   }
 
   .nav-links a {
-    width: 100%;
-    padding: 10px 14px;
-    font-size: 1rem;
+    width: 100% !important;
+    padding: 10px 14px !important;
+    font-size: 1rem !important;
+    pointer-events: auto !important;
   }
 
   .nav-search {
-    width: 100%;
-    margin-top: 8px;
+    width: 100% !important;
+    margin-top: 8px !important;
   }
 
   .nav-search input {
-    width: 100%;
+    width: 100% !important;
   }
 }
-
