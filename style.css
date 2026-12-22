@@ -29,7 +29,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Sticky Top Navigation with Uncropped Circular Logo */
+/* Sticky Top Navigation with Centered Circular Logo */
 .navbar {
   width: 100%;
   background: #0a0a0a;
@@ -59,11 +59,12 @@ html, body {
 }
 
 .brand-nav-logo {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   overflow: hidden;
   background: #000000;
+  border: 1.5px solid #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,7 +74,9 @@ html, body {
 .brand-nav-logo img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: 54.5% 63%;
+  transform: scale(1.78);
   display: block;
 }
 
@@ -213,7 +216,7 @@ hr.section-line {
   margin: 0 auto;
 }
 
-/* Hero Banner & Full Uncropped Circular Emblem */
+/* Hero Banner & Centered Circular Emblem */
 .hero {
   width: 100%;
   display: flex;
@@ -234,12 +237,15 @@ hr.section-line {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
   flex-shrink: 0;
   overflow: hidden;
+  border: 2px solid #111111;
 }
 
 .logo-emblem img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: 54.5% 63%;
+  transform: scale(1.78);
   display: block;
 }
 
