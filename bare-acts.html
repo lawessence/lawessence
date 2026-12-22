@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bare Acts &amp; Legislation | Law Essence</title>
-  <link rel="stylesheet" href="style.css?v=28" />
+  <link rel="stylesheet" href="style.css?v=29" />
   <style>
     .doc-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
     .btn-view-doc {
@@ -39,7 +39,7 @@
       </ul>
       <div class="nav-search">
         <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
-        <button type="button" aria-label="Search">Search</button>
+        <button type="button" aria-label="Search">&#128269;</button>
         <div id="searchResultsBox" class="search-results-box"></div>
       </div>
     </div>
@@ -50,74 +50,44 @@
       BARE ACTS &amp; LEGISLATION
     </h1>
 
-    <div class="two-col-cards" id="portalBareActsGrid" style="margin-bottom:28px;"></div>
-
-    <div class="two-col-cards">
-      <div class="action-card">
-        <div>
-          <span class="action-card-badge">Constitution</span>
-          <h3>The Constitution of India (Updated)</h3>
-          <p>Complete Preamble, Fundamental Rights, Directive Principles, Union &amp; State Judiciary, and Schedules.</p>
-        </div>
-        <span class="action-card-link">Verified Gazette Reference</span>
-      </div>
-
-      <div class="action-card">
-        <div>
-          <span class="action-card-badge">Act No. 45 of 2023</span>
-          <h3>The Bharatiya Nyaya Sanhita (BNS), 2023</h3>
-          <p>Substantive criminal code replacing the Indian Penal Code, 1860 with updated offences and penalties.</p>
-        </div>
-        <span class="action-card-link">Verified Gazette Reference</span>
-      </div>
-
-      <div class="action-card">
-        <div>
-          <span class="action-card-badge">Act No. 46 of 2023</span>
-          <h3>The Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023</h3>
-          <p>Procedural criminal law governing investigation, arrest, bail, trials, and electronic summons.</p>
-        </div>
-        <span class="action-card-link">Verified Gazette Reference</span>
-      </div>
-
-      <div class="action-card">
-        <div>
-          <span class="action-card-badge">Act No. 47 of 2023</span>
-          <h3>The Bharatiya Sakshya Adhiniyam (BSA), 2023</h3>
-          <p>Law of evidence including admissibility of electronic and digital records in judicial proceedings.</p>
-        </div>
-        <span class="action-card-link">Verified Gazette Reference</span>
-      </div>
-    </div>
+    <div class="two-col-cards" id="portalBareActsGrid"></div>
+    <p id="noBareActsMsg" style="text-align:center;color:#555;padding:30px 0;display:none;">
+      Official Bare Act PDFs uploaded via the portal will appear here.
+    </p>
   </main>
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=28"></script>
-  <script src="news-data.js?v=28"></script>
-  <script src="search.js?v=28"></script>
+  <script src="footer.js?v=29"></script>
+  <script src="news-data.js?v=29"></script>
+  <script src="search.js?v=29"></script>
   <script>
     var actsGrid = document.getElementById("portalBareActsGrid");
+    var noActsMsg = document.getElementById("noBareActsMsg");
     if (actsGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
       var actItems = ALL_LEGAL_NEWS.filter(function(item) { return item.section === "bareact"; });
-      actsGrid.innerHTML = actItems.map(function(item) {
-        var viewHref = item.pdfUrl ? item.pdfUrl : ("article.html?id=" + item.id);
-        var targetAttr = item.pdfUrl ? ' target="_blank" rel="noopener"' : "";
-        var dlBtn = item.pdfUrl
-          ? '<a href="' + item.pdfUrl + '" download class="btn-download-doc">Download Bare Act PDF &darr;</a>'
-          : "";
-        return '<div class="action-card">' +
-          '<div>' +
-            '<span class="action-card-badge">' + item.category + ' &bull; ' + item.date + '</span>' +
-            '<h3>' + item.title + '</h3>' +
-            '<p>' + item.summary + '</p>' +
-          '</div>' +
-          '<div class="doc-actions">' +
-            '<a href="' + viewHref + '"' + targetAttr + ' class="btn-view-doc">View Bare Act PDF &rarr;</a>' +
-            dlBtn +
-          '</div>' +
-        '</div>';
-      }).join("");
+      if (actItems.length === 0) {
+        noActsMsg.style.display = "block";
+      } else {
+        actsGrid.innerHTML = actItems.map(function(item) {
+          var viewHref = item.pdfUrl ? item.pdfUrl : ("article.html?id=" + item.id);
+          var targetAttr = item.pdfUrl ? ' target="_blank" rel="noopener"' : "";
+          var dlBtn = item.pdfUrl
+            ? '<a href="' + item.pdfUrl + '" download class="btn-download-doc">Download Bare Act PDF &darr;</a>'
+            : "";
+          return '<div class="action-card">' +
+            '<div>' +
+              '<span class="action-card-badge">' + item.category + ' &bull; ' + item.date + '</span>' +
+              '<h3>' + item.title + '</h3>' +
+              '<p>' + item.summary + '</p>' +
+            '</div>' +
+            '<div class="doc-actions">' +
+              '<a href="' + viewHref + '"' + targetAttr + ' class="btn-view-doc">View Bare Act PDF &rarr;</a>' +
+              dlBtn +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
     }
   </script>
 </body>
