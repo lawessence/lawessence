@@ -4,7 +4,41 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research &amp; Legal Analysis | Law Essence</title>
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=17" />
+  <style>
+    .research-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-view-paper {
+      display: inline-block;
+      background: #7a1c1c;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-view-paper:hover {
+      background: #561212;
+    }
+    .btn-download-paper {
+      display: inline-block;
+      background: #1f1f1f;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-download-paper:hover {
+      background: #000000;
+    }
+  </style>
 </head>
 <body>
 
@@ -45,22 +79,11 @@
   <main class="container">
     <h1 class="section-title" style="text-decoration:underline;text-decoration-color:#7a1c1c;text-underline-offset:6px;">RESEARCH &amp; LEGAL ANALYSIS</h1>
 
-    <!-- Dynamically Loaded Research Papers Uploaded via Portal -->
-    <div class="updates-grid" id="portalResearchGrid" style="margin-bottom:32px;"></div>
-
-    <div class="about-box">
-      <div class="about-copy">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;color:#111111;">Submit Research Manuscripts to Law Essence</h2>
-        <p>Law Essence publishes peer-reviewed case commentaries, legislative critiques, and empirical legal research papers authored by law students, researchers, and advocates across India.</p>
-        <p>Authorized team members can publish directly through the Member Portal, or external contributors can send manuscripts to <strong>moderation.team.lawessence@gmail.com</strong>.</p>
-        <div style="margin-top: 16px;">
-          <a href="contact.html" class="resource-cta">Submit Manuscript &rarr;</a>
-        </div>
-      </div>
-    </div>
+    <div class="updates-grid" id="portalResearchGrid"></div>
+    <p id="noResearchMsg" style="text-align:center;color:#555555;padding:30px 0;display:none;">Official Law Essence research papers and legal briefs will appear here shortly.</p>
   </main>
 
-  <!-- Unified Footer -->
+  <!-- Unified Footer with Official Colored Social Logos & Direct Links -->
   <footer>
     <p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>
     <div class="social-strip">
@@ -82,25 +105,35 @@
     </div>
   </footer>
 
-  <script src="news-data.js?v=14"></script>
-  <script src="search.js?v=14"></script>
+  <script src="news-data.js?v=17"></script>
+  <script src="search.js?v=17"></script>
   <script>
     const researchGrid = document.getElementById("portalResearchGrid");
+    const noResearchMsg = document.getElementById("noResearchMsg");
+
     if (researchGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
       const researchItems = ALL_LEGAL_NEWS.filter(item => item.section === "research");
-      researchGrid.innerHTML = researchItems.map(item => `
-        <article class="update-card">
-          <a href="article.html?id=${item.id}" class="update-photo-wrap">
-            <img src="${item.image}" alt="" onerror="this.style.display='none';" />
-            <span class="update-tag">${item.category}</span>
-          </a>
-          <div class="update-body">
-            <span class="update-date">${item.date}</span>
-            <h3><a href="article.html?id=${item.id}">${item.title}</a></h3>
-            <p>${item.summary}</p>
-          </div>
-        </article>
-      `).join("");
+      if (researchItems.length === 0) {
+        noResearchMsg.style.display = "block";
+      } else {
+        researchGrid.innerHTML = researchItems.map(item => `
+          <article class="update-card">
+            <a href="article.html?id=${item.id}" class="update-photo-wrap">
+              <img src="${item.image}" alt="" onerror="this.style.display='none';" />
+              <span class="update-tag">${item.category}</span>
+            </a>
+            <div class="update-body">
+              <span class="update-date">${item.date}</span>
+              <h3><a href="article.html?id=${item.id}">${item.title}</a></h3>
+              <p>${item.summary}</p>
+              <div class="research-actions">
+                <a href="article.html?id=${item.id}" class="btn-view-paper">View Paper &rarr;</a>
+                ${item.pdfUrl ? `<a href="${item.pdfUrl}" download class="btn-download-paper">Download PDF &darr;</a>` : ""}
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
     }
   </script>
 </body>
