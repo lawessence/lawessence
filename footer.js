@@ -1,4 +1,15 @@
 (function() {
+  var iconLink = document.createElement("link");
+  iconLink.rel = "icon";
+  iconLink.type = "image/png";
+  iconLink.href = "logo.png?v=3";
+  document.head.appendChild(iconLink);
+
+  var appleLink = document.createElement("link");
+  appleLink.rel = "apple-touch-icon";
+  appleLink.href = "logo.png?v=3";
+  document.head.appendChild(appleLink);
+
   var path = window.location.pathname.toLowerCase();
   if (path.indexOf("portal") !== -1) return;
 
