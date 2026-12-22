@@ -12,14 +12,15 @@ export async function onRequestPost(context) {
   try {
     const payload = await request.json();
     const { action, path, base64Content, message } = payload;
-    const apiBase = "https://github.com";
+    const host = "github.com";
+    const apiBase = "https://" + host + "/repos/lawessence/lawessence/contents/";
 
     if (action === "upload") {
-      // Check if file exists to get sha
       let sha = null;
       const getRes = await fetch(apiBase + path, {
         headers: {
           "Authorization": "Bearer " + token,
+          "Accept": "application/vnd.github+json",
           "User-Agent": "LawEssence-Portal"
         }
       });
@@ -28,13 +29,17 @@ export async function onRequestPost(context) {
         sha = existing.sha;
       }
 
-      const body = { message: message || "Update via Law Essence Portal", content: base64Content };
+      const body = {
+        message: message || "Update via Law Essence Portal",
+        content: base64Content
+      };
       if (sha) body.sha = sha;
 
       const putRes = await fetch(apiBase + path, {
         method: "PUT",
         headers: {
           "Authorization": "Bearer " + token,
+          "Accept": "application/vnd.github+json",
           "User-Agent": "LawEssence-Portal",
           "Content-Type": "application/json"
         },
@@ -43,7 +48,7 @@ export async function onRequestPost(context) {
 
       if (!putRes.ok) {
         const errText = await putRes.text();
-        return new Response(JSON.stringify({ error: "Publish failed: " + errText }), {
+        return new Response(JSON.stringify({ error: "Publish failed (" + putRes.status + "): " + errText }), {
           status: putRes.status,
           headers: { "Content-Type": "application/json" }
         });
