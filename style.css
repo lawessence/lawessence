@@ -878,17 +878,18 @@ footer {
     min-height: 120px;
   }
 }
-/* Mobile & Tablet Slide-Out Side Menu (<= 900px) */
+/* Mobile & Tablet Single-Row Header + Slide-Out Side Menu (<= 900px) */
 .mobile-menu-btn {
   display: none;
   background: transparent;
   border: 1.5px solid #444;
   color: #ffffff;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   line-height: 1;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 5px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 .mobile-close-btn {
   display: none;
@@ -916,10 +917,28 @@ footer {
 }
 
 @media (max-width: 900px) {
+  .navbar {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 10px 16px !important;
+  }
+  .brand-nav {
+    font-size: 1.18rem !important;
+    letter-spacing: 1px !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+  }
+  .brand-nav-logo {
+    width: 30px !important;
+    height: 30px !important;
+  }
   .mobile-menu-btn {
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
+    margin-left: auto;
   }
   .mobile-close-btn {
     display: block;
@@ -928,7 +947,7 @@ footer {
     position: fixed;
     top: 0;
     right: -300px;
-    width: 280px;
+    width: 270px;
     height: 100vh;
     background: #0a0a0a;
     border-left: 3px solid #7a1c1c;
@@ -963,3 +982,4 @@ footer {
     width: 100%;
   }
 }
+
