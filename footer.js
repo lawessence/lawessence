@@ -13,7 +13,17 @@
     toggleBtn.className = "mobile-menu-btn";
     toggleBtn.setAttribute("aria-label", "Open Menu");
     toggleBtn.innerHTML = "&#9776;";
-    navbar.insertBefore(toggleBtn, navRight);
+    navbar.insertBefore(toggleBtn, navbar.firstChild);
+
+    var searchShortcutBtn = document.createElement("button");
+    searchShortcutBtn.type = "button";
+    searchShortcutBtn.className = "mobile-search-btn";
+    searchShortcutBtn.setAttribute("aria-label", "Search");
+    searchShortcutBtn.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">' +
+      '<path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>' +
+      '</svg>';
+    navbar.insertBefore(searchShortcutBtn, navRight);
 
     var closeBtn = document.createElement("button");
     closeBtn.type = "button";
@@ -26,10 +36,16 @@
     backdrop.className = "mobile-nav-backdrop";
     document.body.appendChild(backdrop);
 
-    function openDrawer() {
+    function openDrawer(focusSearch) {
       navRight.classList.add("drawer-open");
       backdrop.classList.add("show");
       document.body.style.overflow = "hidden";
+      if (focusSearch) {
+        var searchInput = document.getElementById("siteSearchInput");
+        if (searchInput) {
+          setTimeout(function() { searchInput.focus(); }, 200);
+        }
+      }
     }
     function closeDrawer() {
       navRight.classList.remove("drawer-open");
@@ -37,7 +53,8 @@
       document.body.style.overflow = "";
     }
 
-    toggleBtn.addEventListener("click", openDrawer);
+    toggleBtn.addEventListener("click", function() { openDrawer(false); });
+    searchShortcutBtn.addEventListener("click", function() { openDrawer(true); });
     closeBtn.addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
   }
@@ -95,8 +112,8 @@
   footerEl.innerHTML =
     '<p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>' +
     '<div class="social-strip">' +
-      '<a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram (@lawessence_)">' + igSvg + '</a>' +
-      '<a href="https://whatsapp.com" target="_blank" rel="noopener" title="WhatsApp (+91-9410779900)">' + waSvg + '</a>' +
+      '<a href="https://instagram.com_" target="_blank" rel="noopener" title="Instagram (@lawessence_)">' + igSvg + '</a>' +
+      '<a href="https://wa.me" target="_blank" rel="noopener" title="WhatsApp (+91-9410779900)">' + waSvg + '</a>' +
       '<a href="mailto:moderation.team.lawessence@gmail.com" title="Email (moderation.team.lawessence@gmail.com)">' + mailSvg + '</a>' +
       '<a href="https://t.me" target="_blank" rel="noopener" title="Telegram (@lawessence)">' + tgSvg + '</a>' +
       '<a href="https://x.com_" target="_blank" rel="noopener" title="X (@lawessence_)">' + xSvg + '</a>' +
