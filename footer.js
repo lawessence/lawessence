@@ -5,16 +5,51 @@
   iconLink.href = "logo.png?v=3";
   document.head.appendChild(iconLink);
 
-  var appleLink = document.createElement("link");
-  appleLink.rel = "apple-touch-icon";
-  appleLink.href = "logo.png?v=3";
-  document.head.appendChild(appleLink);
+  var navbar = document.querySelector(".navbar");
+  var navRight = document.querySelector(".nav-right");
+  if (navbar && navRight) {
+    var toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "mobile-menu-btn";
+    toggleBtn.setAttribute("aria-label", "Open Menu");
+    toggleBtn.innerHTML = "&#9776;";
+    navbar.insertBefore(toggleBtn, navRight);
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "mobile-close-btn";
+    closeBtn.setAttribute("aria-label", "Close Menu");
+    closeBtn.innerHTML = "&times; Close";
+    navRight.insertBefore(closeBtn, navRight.firstChild);
+
+    var backdrop = document.createElement("div");
+    backdrop.className = "mobile-nav-backdrop";
+    document.body.appendChild(backdrop);
+
+    function openDrawer() {
+      navRight.classList.add("drawer-open");
+      backdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+    function closeDrawer() {
+      navRight.classList.remove("drawer-open");
+      backdrop.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    toggleBtn.addEventListener("click", openDrawer);
+    closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+  }
 
   var path = window.location.pathname.toLowerCase();
   if (path.indexOf("portal") !== -1) return;
 
-  var footerEl = document.getElementById("siteFooter");
-  if (!footerEl) return;
+  var footerEl = document.getElementById("siteFooter") || document.querySelector("footer");
+  if (!footerEl) {
+    footerEl = document.createElement("footer");
+    document.body.appendChild(footerEl);
+  }
 
   var igSvg = '<svg viewBox="0 0 24 24"><path fill="#E1306C" d="M12 2.2c3.2 0 3.6 0 4.9.1 ' +
     '1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 ' +
@@ -60,7 +95,7 @@
   footerEl.innerHTML =
     '<p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>' +
     '<div class="social-strip">' +
-      '<a href="https://instagram.com_" target="_blank" rel="noopener" title="Instagram (@lawessence_)">' + igSvg + '</a>' +
+      '<a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram (@lawessence_)">' + igSvg + '</a>' +
       '<a href="https://wa.me" target="_blank" rel="noopener" title="WhatsApp (+91-9410779900)">' + waSvg + '</a>' +
       '<a href="mailto:moderation.team.lawessence@gmail.com" title="Email (moderation.team.lawessence@gmail.com)">' + mailSvg + '</a>' +
       '<a href="https://t.me" target="_blank" rel="noopener" title="Telegram (@lawessence)">' + tgSvg + '</a>' +
