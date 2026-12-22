@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law Essence | Building a smarter legal generation</title>
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
 
-  <!-- Top Navigation with Your Exact Circular Logo -->
+  <!-- Top Navigation with Your Exact Logo -->
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
       <span class="brand-nav-logo">
-        <img src="logo.png" alt="Law Essence" />
+        <img src="logo.png?v=3" alt="" />
       </span>
       <span>LAW ESSENCE</span>
     </a>
@@ -37,7 +37,7 @@
   <!-- Hero Section -->
   <header class="hero">
     <div class="logo-emblem">
-      <img src="logo.png" alt="Law Essence Emblem" />
+      <img src="logo.png?v=3" alt="" />
     </div>
     <div class="hero-text">
       <h1>LAW ESSENCE</h1>
@@ -167,7 +167,7 @@
       </div>
       <div class="about-brand">
         <div class="logo-emblem">
-          <img src="logo.png" alt="Law Essence Emblem" />
+          <img src="logo.png?v=3" alt="" />
         </div>
         <div class="handle">@lawessence_</div>
       </div>
@@ -274,8 +274,8 @@
     </div>
   </footer>
 
-  <script src="news-data.js?v=5"></script>
-  <script src="search.js?v=5"></script>
+  <script src="news-data.js?v=7"></script>
+  <script src="search.js?v=7"></script>
   <script>
     const homeGrid = document.getElementById("homeLatestUpdates");
     if (homeGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
@@ -287,7 +287,7 @@
       homeGrid.innerHTML = top50.slice(0, 4).map(item => `
         <article class="update-card">
           <a href="article.html?id=${item.id}" class="update-photo-wrap">
-            <img src="${item.image}" alt="${item.title}" />
+            <img src="${item.image}" alt="" onerror="this.style.display='none';" />
             <span class="update-tag">${item.year} &bull; ${item.category}</span>
           </a>
           <div class="update-body">
