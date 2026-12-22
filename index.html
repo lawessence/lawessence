@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law Essence | Building a smarter legal generation</title>
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=13" />
 </head>
 <body>
 
-  <!-- Top Navigation with Your Exact Logo -->
+  <!-- Top Navigation with Round B&W Profile Icon Login Tab -->
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
       <span class="brand-nav-logo">
@@ -23,6 +23,14 @@
         <li><a href="notes.html">Notes</a></li>
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html">Research</a></li>
+        <li>
+          <a href="portal.html">
+            <span class="pfp-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            </span>
+            <span>Login</span>
+          </a>
+        </li>
       </ul>
       <div class="nav-search">
         <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
@@ -274,13 +282,13 @@
     </div>
   </footer>
 
-  <script src="news-data.js?v=7"></script>
-  <script src="search.js?v=7"></script>
+  <script src="news-data.js?v=13"></script>
+  <script src="search.js?v=13"></script>
   <script>
     const homeGrid = document.getElementById("homeLatestUpdates");
     if (homeGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
       const top50 = [...ALL_LEGAL_NEWS]
-        .filter(item => item.postedDate >= "2026-07-01")
+        .filter(item => item.postedDate >= "2026-07-01" && (item.section || "news") === "news")
         .sort((a, b) => new Date(b.postedDate) - new Date(a.postedDate))
         .slice(0, 50);
 
