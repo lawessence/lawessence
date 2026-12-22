@@ -365,7 +365,7 @@
         var digits = (c.phone || "").replace(/[^0-9]/g, "");
         if (digits.length === 10) digits = "91" + digits;
         var confirmText = "Hello " + c.name + ", your concern (Ticket ID: " + c.ticketId + ") has been received by Law Essence (9410779900). Please wait until we respond.";
-        var waHref = ["https:", "", "whatsapp.com", "send?phone=" + digits + "&text=" + encodeURIComponent(confirmText)].join("/");
+               var waHref = ["https:", "", "api." + "whatsapp.com", "send?phone=" + digits + "&text=" + encodeURIComponent(confirmText)].join("/");
         var attHtml = c.attachmentUrl ? '<div style="margin-top:8px;"><strong>Attachment:</strong> <a href="' + c.attachmentUrl + '" target="_blank" style="color:#7a1c1c;font-weight:700;text-decoration:underline;">View Attached PDF / Image &rarr;</a></div>' : "";
         return '<div class="concern-ticket ' + (c.unread ? 'unread' : '') + '">' +
           '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;"><div><strong style="color:#7a1c1c;">' + c.ticketId + '</strong> &bull; <strong>' + c.name + '</strong></div><div style="font-size:0.84rem;color:#555;">' + c.date + '</div></div>' +
