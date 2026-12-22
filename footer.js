@@ -5,6 +5,11 @@
   iconLink.href = "logo.png?v=3";
   document.head.appendChild(iconLink);
 
+  var cssLink = document.querySelector('link[href*="style.css"]');
+  if (cssLink) {
+    cssLink.href = "style.css?v=40";
+  }
+
   var navbar = document.querySelector(".navbar");
   var navRight = document.querySelector(".nav-right");
   if (navbar && navRight) {
@@ -35,6 +40,20 @@
     var backdrop = document.createElement("div");
     backdrop.className = "mobile-nav-backdrop";
     document.body.appendChild(backdrop);
+
+    function syncMobileVisibility() {
+      var isMobile = window.innerWidth <= 900;
+      toggleBtn.style.setProperty("display", isMobile ? "inline-flex" : "none", "important");
+      searchShortcutBtn.style.setProperty("display", isMobile ? "inline-flex" : "none", "important");
+      closeBtn.style.setProperty("display", isMobile ? "block" : "none", "important");
+      if (!isMobile) {
+        navRight.classList.remove("drawer-open");
+        backdrop.classList.remove("show");
+        document.body.style.overflow = "";
+      }
+    }
+    syncMobileVisibility();
+    window.addEventListener("resize", syncMobileVisibility);
 
     function openDrawer(focusSearch) {
       navRight.classList.add("drawer-open");
