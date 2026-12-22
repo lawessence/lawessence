@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin &amp; Member Portal | Law Essence</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=52" />
+  <link rel="stylesheet" href="style.css?v=53" />
   <style>
     .portal-box { max-width: 1120px; margin: 0 auto; }
     .login-card { max-width: 460px; margin: 20px auto; background: #fafafa; border: 1px solid #dcdcdc; border-top: 6px solid #7a1c1c; border-radius: 6px; padding: 32px; }
@@ -252,11 +252,11 @@
 
   <footer><p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p></footer>
 
-  <script src="footer.js?v=52"></script>
-  <script src="inquiries-data.js?v=52"></script>
-  <script src="notices-data.js?v=52"></script>
-  <script src="members-data.js?v=52"></script>
-  <script src="news-data.js?v=52"></script>
+  <script src="footer.js?v=53"></script>
+  <script src="inquiries-data.js?v=53"></script>
+  <script src="notices-data.js?v=53"></script>
+  <script src="members-data.js?v=53"></script>
+  <script src="news-data.js?v=53"></script>
   <script>
     var ADMIN_USERNAME = "@moderationteam", ADMIN_PASSWORD = "Sem@123";
     var DEFAULT_NEWS_BODY = "CASE OVERVIEW:\nWrite the primary ruling here.\n\nKEY OBSERVATIONS:\n1. Observation 1\n\nIMPACT:\nExplain significance.";
@@ -361,13 +361,11 @@
       var inboxEl = document.getElementById("concernsInboxContainer");
       if (!inboxEl) return;
       if (inquiriesList.length === 0) { inboxEl.innerHTML = '<p style="color:#555;padding:18px 0;">No concerns submitted yet.</p>'; return; }
-      var sl = "/";
-      var waBase = "https:" + sl + sl + "whatsapp.com" + sl + "send?phone=";
       inboxEl.innerHTML = inquiriesList.map(function(c, idx) {
         var digits = (c.phone || "").replace(/[^0-9]/g, "");
         if (digits.length === 10) digits = "91" + digits;
         var confirmText = "Hello " + c.name + ", your concern (Ticket ID: " + c.ticketId + ") has been received by Law Essence (9410779900). Please wait until we respond.";
-        var waHref = waBase + digits + "&text=" + encodeURIComponent(confirmText);
+        var waHref = ["https:", "", "whatsapp.com", "send?phone=" + digits + "&text=" + encodeURIComponent(confirmText)].join("/");
         var attHtml = c.attachmentUrl ? '<div style="margin-top:8px;"><strong>Attachment:</strong> <a href="' + c.attachmentUrl + '" target="_blank" style="color:#7a1c1c;font-weight:700;text-decoration:underline;">View Attached PDF / Image &rarr;</a></div>' : "";
         return '<div class="concern-ticket ' + (c.unread ? 'unread' : '') + '">' +
           '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;"><div><strong style="color:#7a1c1c;">' + c.ticketId + '</strong> &bull; <strong>' + c.name + '</strong></div><div style="font-size:0.84rem;color:#555;">' + c.date + '</div></div>' +
