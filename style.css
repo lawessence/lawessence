@@ -29,7 +29,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Sticky Top Navigation with Your Exact Circular Logo */
+/* Sticky Top Navigation with Transparent Logo on Clean White Circle */
 .navbar {
   width: 100%;
   background: #0a0a0a;
@@ -59,11 +59,12 @@ html, body {
 }
 
 .brand-nav-logo {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   overflow: hidden;
-  background: #000000;
+  background: #ffffff;
+  padding: 2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,7 +74,7 @@ html, body {
 .brand-nav-logo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -213,25 +214,24 @@ hr.section-line {
   margin: 0 auto;
 }
 
-/* Hero Banner & Your Exact Circular Emblem */
+/* Hero Banner — Transparent Logo on White Background, Height Matched to Motto */
 .hero {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  padding: 64px 5% 56px;
+  gap: 24px;
+  padding: 60px 5% 54px;
 }
 
 .logo-emblem {
-  width: 146px;
-  height: 146px;
+  width: 108px;
+  height: 108px;
   border-radius: 50%;
-  background: #000000;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -239,7 +239,7 @@ hr.section-line {
 .logo-emblem img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -251,16 +251,16 @@ hr.section-line {
 
 .hero-text h1 {
   font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
   font-weight: 700;
-  letter-spacing: 2.5px;
+  letter-spacing: 2.2px;
   line-height: 0.98;
   margin-bottom: 4px;
   color: #111111;
 }
 
 .hero-text p {
-  font-size: clamp(1.05rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.02rem, 2.1vw, 1.45rem);
   color: #555555;
   font-weight: 400;
   line-height: 1.25;
@@ -319,7 +319,6 @@ h1.section-title {
   height: 100%;
   object-fit: cover;
   display: block;
-  color: transparent;
   transition: transform 0.25s ease;
 }
 
@@ -586,9 +585,10 @@ h1.section-title {
 }
 
 .about-brand .logo-emblem {
-  width: 146px;
-  height: 146px;
+  width: 132px;
+  height: 132px;
   margin: 0 auto;
+  background: #ffffff;
 }
 
 .about-brand .handle {
@@ -820,8 +820,8 @@ footer {
     padding: 40px 5%;
   }
   .logo-emblem {
-    width: 112px;
-    height: 112px;
+    width: 96px;
+    height: 96px;
   }
   .updates-grid,
   .two-col-cards {
