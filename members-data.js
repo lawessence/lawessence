@@ -12,5 +12,18 @@ const LAW_ESSENCE_MEMBERS = [
       "notes": true,
       "research": true
     }
+  },
+  {
+    "memberId": "LE26BD011",
+    "name": "Baneet Dixit",
+    "role": "Student Ambassador",
+    "username": "@baneetdixit26011",
+    "password": "baneetdixit.le.26011",
+    "active": true,
+    "permissions": {
+      "news": false,
+      "notes": true,
+      "research": false
+    }
   }
 ];
