@@ -5,11 +5,6 @@
   iconLink.href = "logo.png?v=3";
   document.head.appendChild(iconLink);
 
-  var cssLink = document.querySelector('link[href*="style.css"]');
-  if (cssLink) {
-    cssLink.href = "style.css?v=42";
-  }
-
   var navbar = document.querySelector(".navbar");
   var navRight = document.querySelector(".nav-right");
   if (navbar && navRight) {
@@ -18,14 +13,16 @@
     toggleBtn.className = "mobile-menu-btn";
     toggleBtn.setAttribute("aria-label", "Open Menu");
     toggleBtn.innerHTML = "&#9776;";
+    toggleBtn.style.cssText = "background:transparent;border:1.5px solid #444;color:#fff;font-size:1.3rem;padding:5px 10px;border-radius:5px;cursor:pointer;flex-shrink:0;";
     navbar.insertBefore(toggleBtn, navbar.firstChild);
 
     var searchShortcutBtn = document.createElement("button");
     searchShortcutBtn.type = "button";
     searchShortcutBtn.className = "mobile-search-btn";
     searchShortcutBtn.setAttribute("aria-label", "Search");
+    searchShortcutBtn.style.cssText = "background:transparent;border:1.5px solid #444;color:#fff;padding:6px 9px;border-radius:5px;cursor:pointer;margin-left:auto;flex-shrink:0;";
     searchShortcutBtn.innerHTML =
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">' +
+      '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">' +
       '<path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>' +
       '</svg>';
     navbar.insertBefore(searchShortcutBtn, navRight);
@@ -34,44 +31,71 @@
     closeBtn.type = "button";
     closeBtn.className = "mobile-close-btn";
     closeBtn.setAttribute("aria-label", "Close Menu");
-    closeBtn.innerHTML = "&times; Close";
+    closeBtn.innerHTML = "&times; Close Menu";
+    closeBtn.style.cssText = "width:100%;text-align:right;background:transparent;border:none;border-bottom:1px solid #2b2b2b;color:#fff;font-size:1rem;font-weight:700;padding:10px 6px;margin-bottom:10px;cursor:pointer;";
     navRight.insertBefore(closeBtn, navRight.firstChild);
 
     var backdrop = document.createElement("div");
     backdrop.className = "mobile-nav-backdrop";
+    backdrop.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:990;";
     document.body.appendChild(backdrop);
 
-    function syncMobileVisibility() {
+    var isDrawerOpen = false;
+
+    function applyResponsiveLayout() {
       var isMobile = window.innerWidth <= 900;
-      toggleBtn.style.setProperty("display", isMobile ? "inline-flex" : "none", "important");
-      searchShortcutBtn.style.setProperty("display", isMobile ? "inline-flex" : "none", "important");
-      closeBtn.style.setProperty("display", isMobile ? "block" : "none", "important");
-      if (!isMobile) {
-        navRight.classList.remove("drawer-open");
-        backdrop.classList.remove("show");
+      if (isMobile) {
+        navbar.style.cssText = "background:#000;color:#fff;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;padding:10px 14px;border-bottom:3px solid #c41e3a;position:sticky;top:0;z-index:1000;";
+        toggleBtn.style.display = "inline-flex";
+        searchShortcutBtn.style.display = "inline-flex";
+        closeBtn.style.display = "block";
+        navRight.style.cssText = "position:fixed;top:0;left:" + (isDrawerOpen ? "0" : "-300px") + ";width:270px;height:100vh;background:#000;border-right:3px solid #7a1c1c;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px 18px 28px;gap:12px;z-index:1100;overflow-y:auto;transition:left 0.25s ease;";
+        var ul = navRight.querySelector(".nav-links");
+        if (ul) ul.style.cssText = "list-style:none;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;";
+        var searchBox = navRight.querySelector(".nav-search");
+        if (searchBox) searchBox.style.cssText = "position:relative;display:flex;width:100%;margin-top:8px;";
+        var searchInp = navRight.querySelector(".nav-search input");
+        if (searchInp) searchInp.style.width = "100%";
+      } else {
+        isDrawerOpen = false;
+        navbar.style.cssText = "";
+        toggleBtn.style.display = "none";
+        searchShortcutBtn.style.display = "none";
+        closeBtn.style.display = "none";
+        navRight.style.cssText = "";
+        var ulDesk = navRight.querySelector(".nav-links");
+        if (ulDesk) ulDesk.style.cssText = "";
+        var searchDesk = navRight.querySelector(".nav-search");
+        if (searchDesk) searchDesk.style.cssText = "";
+        var inpDesk = navRight.querySelector(".nav-search input");
+        if (inpDesk) inpDesk.style.width = "";
+        backdrop.style.display = "none";
         document.body.style.overflow = "";
       }
     }
-    syncMobileVisibility();
-    window.addEventListener("resize", syncMobileVisibility);
 
     function openDrawer(focusSearch) {
-      navRight.classList.add("drawer-open");
-      backdrop.classList.add("show");
+      isDrawerOpen = true;
+      navRight.style.left = "0";
+      backdrop.style.display = "block";
       document.body.style.overflow = "hidden";
       if (focusSearch) {
         var searchInput = document.getElementById("siteSearchInput");
         if (searchInput) {
-          setTimeout(function() { searchInput.focus(); }, 200);
+          setTimeout(function() { searchInput.focus(); }, 220);
         }
       }
     }
+
     function closeDrawer() {
-      navRight.classList.remove("drawer-open");
-      backdrop.classList.remove("show");
+      isDrawerOpen = false;
+      navRight.style.left = "-300px";
+      backdrop.style.display = "none";
       document.body.style.overflow = "";
     }
 
+    applyResponsiveLayout();
+    window.addEventListener("resize", applyResponsiveLayout);
     toggleBtn.addEventListener("click", function() { openDrawer(false); });
     searchShortcutBtn.addEventListener("click", function() { openDrawer(true); });
     closeBtn.addEventListener("click", closeDrawer);
