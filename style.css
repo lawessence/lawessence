@@ -75,8 +75,8 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54.5% 63%;
-  transform: scale(1.78);
+  object-position: 49% 63%;
+  transform: scale(1.64);
   display: block;
 }
 
@@ -244,8 +244,8 @@ hr.section-line {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54.5% 63%;
-  transform: scale(1.78);
+  object-position: 49% 63%;
+  transform: scale(1.64);
   display: block;
 }
 
