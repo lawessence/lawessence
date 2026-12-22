@@ -7,7 +7,7 @@
 
   var cssLink = document.querySelector('link[href*="style.css"]');
   if (cssLink) {
-    cssLink.href = "style.css?v=40";
+    cssLink.href = "style.css?v=42";
   }
 
   var navbar = document.querySelector(".navbar");
@@ -128,11 +128,12 @@
     '8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 ' +
     '6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 
-  var igUrl = "https://instagram.com" + "lawessence_/";
-  var waUrl = "https://whatsapp.com" + "919410779900";
+  var slash = "/";
+  var igUrl = "https://instagram.com" + slash + "lawessence_" + slash;
+  var waUrl = "https://wa.me" + slash + "919410779900";
   var mailUrl = "mailto:" + "moderation.team.lawessence@gmail.com";
-  var tgUrl = "https://t.me" + "lawessence";
-  var xUrl = "https://x.com" + "lawessence_";
+  var tgUrl = "https://t.me" + slash + "lawessence";
+  var xUrl = "https://x.com" + slash + "lawessence_";
 
   footerEl.innerHTML =
     '<p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>' +
