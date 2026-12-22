@@ -5,98 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us | Law Essence</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=48" />
+  <link rel="stylesheet" href="style.css?v=52" />
   <style>
-    .contact-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .maroon-id {
-      color: #7a1c1c;
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-    .maroon-id:hover {
-      text-decoration: underline;
-    }
-    .inquiry-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .form-field {
-      margin-bottom: 16px;
-    }
-    .form-field label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      color: #111111;
-      margin-bottom: 6px;
-    }
-    .form-field input[type="text"],
-    .form-field input[type="tel"],
-    .form-field input[type="email"],
-    .form-field input[type="file"],
-    .form-field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #181818;
-      border-radius: 4px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #ffffff;
-      color: #111111;
-    }
-    .form-field input:focus,
-    .form-field textarea:focus {
-      outline: none;
-      border-color: #7a1c1c;
-    }
-    .word-counter {
-      text-align: right;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #4b5563;
-      margin-top: 4px;
-    }
-    .submit-inquiry-btn {
-      background: #7a1c1c;
-      color: #ffffff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      cursor: pointer;
-    }
-    .submit-inquiry-btn:hover {
-      background: #000000;
-    }
-    .receipt-box {
-      display: none;
-      margin-top: 20px;
-      padding: 18px 20px;
-      background: #ecfdf5;
-      border: 1.5px solid #059669;
-      border-left: 6px solid #059669;
-      border-radius: 5px;
-      color: #065f46;
-      font-size: 0.96rem;
-    }
-    @media (max-width: 720px) {
-      .inquiry-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .contact-stack { display: flex; flex-direction: column; gap: 28px; max-width: 900px; margin: 0 auto; }
+    .maroon-id { color: #7a1c1c; font-weight: 700; font-size: 0.98rem; }
+    .maroon-id:hover { text-decoration: underline; }
+    .inquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-field { margin-bottom: 16px; }
+    .form-field label { display: block; font-weight: 700; font-size: 0.84rem; text-transform: uppercase; color: #111111; margin-bottom: 6px; }
+    .form-field input[type="text"], .form-field input[type="tel"], .form-field input[type="email"], .form-field input[type="file"], .form-field textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #181818; border-radius: 4px; font-family: inherit; font-size: 0.95rem; background: #ffffff; color: #111111; }
+    .form-field input:focus, .form-field textarea:focus { outline: none; border-color: #7a1c1c; }
+    .word-counter { text-align: right; font-size: 0.8rem; font-weight: 600; color: #4b5563; margin-top: 4px; }
+    .submit-inquiry-btn { background: #7a1c1c; color: #ffffff; border: none; padding: 12px 24px; border-radius: 4px; font-weight: 700; font-size: 0.96rem; cursor: pointer; }
+    .submit-inquiry-btn:hover { background: #000000; }
+    .receipt-box { display: none; margin-top: 20px; padding: 18px 20px; background: #ecfdf5; border: 1.5px solid #059669; border-left: 6px solid #059669; border-radius: 5px; color: #065f46; font-size: 0.96rem; }
+    @media (max-width: 720px) { .inquiry-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
       <span class="brand-nav-logo"><img src="logo.png?v=3" width="38" height="38" alt="" /></span>
@@ -109,24 +35,11 @@
         <li><a href="notes.html">Notes</a></li>
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html">Research</a></li>
-        <li>
-          <a href="portal.html">
-            <span class="pfp-circle">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-              </svg>
-            </span>
-            <span>Login</span>
-          </a>
-        </li>
+        <li><a href="portal.html"><span class="pfp-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></span><span>Login</span></a></li>
       </ul>
       <div class="nav-search">
         <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
-        <button type="button" aria-label="Search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-          </svg>
-        </button>
+        <button type="button" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
         <div id="searchResultsBox" class="search-results-box"></div>
       </div>
     </div>
@@ -146,19 +59,19 @@
         </div>
         <div class="contact-item">
           <strong>WhatsApp Helpline</strong>
-          <a href="https://wa.me" target="_blank" rel="noopener" class="maroon-id">+91-9410779900</a>
+          <a id="waDirectLink" href="#" target="_blank" rel="noopener" class="maroon-id">+91-9410779900</a>
         </div>
         <div class="contact-item">
           <strong>Telegram Handle</strong>
-          <a href="https://t.me" target="_blank" rel="noopener" class="maroon-id">@lawessence</a>
+          <a id="tgDirectLink" href="#" target="_blank" rel="noopener" class="maroon-id">@lawessence</a>
         </div>
         <div class="contact-item">
           <strong>Instagram Account</strong>
-          <a href="https://instagram.com_" target="_blank" rel="noopener" class="maroon-id">@lawessence_</a>
+          <a id="igDirectLink" href="#" target="_blank" rel="noopener" class="maroon-id">@lawessence_</a>
         </div>
         <div class="contact-item" style="margin-bottom:0;">
           <strong>X (Twitter) Account</strong>
-          <a href="https://x.com_" target="_blank" rel="noopener" class="maroon-id">@lawessence_</a>
+          <a id="xDirectLink" href="#" target="_blank" rel="noopener" class="maroon-id">@lawessence_</a>
         </div>
       </div>
 
@@ -208,23 +121,29 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=48"></script>
-  <script src="inquiries-data.js?v=48"></script>
-  <script src="news-data.js?v=48"></script>
-  <script src="search.js?v=48"></script>
+  <script src="footer.js?v=52"></script>
+  <script src="inquiries-data.js?v=52"></script>
+  <script src="news-data.js?v=52"></script>
+  <script src="search.js?v=52"></script>
   <script>
+    var s = "/";
+    document.getElementById("waDirectLink").href = "https:" + s + s + "wa.me" + s + "919410779900";
+    document.getElementById("tgDirectLink").href = "https:" + s + s + "t.me" + s + "lawessence";
+    document.getElementById("igDirectLink").href = "https:" + s + s + "instagram.com" + s + "lawessence_" + s;
+    document.getElementById("xDirectLink").href = "https:" + s + s + "x.com" + s + "lawessence_";
+
     var concernBox = document.getElementById("inqConcern");
     var counterEl = document.getElementById("wordCounterText");
 
     function countWords(text) {
-      var trimmed = text.trim();
-      return trimmed ? trimmed.split(/\s+/).length : 0;
+      var t = text.trim();
+      return t ? t.split(/\s+/).length : 0;
     }
 
     concernBox.addEventListener("input", function() {
-      var words = countWords(concernBox.value);
-      counterEl.textContent = words + " / 1000 words";
-      counterEl.style.color = words > 1000 ? "#dc2626" : "#4b5563";
+      var w = countWords(concernBox.value);
+      counterEl.textContent = w + " / 1000 words";
+      counterEl.style.color = w > 1000 ? "#dc2626" : "#4b5563";
     });
 
     function fileToBase64(file) {
@@ -265,9 +184,7 @@
           submitBtn.textContent = "Uploading Attachment...";
           var file = fileInput.files[0];
           var b64 = await fileToBase64(file);
-          var cleanFile = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
-          var uploadPath = "inquiries/" + Date.now() + "-" + cleanFile;
-
+          var uploadPath = "inquiries/" + Date.now() + "-" + file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
           var upRes = await fetch("/api/publish", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -283,6 +200,15 @@
         }
 
         var existingList = typeof ALL_INQUIRIES !== "undefined" ? ALL_INQUIRIES.slice() : [];
+        try {
+          var freshRes = await fetch("inquiries-data.js?t=" + Date.now(), { cache: "no-store" });
+          if (freshRes.ok) {
+            var txt = await freshRes.text();
+            var parsed = JSON.parse(txt.replace(/^const\s+ALL_INQUIRIES\s*=\s*/, "").replace(/;\s*$/, ""));
+            if (Array.isArray(parsed)) existingList = parsed;
+          }
+        } catch (ignore) {}
+
         var ticketId = "LE-" + Date.now().toString().slice(-6);
         var nowStr = new Date().toLocaleString("en-IN", {
           day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
@@ -299,15 +225,14 @@
           unread: true
         });
 
-        var jsCode = "const ALL_INQUIRIES = " + JSON.stringify(existingList, null, 2) + ";\n";
         var saveRes = await fetch("/api/publish", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "upload",
             path: "inquiries-data.js",
-            base64Content: encodeUtf8Base64(jsCode),
-            message: "New concern " + ticketId + " from " + name
+            base64Content: encodeUtf8Base64("const ALL_INQUIRIES = " + JSON.stringify(existingList, null, 2) + ";\n"),
+            message: "New concern " + ticketId
           })
         });
         if (!saveRes.ok) throw new Error("Could not save inquiry.");
