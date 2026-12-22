@@ -1,4 +1,4 @@
-// Add every new update at the top with postedDate: "YYYY-MM-DD" (July 2026 onward)
+// Legal News Only (July 2026 Onward) — Add newest items at the top
 const ALL_LEGAL_NEWS = [
   {
     id: "sc-wellbeing-dec-2026",
@@ -6,8 +6,8 @@ const ALL_LEGAL_NEWS = [
     year: "2026",
     category: "Supreme Court",
     date: "December 20, 2026",
-    title: "Framework for Institutional Mental Health Safeguards Under Article 142",
-    summary: "Key guidelines issued by the Supreme Court under Article 142 for higher education campuses.",
+    title: "Supreme Court Issues Article 142 Framework for Student Mental Health Safeguards",
+    summary: "Landmark directives issued by the Supreme Court for universities and higher education campuses.",
     image: "https://unsplash.com",
     content: [
       "In a landmark intervention exercising its plenary powers under Article 142 of the Constitution of India, the Supreme Court has laid down comprehensive institutional safeguards aimed at protecting student mental health across universities, coaching centers, and professional institutions.",
@@ -16,45 +16,45 @@ const ALL_LEGAL_NEWS = [
     ]
   },
   {
-    id: "bns-2023-reference-nov-2026",
+    id: "hc-digital-privacy-nov-2026",
     postedDate: "2026-11-18",
     year: "2026",
-    category: "Bare Acts",
+    category: "High Court",
     date: "November 18, 2026",
-    title: "Bharatiya Nyaya Sanhita (BNS), 2023 Reference & Comparative Guide",
-    summary: "Updated chapter-wise statutory text and comparative provisions organized for quick lookup.",
+    title: "High Court Clarifies Procedural Safeguards for Electronic Evidence Under BSA, 2023",
+    summary: "Key ruling on certification requirements and admissibility of digital records in criminal trials.",
     image: "https://unsplash.com",
     content: [
-      "Law Essence has published a structured chapter-wise statutory reference for the Bharatiya Nyaya Sanhita (BNS), 2023 to help law students and practitioners navigate key criminal law reforms.",
-      "Each section includes cross-references to corresponding provisions under the erstwhile Indian Penal Code, 1860, highlighting newly introduced offenses and revised sentencing frameworks."
+      "The High Court has issued an important clarification regarding the admissibility and mandatory certification of electronic records under Section 63 of the Bharatiya Sakshya Adhiniyam (BSA), 2023.",
+      "The Court reiterated that strict compliance with hash-value verification and chain-of-custody documentation is essential before primary or secondary digital evidence can be relied upon during trial."
     ]
   },
   {
-    id: "constitutional-history-sep-2026",
+    id: "parliament-bill-sep-2026",
     postedDate: "2026-09-10",
     year: "2026",
-    category: "Study Notes",
+    category: "Legislation",
     date: "September 10, 2026",
-    title: "Constitutional Law: Historical Evolution (1773 to 1935)",
-    summary: "Structured exam-ready notes covering the Regulating Act 1773 through the 1935 Act.",
+    title: "Union Ministry Notifies Updated Rules on Institutional Arbitration & Mediation",
+    summary: "New procedural timelines introduced to accelerate commercial dispute resolution across India.",
     image: "https://unsplash.com",
     content: [
-      "Our Constitutional Law study module traces the legislative milestones that shaped India's constitutional framework, beginning with the Regulating Act of 1773 and Pitt's India Act of 1784.",
-      "The notes break down the Charter Acts, the Government of India Act 1858, the Morley-Minto and Montagu-Chelmsford Reforms, and the federal structure introduced under the Government of India Act, 1935."
+      "The Ministry of Law and Justice has notified revised operational rules aimed at strengthening institutional arbitration and pre-litigation mediation frameworks.",
+      "The notification sets strict timelines for arbitrator appointments and encourages online dispute resolution (ODR) mechanisms for commercial and civil claims."
     ]
   },
   {
-    id: "legislative-commentary-jul-2026",
+    id: "sc-bail-guidelines-jul-2026",
     postedDate: "2026-07-15",
     year: "2026",
-    category: "Research",
+    category: "Supreme Court",
     date: "July 15, 2026",
-    title: "Legislative & High Court Case Commentary (July 2026 Edition)",
-    summary: "In-depth analytical briefs on parliamentary bills and landmark High Court rulings.",
+    title: "Supreme Court Reiterates Bail Principles & Timely Disposal of Undertrial Applications",
+    summary: "Directions issued to trial courts on adherence to statutory timelines under BNSS, 2023.",
     image: "https://unsplash.com",
     content: [
-      "This research brief examines High Court decisions on administrative discretion, natural justice, and statutory interpretation across India.",
-      "Designed for mooters and legal researchers, the commentary outlines the ratio decidendi, dissenting observations, and practical implications for ongoing litigation."
+      "Reaffirming that bail is the rule and jail is the exception, the Supreme Court has directed subordinate courts to decide regular and anticipatory bail applications expeditiously.",
+      "The Bench highlighted specific provisions of the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 governing maximum detention periods for undertrial prisoners."
     ]
   }
 ];
