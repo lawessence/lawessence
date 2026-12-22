@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin &amp; Member Portal | Law Essence</title>
+  <link rel="stylesheet" href="style.css?v=10" />
+  <style>
+    .portal-box {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .login-card {
+      max-width: 480px;
+      margin: 20px auto;
+      background: #fafafa;
+      border: 1px solid #dcdcdc;
+      border-top: 6px solid #7a1c1c;
+      border-radius: 6px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    .login-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .login-tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1.5px solid #222222;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .login-tab-btn.active {
+      background: #7a1c1c;
+      border-color: #7a1c1c;
+      color: #ffffff;
+    }
+    .login-card h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      color: #111111;
+    }
+    .login-card p {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 18px;
+    }
+    .field-group {
+      margin-bottom: 16px;
+    }
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: #111111;
+    }
+    .field-group input[type="text"],
+    .field-group input[type="password"],
+    .field-group input[type="file"],
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: #111111;
+    }
+    .field-group input:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: #7a1c1c;
+    }
+    .btn-primary {
+      background: #7a1c1c;
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover {
+      background: #561212;
+    }
+    .btn-secondary {
+      background: #1f1f1f;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #111111;
+    }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .portal-option {
+      background: #fafafa;
+      border: 1.5px solid #d4d4d4;
+      border-left: 6px solid #7a1c1c;
+      border-radius: 6px;
+      padding: 22px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .portal-option:hover,
+    .portal-option.selected {
+      transform: translateY(-2px);
+      border-color: #7a1c1c;
+      background: #fff8f8;
+      box-shadow: 0 6px 16px rgba(122, 28, 28, 0.12);
+    }
+    .portal-option h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      color: #111111;
+    }
+    .portal-option p {
+      font-size: 0.88rem;
+      color: #4b5563;
+      margin: 0;
+    }
+    .workspace-card {
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-top: 6px solid #7a1c1c;
+      border-radius: 6px;
+      padding: 26px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      margin-bottom: 28px;
+    }
+    .checkbox-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+    }
+    .checkbox-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: none;
+      margin: 0;
+      cursor: pointer;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+    .data-table th,
+    .data-table td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .data-table th {
+      background: #111111;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .badge-perm {
+      display: inline-block;
+      background: #fdf2f2;
+      color: #7a1c1c;
+      border: 1px solid #e5c3c3;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .banner-preview-box {
+      width: 100%;
+      height: 240px;
+      border: 2px dashed #9ca3af;
+      border-radius: 6px;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .banner-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .author-footer-preview {
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: #f8fafc;
+      border-left: 4px solid #7a1c1c;
+      font-size: 0.92rem;
+      color: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .id-card-wrap {
+      max-width: 420px;
+      margin: 10px auto;
+      background: #0a0a0a;
+      color: #ffffff;
+      border-radius: 10px;
+      border-top: 8px solid #7a1c1c;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .id-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid #333333;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .id-card-top img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      object-fit: cover;
+    }
+    .id-card-body {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .id-photo {
+      width: 90px;
+      height: 105px;
+      border-radius: 6px;
+      border: 2px solid #7a1c1c;
+      object-fit: cover;
+      background: #1f1f1f;
+      flex-shrink: 0;
+    }
+    .status-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .status-success {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+    .status-error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    @media (max-width: 750px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+      .banner-preview-box {
+        height: 160px;
+      }
+      .data-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation with Login Tab -->
+  <nav class="navbar">
+    <a href="index.html" class="brand-nav">
+      <span class="brand-nav-logo">
+        <img src="logo.png?v=3" alt="" />
+      </span>
+      <span>LAW ESSENCE</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="bare-acts.html">Bare Acts</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li>
+          <a href="portal.html" class="login-tab-link active">
+            <span class="pfp-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            </span>
+            <span>Login</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container portal-box">
+    <h1 class="section-title">LAW ESSENCE — ADMIN &amp; MEMBER PORTAL</h1>
+
+    <!-- LOGIN SECTION (MEMBER OR ADMIN) -->
+    <div id="loginSection" class="login-card">
+      <div class="login-tabs">
+        <button type="button" class="login-tab-btn active" id="tabMemberLogin">Member Login</button>
+        <button type="button" class="login-tab-btn" id="tabAdminLogin">Admin Login</button>
+      </div>
+
+      <!-- Member Login Form -->
+      <form id="memberLoginForm">
+        <h2>Member Sign In</h2>
+        <p>Log in using the Username and Password allotted to you by the Law Essence Admin.</p>
+        <div class="field-group">
+          <label for="memUserInput">Member Username</label>
+          <input type="text" id="memUserInput" placeholder="Enter allotted username" required />
+        </div>
+        <div class="field-group">
+          <label for="memPassInput">Member Password</label>
+          <input type="password" id="memPassInput" placeholder="Enter allotted password" required />
+        </div>
+        <div class="field-group">
+          <label for="memTokenInput">GitHub Publishing Token</label>
+          <input type="password" id="memTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Sign In to Member Portal &rarr;</button>
+      </form>
+
+      <!-- Admin Login Form -->
+      <form id="adminLoginForm" style="display:none;">
+        <h2>Admin Control Login</h2>
+        <p>Sign in as Administrator to register members, assign permissions, and moderate or take down live posts.</p>
+        <div class="field-group">
+          <label for="adminUserInput">Admin Username</label>
+          <input type="text" id="adminUserInput" placeholder="Enter Admin username" required />
+        </div>
+        <div class="field-group">
+          <label for="adminPassInput">Admin Password</label>
+          <input type="password" id="adminPassInput" placeholder="Enter Admin password" required />
+        </div>
+        <div class="field-group">
+          <label for="adminTokenInput">GitHub Master Token</label>
+          <input type="password" id="adminTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Open Admin Control Panel &rarr;</button>
+      </form>
+
+      <div id="loginError" class="status-banner status-error"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ADMIN CONTROL PANEL (REGISTER MEMBERS, PERMISSIONS & TAKEDOWNS)     -->
+    <!-- =================================================================== -->
+    <div id="adminDashboard" style="display:none;">
+      <div class="dashboard-header">
+        <div>
+          <strong style="font-size:1.15rem;">ADMIN CONTROL PANEL — @moderationteam</strong>
+          <div style="font-size:0.86rem;color:#7a1c1c;font-weight:600;">Member Registration, Access Control &amp; Instant Post Takedown</div>
+        </div>
+        <button type="button" class="btn-secondary" id="adminLogoutBtn">Log Out</button>
+      </div>
+
+      <!-- 1. Register / Allot New Member -->
+      <div class="workspace-card">
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">1. Register &amp; Allot New Member Access</h2>
+        <form id="registerMemberForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="field-group">
+              <label for="newMemId">Member ID Number</label>
+              <input type="text" id="newMemId" placeholder="e.g. LE-2026-02" required />
+            </div>
+            <div class="field-group">
+              <label for="newMemName">Full Name (Shown as Author)</label>
+              <input type="text" id="newMemName" placeholder="e.g. Adv. Priya Verma" required />
+            </div>
+            <div class="field-group">
+              <label for="newMemRole">Designation / Role</label>
+              <input type="text" id="newMemRole" placeholder="e.g. Research Associate" required />
+            </div>
+            <div class="field-group">
+              <label for="newMemUser">Allotted Username</label>
+              <input type="text" id="newMemUser" placeholder="e.g. priya.le" required />
+            </div>
+            <div class="field-group">
+              <label for="newMemPass">Allotted Password</label>
+              <input type="text" id="newMemPass" placeholder="Create member password" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Allowed Upload Access (Select Which Sections Member Can Publish To):</label>
+            <div class="checkbox-row">
+              <label><input type="checkbox" id="permNews" checked /> Upload Legal News</label>
+              <label><input type="checkbox" id="permNotes" /> Upload Study Material &amp; Notes</label>
+              <label><input type="checkbox" id="permResearch" /> Upload Research Papers</label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Save &amp; Register Member Live &rarr;</button>
+          <div id="adminMemberStatus" class="status-banner"></div>
+        </form>
+      </div>
+
+      <!-- 2. Manage Registered Members & Permissions -->
+      <div class="workspace-card">
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">2. Registered Members &amp; Access Permissions</h2>
+        <p style="font-size:0.88rem;color:#4b5563;">View allotted credentials, toggle active status, or revoke member access immediately.</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID &amp; Name</th>
+              <th>Username / Password</th>
+              <th>Allowed Access</th>
+              <th>Status</th>
+              <th>Control</th>
+            </tr>
+          </thead>
+          <tbody id="membersTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- 3. Live Content Moderation & Instant Takedown -->
+      <div class="workspace-card">
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">3. Live Posts Moderation &amp; Instant Takedown</h2>
+        <p style="font-size:0.88rem;color:#4b5563;">Review all uploaded News, Study Notes, and Research Papers. Click <strong>Take Down Post</strong> to delete any post immediately.</p>
+        <div id="takedownStatus" class="status-banner"></div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Section &amp; Date</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="postsModerationBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MEMBER DASHBOARD (4 OPTIONS BASED ON ADMIN PERMISSIONS)             -->
+    <!-- =================================================================== -->
+    <div id="memberDashboard" style="display:none;">
+      <div class="dashboard-header">
+        <div>
+          <strong style="font-size:1.1rem;" id="welcomeMemberText">Welcome, Member</strong>
+          <div style="font-size:0.86rem;color:#7a1c1c;font-weight:600;" id="welcomeRoleText"></div>
+        </div>
+        <button type="button" class="btn-secondary" id="memberLogoutBtn">Log Out</button>
+      </div>
+
+      <div class="portal-grid">
+        <button type="button" class="portal-option" data-mode="idcard" id="optIdCard">
+          <h3>1. Member ID Card</h3>
+          <p>View your official Law Essence Team Identification Card.</p>
+        </button>
+
+        <button type="button" class="portal-option" data-mode="news" id="optNews">
+          <h3>2. Upload Legal News</h3>
+          <p>Publish Supreme Court, High Court, or legislative updates.</p>
+        </button>
+
+        <button type="button" class="portal-option" data-mode="notes" id="optNotes">
+          <h3>3. Upload Study Material &amp; Notes</h3>
+          <p>Publish structured legal notes to the Notes section.</p>
+        </button>
+
+        <button type="button" class="portal-option" data-mode="research" id="optResearch">
+          <h3>4. Upload Research Paper</h3>
+          <p>Publish legal research articles and case commentaries.</p>
+        </button>
+      </div>
+
+      <!-- ID CARD WORKSPACE -->
+      <div id="idCardWorkspace" class="workspace-card" style="display:none;">
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:16px;">Official Law Essence Member ID Card</h2>
+        <div class="field-group" style="max-width:420px;margin:0 auto 18px;">
+          <label for="idPhotoInput">Upload Passport Photo (Optional)</label>
+          <input type="file" id="idPhotoInput" accept="image/*" />
+        </div>
+        <div class="id-card-wrap">
+          <div class="id-card-top">
+            <img src="logo.png?v=3" alt="Law Essence" />
+            <div>
+              <div style="font-family:'Cinzel',serif;font-weight:700;font-size:1.2rem;letter-spacing:1.5px;">LAW ESSENCE</div>
+              <div style="font-size:0.75rem;color:#cccccc;">Building a smarter legal generation</div>
+            </div>
+          </div>
+          <div class="id-card-body">
+            <img id="idPhotoPreview" class="id-photo" src="logo.png?v=3" alt="Member Photo" />
+            <div style="font-size:0.9rem;line-height:1.7;">
+              <div><strong>NAME:</strong> <span id="cardMemberName"></span></div>
+              <div><strong>ID NO:</strong> <span id="cardMemberId"></span></div>
+              <div><strong>ROLE:</strong> <span id="cardMemberRole"></span></div>
+              <div><strong>STATUS:</strong> <span style="color:#4ade80;font-weight:700;">ACTIVE MEMBER</span></div>
+              <div><strong>ISSUED:</strong> <span id="cardIssueDate"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT PUBLISHER WORKSPACE -->
+      <div id="publisherWorkspace" class="workspace-card" style="display:none;">
+        <h2 id="publisherHeading" style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:18px;">Upload Content</h2>
+
+        <form id="publishContentForm">
+          <div class="field-group">
+            <label for="bannerImageInput">1. Upload Full-Width Banner Image (Matches Top Page Width)</label>
+            <input type="file" id="bannerImageInput" accept="image/*" required />
+            <div class="banner-preview-box" id="bannerPreviewBox">
+              <span style="color:#6b7280;font-size:0.9rem;">Full-width banner preview will appear here</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="categoryInput">2. Category / Subject Tag</label>
+            <input type="text" id="categoryInput" required />
+          </div>
+
+          <div class="field-group">
+            <label for="postTitleInput">3. Heading / Title</label>
+            <input type="text" id="postTitleInput" placeholder="Enter headline..." required />
+          </div>
+
+          <div class="field-group">
+            <label for="postSummaryInput">4. Short Summary</label>
+            <input type="text" id="postSummaryInput" placeholder="1–2 sentence overview..." required />
+          </div>
+
+          <div class="field-group">
+            <label for="postBodyInput">5. Content (Pre-filled with Default Format)</label>
+            <textarea id="postBodyInput" rows="12" required></textarea>
+          </div>
+
+          <div class="author-footer-preview">
+            <div><strong>Author:</strong> <span id="previewAuthorName"></span></div>
+            <div><strong>Date of Posting:</strong> <span id="previewPostDate"></span></div>
+          </div>
+
+          <div style="margin-top:22px;">
+            <button type="submit" class="btn-primary" id="publishSubmitBtn">Publish Live to Website &rarr;</button>
+          </div>
+          <div id="publishStatus" class="status-banner"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>
+  </footer>
+
+  <script src="members-data.js?v=10"></script>
+  <script src="news-data.js?v=10"></script>
+  <script>
+    const ADMIN_USERNAME = "@moderationteam";
+    const ADMIN_PASSWORD = "Sem@123";
+
+    const GITHUB_OWNER = "lawessence";
+    const GITHUB_REPO = "lawessence";
+
+    const DEFAULT_TEMPLATES = {
+      news: {
+        heading: "Upload Legal News & Judgments",
+        category: "Supreme Court",
+        body: "CASE / DEVELOPMENT OVERVIEW:\nWrite the primary legal development, court bench details, and core ruling here.\n\nKEY LEGAL OBSERVATIONS:\n1. First key ratio or statutory interpretation.\n2. Second key observation or directive issued.\n\nSIGNIFICANCE & IMPACT:\nExplain how this ruling or legislative update impacts legal practitioners, students, and citizens."
+      },
+      notes: {
+        heading: "Upload Study Material & Legal Notes",
+        category: "Constitutional Law",
+        body: "1. INTRODUCTION & CONCEPT:\nDefine the legal doctrine, statutory provision, or constitutional principle clearly.\n\n2. ESSENTIAL INGREDIENTS / ELEMENTS:\n- Point 1:\n- Point 2:\n- Point 3:\n\n3. LANDMARK CASE LAWS:\n- Case 1 (Year) — Principle laid down.\n- Case 2 (Year) — Principle laid down.\n\n4. EXAM & REVISION SUMMARY:\nKey takeaways for quick revision."
+      },
+      research: {
+        heading: "Upload Research Paper & Legal Analysis",
+        category: "Research Paper",
+        body: "ABSTRACT:\nProvide a concise summary of the research question, methodology, and central thesis.\n\n1. INTRODUCTION:\nIntroduce the legal issue and background context.\n\n2. CRITICAL ANALYSIS & STATUTORY FRAMEWORK:\nAnalyze relevant statutes, judicial precedents, and comparative perspectives.\n\n3. CONCLUSION & RECOMMENDATIONS:\nSummarize findings and propose concrete legal or policy reforms."
+      }
+    };
+
+    let membersList = typeof LAW_ESSENCE_MEMBERS !== "undefined" ? [...LAW_ESSENCE_MEMBERS] : [];
+    let postsList = typeof ALL_LEGAL_NEWS !== "undefined" ? [...ALL_LEGAL_NEWS] : [];
+    let currentMode = "news";
+    let selectedBannerFile = null;
+
+    const tabMemberLogin = document.getElementById("tabMemberLogin");
+    const tabAdminLogin = document.getElementById("tabAdminLogin");
+    const memberLoginForm = document.getElementById("memberLoginForm");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const loginError = document.getElementById("loginError");
+
+    tabMemberLogin.addEventListener("click", () => {
+      tabMemberLogin.classList.add("active");
+      tabAdminLogin.classList.remove("active");
+      memberLoginForm.style.display = "block";
+      adminLoginForm.style.display = "none";
+      loginError.style.display = "none";
+    });
+
+    tabAdminLogin.addEventListener("click", () => {
+      tabAdminLogin.classList.add("active");
+      tabMemberLogin.classList.remove("active");
+      adminLoginForm.style.display = "block";
+      memberLoginForm.style.display = "none";
+      loginError.style.display = "none";
+    });
+
+    function formatDisplayDate(d) {
+      return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    }
+    function formatIsoDate(d) {
+      return d.toISOString().split("T")[0];
+    }
+
+    async function githubGetFile(token, path) {
+      const res = await fetch(`https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`, {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    }
+
+    async function githubPutFile(token, path, base64Content, message, sha = null) {
+      const body = { message, content: base64Content };
+      if (sha) body.sha = sha;
+      const res = await fetch(`https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`, {
+        method: "PUT",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error("GitHub API Error (" + res.status + "). Verify your GitHub token has repo write access.");
+      return await res.json();
+    }
+
+    function encodeUtf8Base64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result.split(",")[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    adminLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("adminUserInput").value.trim();
+      const p = document.getElementById("adminPassInput").value.trim();
+      const t = document.getElementById("adminTokenInput").value.trim();
+
+      if (u !== ADMIN_USERNAME || p !== ADMIN_PASSWORD) {
+        loginError.textContent = "Invalid Admin Username or Password.";
+        loginError.style.display = "block";
+        return;
+      }
+      sessionStorage.setItem("le_admin_token", t);
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("adminDashboard").style.display = "block";
+      renderAdminTables();
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("le_admin_token");
+      location.reload();
+    });
+
+    async function syncMembersToGitHub(token, commitMsg) {
+      const existing = await githubGetFile(token, "members-data.js");
+      const contentStr = "// Registered Law Essence Team Members & Access Permissions (Managed via Admin Portal)\nconst LAW_ESSENCE_MEMBERS = " + JSON.stringify(membersList, null, 2) + ";\n";
+      await githubPutFile(token, "members-data.js", encodeUtf8Base64(contentStr), commitMsg, existing ? existing.sha : null);
+    }
+
+    async function syncPostsToGitHub(token, commitMsg) {
+      const existing = await githubGetFile(token, "news-data.js");
+      const contentStr = "// Legal Publications & News (Managed via Law Essence Portal)\nconst ALL_LEGAL_NEWS = " + JSON.stringify(postsList, null, 2) + ";\n";
+      await githubPutFile(token, "news-data.js", encodeUtf8Base64(contentStr), commitMsg, existing ? existing.sha : null);
+    }
+
+    function renderAdminTables() {
+      const memBody = document.getElementById("membersTableBody");
+      memBody.innerHTML = membersList.map((m, idx) => {
+        const perms = [
+          m.permissions.news ? '<span class="badge-perm">News</span>' : "",
+          m.permissions.notes ? '<span class="badge-perm">Notes</span>' : "",
+          m.permissions.research ? '<span class="badge-perm">Research</span>' : ""
+        ].join("") || "None";
+
+        return `
+          <tr>
+            <td><strong>${m.memberId}</strong><br/>${m.name}<br/><small style="color:#666;">${m.role}</small></td>
+            <td>User: <code>${m.username}</code><br/>Pass: <code>${m.password}</code></td>
+            <td>${perms}</td>
+            <td>${m.active ? '<strong style="color:#15803d;">Active</strong>' : '<strong style="color:#b91c1c;">Suspended</strong>'}</td>
+            <td>
+              <button type="button" class="btn-secondary" onclick="toggleMemberStatus(${idx})">${m.active ? "Suspend" : "Activate"}</button>
+              <button type="button" class="btn-danger" onclick="deleteMember(${idx})" style="margin-top:4px;">Remove</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const postBody = document.getElementById("postsModerationBody");
+      postBody.innerHTML = postsList.map((post, idx) => `
+        <tr>
+          <td><strong>${(post.section || "news").toUpperCase()}</strong><br/><small>${post.date}</small></td>
+          <td><a href="article.html?id=${post.id}" target="_blank" style="color:#7a1c1c;font-weight:600;">${post.title}</a></td>
+          <td>${post.author || "Editorial Team"}</td>
+          <td><button type="button" class="btn-danger" onclick="takeDownPost(${idx})">Take Down Post</button></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("registerMemberForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const token = sessionStorage.getItem("le_admin_token");
+      const status = document.getElementById("adminMemberStatus");
+      if (!token) return;
+
+      const newMember = {
+        memberId: document.getElementById("newMemId").value.trim(),
+        name: document.getElementById("newMemName").value.trim(),
+        role: document.getElementById("newMemRole").value.trim(),
+        username: document.getElementById("newMemUser").value.trim(),
+        password: document.getElementById("newMemPass").value.trim(),
+        active: true,
+        permissions: {
+          news: document.getElementById("permNews").checked,
+          notes: document.getElementById("permNotes").checked,
+          research: document.getElementById("permResearch").checked
+        }
+      };
+
+      membersList.push(newMember);
+      try {
+        await syncMembersToGitHub(token, `Register member: ${newMember.name} (${newMember.username})`);
+        status.className = "status-banner status-success";
+        status.textContent = `Member "${newMember.name}" registered! They can now log in with Username: ${newMember.username} and Password: ${newMember.password}.`;
+        status.style.display = "block";
+        document.getElementById("registerMemberForm").reset();
+        renderAdminTables();
+      } catch (err) {
+        status.className = "status-banner status-error";
+        status.textContent = err.message;
+        status.style.display = "block";
+      }
+    });
+
+    window.toggleMemberStatus = async function(idx) {
+      const token = sessionStorage.getItem("le_admin_token");
+      if (!token) return;
+      membersList[idx].active = !membersList[idx].active;
+      await syncMembersToGitHub(token, `Toggle access for ${membersList[idx].username}`);
+      renderAdminTables();
+    };
+
+    window.deleteMember = async function(idx) {
+      const token = sessionStorage.getItem("le_admin_token");
+      if (!token || !confirm(`Remove member ${membersList[idx].name}?`)) return;
+      const removed = membersList.splice(idx, 1)[0];
+      await syncMembersToGitHub(token, `Remove member ${removed.username}`);
+      renderAdminTables();
+    };
+
+    window.takeDownPost = async function(idx) {
+      const token = sessionStorage.getItem("le_admin_token");
+      const status = document.getElementById("takedownStatus");
+      if (!token || !confirm(`Immediately take down "${postsList[idx].title}" from the live website?`)) return;
+
+      const removed = postsList.splice(idx, 1)[0];
+      try {
+        await syncPostsToGitHub(token, `Takedown post: ${removed.title}`);
+        status.className = "status-banner status-success";
+        status.textContent = `Post "${removed.title}" has been taken down and removed from the live site.`;
+        status.style.display = "block";
+        renderAdminTables();
+      } catch (err) {
+        status.className = "status-banner status-error";
+        status.textContent = err.message;
+        status.style.display = "block";
+      }
+    };
+
+    memberLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("memUserInput").value.trim();
+      const p = document.getElementById("memPassInput").value.trim();
+      const t = document.getElementById("memTokenInput").value.trim();
+
+      const found = membersList.find(m => m.username === u && m.password === p);
+      if (!found) {
+        loginError.textContent = "Invalid Member Username or Password.";
+        loginError.style.display = "block";
+        return;
+      }
+      if (!found.active) {
+        loginError.textContent = "Your member access is currently suspended by the Admin.";
+        loginError.style.display = "block";
+        return;
+      }
+
+      sessionStorage.setItem("le_member_user", JSON.stringify({ ...found, token: t }));
+      openMemberDashboard({ ...found, token: t });
+    });
+
+    function openMemberDashboard(member) {
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("memberDashboard").style.display = "block";
+      document.getElementById("welcomeMemberText").textContent = "Welcome, " + member.name;
+      document.getElementById("welcomeRoleText").textContent = member.role + " • ID: " + member.memberId;
+
+      document.getElementById("cardMemberName").textContent = member.name;
+      document.getElementById("cardMemberRole").textContent = member.role;
+      document.getElementById("cardMemberId").textContent = member.memberId;
+      document.getElementById("cardIssueDate").textContent = formatDisplayDate(new Date());
+
+      document.getElementById("previewAuthorName").textContent = `${member.name} (${member.role})`;
+      document.getElementById("previewPostDate").textContent = formatDisplayDate(new Date());
+
+      document.getElementById("optNews").style.display = member.permissions.news ? "block" : "none";
+      document.getElementById("optNotes").style.display = member.permissions.notes ? "block" : "none";
+      document.getElementById("optResearch").style.display = member.permissions.research ? "block" : "none";
+    }
+
+    document.getElementById("memberLogoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("le_member_user");
+      location.reload();
+    });
+
+    document.querySelectorAll(".portal-option").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".portal-option").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        currentMode = btn.dataset.mode;
+
+        const idCardWs = document.getElementById("idCardWorkspace");
+        const pubWs = document.getElementById("publisherWorkspace");
+
+        if (currentMode === "idcard") {
+          idCardWs.style.display = "block";
+          pubWs.style.display = "none";
+        } else {
+          idCardWs.style.display = "none";
+          pubWs.style.display = "block";
+          const tpl = DEFAULT_TEMPLATES[currentMode];
+          document.getElementById("publisherHeading").textContent = tpl.heading;
+          document.getElementById("categoryInput").value = tpl.category;
+          document.getElementById("postBodyInput").value = tpl.body;
+          document.getElementById("publishStatus").style.display = "none";
+        }
+      });
+    });
+
+    document.getElementById("idPhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => { document.getElementById("idPhotoPreview").src = r.result; };
+      r.readAsDataURL(file);
+    });
+
+    document.getElementById("bannerImageInput").addEventListener("change", (e) => {
+      selectedBannerFile = e.target.files[0];
+      if (!selectedBannerFile) return;
+      const r = new FileReader();
+      r.onload = () => {
+        document.getElementById("bannerPreviewBox").innerHTML = `<img src="${r.result}" alt="Banner Preview" />`;
+      };
+      r.readAsDataURL(selectedBannerFile);
+    });
+
+    document.getElementById("publishContentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusBox = document.getElementById("publishStatus");
+      const submitBtn = document.getElementById("publishSubmitBtn");
+      const member = JSON.parse(sessionStorage.getItem("le_member_user") || "null");
+
+      if (!member || !selectedBannerFile) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Uploading Full-Width Banner & Publishing...";
+      statusBox.style.display = "none";
+
+      try {
+        const now = new Date();
+        const isoDate = formatIsoDate(now);
+        const displayDate = formatDisplayDate(now);
+        const slug = document.getElementById("postTitleInput").value.trim()
+          .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "-" + Date.now().toString().slice(-4);
+
+        const ext = selectedBannerFile.name.split(".").pop() || "jpg";
+        const bannerPath = `images/${slug}.${ext}`;
+        const bannerBase64 = await fileToBase64(selectedBannerFile);
+
+        await githubPutFile(member.token, bannerPath, bannerBase64, `Upload banner ${bannerPath}`);
+
+        const paragraphs = document.getElementById("postBodyInput").value
+          .split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+
+        const newEntry = {
+          id: slug,
+          section: currentMode,
+          postedDate: isoDate,
+          year: String(now.getFullYear()),
+          category: document.getElementById("categoryInput").value.trim(),
+          date: displayDate,
+          author: `${member.name} (${member.role})`,
+          title: document.getElementById("postTitleInput").value.trim(),
+          summary: document.getElementById("postSummaryInput").value.trim(),
+          image: bannerPath,
+          content: paragraphs
+        };
+
+        postsList.unshift(newEntry);
+        await syncPostsToGitHub(member.token, `Publish ${currentMode}: ${newEntry.title} by ${member.name}`);
+
+        statusBox.className = "status-banner status-success";
+        statusBox.innerHTML = `Published live! Your ${currentMode} post with full-width banner, Author (<strong>${newEntry.author}</strong>), and Date (<strong>${displayDate}</strong>) is now live.`;
+        statusBox.style.display = "block";
+        document.getElementById("publishContentForm").reset();
+        document.getElementById("bannerPreviewBox").innerHTML = `<span style="color:#6b7280;font-size:0.9rem;">Full-width banner preview will appear here</span>`;
+      } catch (err) {
+        statusBox.className = "status-banner status-error";
+        statusBox.textContent = "Error: " + err.message;
+        statusBox.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Publish Live to Website →";
+      }
+    });
+  </script>
+</body>
+</html>
