@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin &amp; Member Portal | Law Essence</title>
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=20" />
   <style>
     .portal-box {
       max-width: 1020px;
@@ -355,7 +355,7 @@
   <main class="container portal-box">
     <h1 class="section-title">LAW ESSENCE — ADMIN &amp; MEMBER PORTAL</h1>
 
-    <!-- LOGIN SECTION (ONLY USERNAME & PASSWORD — ZERO GITHUB FIELDS) -->
+    <!-- LOGIN SECTION (ONLY USERNAME & PASSWORD) -->
     <div id="loginSection" class="login-card">
       <div class="login-tabs">
         <button type="button" class="login-tab-btn active" id="tabMemberLogin">Member Login</button>
@@ -378,7 +378,7 @@
 
       <form id="adminLoginForm" style="display:none;">
         <h2>Admin Control Login</h2>
-        <p>Sign in as Administrator to register members, manage access permissions, and moderate live posts.</p>
+        <p>Sign in as Administrator to register members, upload official notices, and moderate live posts.</p>
         <div class="field-group">
           <label for="adminUserInput">Admin Username</label>
           <input type="text" id="adminUserInput" placeholder="Enter Admin username" required />
@@ -393,18 +393,64 @@
       <div id="loginError" class="status-banner status-error"></div>
     </div>
 
-    <!-- ADMIN CONTROL PANEL -->
+    <!-- =================================================================== -->
+    <!-- ADMIN CONTROL PANEL (NOTICES + MEMBERS + POST TAKEDOWNS)            -->
+    <!-- =================================================================== -->
     <div id="adminDashboard" style="display:none;">
       <div class="dashboard-header">
         <div>
           <strong style="font-size:1.15rem;">ADMIN CONTROL PANEL — @moderationteam</strong>
-          <div style="font-size:0.86rem;color:#7a1c1c;font-weight:600;">Member Registration, Access Control &amp; Instant Post Takedown</div>
+          <div style="font-size:0.86rem;color:#7a1c1c;font-weight:600;">Official Notices, Member Registration &amp; Instant Post Takedown</div>
         </div>
         <button type="button" class="btn-secondary" id="adminLogoutBtn">Log Out</button>
       </div>
 
+      <!-- 1. Upload New Official Notice -->
       <div class="workspace-card">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">1. Register &amp; Allot New Member Access</h2>
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">1. Upload New Official Office Notice</h2>
+        <form id="uploadNoticeForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="field-group">
+              <label for="noticeTitleInput">Notice Heading / Title</label>
+              <input type="text" id="noticeTitleInput" placeholder="e.g. Call for Student Editors — Batch 2027" required />
+            </div>
+            <div class="field-group">
+              <label for="noticeBadgeInput">Notice Tag / Label</label>
+              <input type="text" id="noticeBadgeInput" value="Official Notice" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="noticeSummaryInput">Notice Summary / Description</label>
+            <textarea id="noticeSummaryInput" rows="3" placeholder="Enter full details of the official notice..." required></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="noticePdfInput">Attach Official Notice PDF (Optional)</label>
+            <input type="file" id="noticePdfInput" accept="application/pdf" />
+          </div>
+
+          <button type="submit" class="btn-primary" id="publishNoticeBtn">Publish Official Notice Live &rarr;</button>
+          <div id="adminNoticeStatus" class="status-banner"></div>
+        </form>
+
+        <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;font-size:1.1rem;">Active Official Notices</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Notice Title</th>
+              <th>Attachment</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="noticesTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- 2. Register & Allot New Member Access -->
+      <div class="workspace-card">
+        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">2. Register &amp; Allot New Member Access</h2>
         <form id="registerMemberForm">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
             <div class="field-group">
@@ -441,10 +487,8 @@
           <button type="submit" class="btn-primary">Save &amp; Register Member Live &rarr;</button>
           <div id="adminMemberStatus" class="status-banner"></div>
         </form>
-      </div>
 
-      <div class="workspace-card">
-        <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">2. Registered Members &amp; Access Permissions</h2>
+        <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:24px 0 8px;font-size:1.1rem;">Registered Members &amp; Permissions</h3>
         <table class="data-table">
           <thead>
             <tr>
@@ -459,6 +503,7 @@
         </table>
       </div>
 
+      <!-- 3. Live Posts Moderation & Instant Takedown -->
       <div class="workspace-card">
         <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">3. Live Posts Moderation &amp; Instant Takedown</h2>
         <div id="takedownStatus" class="status-banner"></div>
@@ -476,7 +521,9 @@
       </div>
     </div>
 
-    <!-- MEMBER DASHBOARD -->
+    <!-- =================================================================== -->
+    <!-- MEMBER DASHBOARD                                                    -->
+    <!-- =================================================================== -->
     <div id="memberDashboard" style="display:none;">
       <div class="dashboard-header">
         <div>
@@ -608,8 +655,9 @@
     </div>
   </footer>
 
-  <script src="members-data.js?v=16"></script>
-  <script src="news-data.js?v=16"></script>
+  <script src="notices-data.js?v=20"></script>
+  <script src="members-data.js?v=20"></script>
+  <script src="news-data.js?v=20"></script>
   <script>
     const ADMIN_USERNAME = "@moderationteam";
     const ADMIN_PASSWORD = "Sem@123";
@@ -632,11 +680,13 @@
       }
     };
 
+    let noticesList = typeof OFFICIAL_NOTICES !== "undefined" ? [...OFFICIAL_NOTICES] : [];
     let membersList = typeof LAW_ESSENCE_MEMBERS !== "undefined" ? [...LAW_ESSENCE_MEMBERS] : [];
     let postsList = typeof ALL_LEGAL_NEWS !== "undefined" ? [...ALL_LEGAL_NEWS] : [];
     let currentMode = "news";
     let croppedBannerBase64 = null;
     let selectedPdfBase64 = null;
+    let selectedNoticePdfBase64 = null;
 
     const tabMemberLogin = document.getElementById("tabMemberLogin");
     const tabAdminLogin = document.getElementById("tabAdminLogin");
@@ -714,7 +764,6 @@
       return btoa(unescape(encodeURIComponent(str)));
     }
 
-    // Calls Cloudflare Function (/api/publish) — Zero GitHub Exposure
     async function publishToSite(path, base64Content, message) {
       const res = await fetch("/api/publish", {
         method: "POST",
@@ -747,6 +796,11 @@
       location.reload();
     });
 
+    async function saveNoticesList(commitMsg) {
+      const contentStr = "// Official Office Notices (Managed via Admin Portal)\nconst OFFICIAL_NOTICES = " + JSON.stringify(noticesList, null, 2) + ";\n";
+      await publishToSite("notices-data.js", encodeUtf8Base64(contentStr), commitMsg);
+    }
+
     async function saveMembersList(commitMsg) {
       const contentStr = "// Registered Law Essence Team Members & Access Permissions (Managed via Portal)\nconst LAW_ESSENCE_MEMBERS = " + JSON.stringify(membersList, null, 2) + ";\n";
       await publishToSite("members-data.js", encodeUtf8Base64(contentStr), commitMsg);
@@ -758,6 +812,16 @@
     }
 
     function renderAdminTables() {
+      const notBody = document.getElementById("noticesTableBody");
+      notBody.innerHTML = noticesList.map((n, idx) => `
+        <tr>
+          <td><strong>${n.date}</strong></td>
+          <td><strong>${n.title}</strong><br/><small style="color:#555;">${n.summary}</small></td>
+          <td>${n.pdfUrl ? `<a href="${n.pdfUrl}" target="_blank" style="color:#7a1c1c;font-weight:700;">View PDF</a>` : "Text Notice"}</td>
+          <td><button type="button" class="btn-danger" onclick="deleteNotice(${idx})">Remove Notice</button></td>
+        </tr>
+      `).join("");
+
       const memBody = document.getElementById("membersTableBody");
       memBody.innerHTML = membersList.map((m, idx) => {
         const perms = [
@@ -790,6 +854,70 @@
         </tr>
       `).join("");
     }
+
+    document.getElementById("noticePdfInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) { selectedNoticePdfBase64 = null; return; }
+      selectedNoticePdfBase64 = await fileToBase64(file);
+    });
+
+    document.getElementById("uploadNoticeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("adminNoticeStatus");
+      const btn = document.getElementById("publishNoticeBtn");
+      btn.disabled = true;
+      btn.textContent = "Publishing Official Notice...";
+      status.style.display = "none";
+
+      try {
+        const now = new Date();
+        const displayDate = formatDisplayDate(now);
+        const title = document.getElementById("noticeTitleInput").value.trim();
+        const badge = document.getElementById("noticeBadgeInput").value.trim();
+        const summary = document.getElementById("noticeSummaryInput").value.trim();
+        const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "-" + Date.now().toString().slice(-4);
+
+        let pdfPath = null;
+        if (selectedNoticePdfBase64) {
+          pdfPath = "notices/" + slug + ".pdf";
+          await publishToSite(pdfPath, selectedNoticePdfBase64, "Upload Official Notice PDF " + pdfPath);
+        }
+
+        const newNotice = {
+          id: slug,
+          badge: pdfPath ? badge + " • PDF" : badge,
+          date: displayDate,
+          title: title,
+          summary: "Dated : " + displayDate + " — " + summary,
+          link: pdfPath || "updates.html",
+          pdfUrl: pdfPath
+        };
+
+        noticesList.unshift(newNotice);
+        await saveNoticesList("Publish Official Notice: " + title);
+
+        status.className = "status-banner status-success";
+        status.textContent = 'Official Notice "' + title + '" published live to Homepage and Official Notices!';
+        status.style.display = "block";
+        document.getElementById("uploadNoticeForm").reset();
+        selectedNoticePdfBase64 = null;
+        renderAdminTables();
+      } catch (err) {
+        status.className = "status-banner status-error";
+        status.textContent = "Error: " + err.message;
+        status.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Official Notice Live →";
+      }
+    });
+
+    window.deleteNotice = async function(idx) {
+      if (!confirm('Remove Official Notice "' + noticesList[idx].title + '"?')) return;
+      const removed = noticesList.splice(idx, 1)[0];
+      await saveNoticesList("Remove Official Notice: " + removed.title);
+      renderAdminTables();
+    };
 
     document.getElementById("registerMemberForm").addEventListener("submit", async (e) => {
       e.preventDefault();
