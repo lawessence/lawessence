@@ -96,7 +96,7 @@
     '<p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p>' +
     '<div class="social-strip">' +
       '<a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram (@lawessence_)">' + igSvg + '</a>' +
-      '<a href="https://wa.me" target="_blank" rel="noopener" title="WhatsApp (+91-9410779900)">' + waSvg + '</a>' +
+      '<a href="https://whatsapp.com" target="_blank" rel="noopener" title="WhatsApp (+91-9410779900)">' + waSvg + '</a>' +
       '<a href="mailto:moderation.team.lawessence@gmail.com" title="Email (moderation.team.lawessence@gmail.com)">' + mailSvg + '</a>' +
       '<a href="https://t.me" target="_blank" rel="noopener" title="Telegram (@lawessence)">' + tgSvg + '</a>' +
       '<a href="https://x.com_" target="_blank" rel="noopener" title="X (@lawessence_)">' + xSvg + '</a>' +
