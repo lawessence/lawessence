@@ -45,18 +45,18 @@
 
   <hr class="section-line" />
 
-  <!-- Latest Legal Updates (Automatically Shows Top 4 Newest Items) -->
+  <!-- Latest Legal Updates (Automatically Shows Top 4 of the Top 50 Latest News) -->
   <section class="container">
     <h2 class="section-title">Latest Legal Updates</h2>
     <div class="updates-grid" id="homeLatestUpdates"></div>
     <div class="center-link">
-      <a href="updates.html">See More Latest Updates &rarr;</a>
+      <a href="news.html">See More Latest Updates &rarr;</a>
     </div>
   </section>
 
   <hr class="section-line" />
 
-  <!-- Resources (With Direct Page Buttons & Previews) -->
+  <!-- Resources (All 4 Buttons & Previews Wired to Respective Pages) -->
   <section class="container">
     <h2 class="section-title">Resources</h2>
     <div class="resources-grid">
@@ -97,7 +97,7 @@
           </div>
           <a href="news.html" class="resource-cta">Read Legal News &rarr;</a>
         </div>
-        <a href="news.html" class="doc-preview" title="View Latest Legal Updates">
+        <a href="news.html" class="doc-preview" title="View Top 50 Latest News">
           <div class="doc-banner-sc">SUPREME COURT OF INDIA</div>
           <div class="doc-caption">Latest Legal News</div>
           <div class="doc-lines">
@@ -155,7 +155,7 @@
 
   <hr class="section-line" />
 
-  <!-- About Law Essence (Elevated Card) -->
+  <!-- About Law Essence -->
   <section class="container">
     <h2 class="section-title">About Law Essence</h2>
     <div class="about-box">
@@ -174,7 +174,7 @@
 
   <hr class="section-line" />
 
-  <!-- Notices From The Office Of Law Essence (Interactive PDF Cards) -->
+  <!-- Notices From The Office Of Law Essence (PDF Cards + Hidden Updates Page) -->
   <section class="container">
     <h2 class="section-title">Notices From The Office Of Law Essence</h2>
     <div class="two-col-cards">
@@ -203,7 +203,7 @@
 
   <hr class="section-line" />
 
-  <!-- Contact and Copyright (Interactive Cards) -->
+  <!-- Contact and Copyright -->
   <section class="container">
     <h2 class="section-title">Contact And Copyright</h2>
     <div class="two-col-cards">
@@ -254,11 +254,13 @@
   <script>
     const homeGrid = document.getElementById("homeLatestUpdates");
     if (homeGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
-      const sorted = [...ALL_LEGAL_NEWS]
+      // Pull the Top 50 latest updates (July 2026 onward, newest first) and display the top 4
+      const top50 = [...ALL_LEGAL_NEWS]
         .filter(item => item.postedDate >= "2026-07-01")
-        .sort((a, b) => new Date(b.postedDate) - new Date(a.postedDate));
+        .sort((a, b) => new Date(b.postedDate) - new Date(a.postedDate))
+        .slice(0, 50);
 
-      homeGrid.innerHTML = sorted.slice(0, 4).map(item => `
+      homeGrid.innerHTML = top50.slice(0, 4).map(item => `
         <article class="update-card">
           <a href="article.html?id=${item.id}" class="update-photo-wrap">
             <img src="${item.image}" alt="${item.title}" />
