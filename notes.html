@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Legal Notes &amp; Study Material | Law Essence</title>
-  <link rel="stylesheet" href="style.css?v=28" />
+  <link rel="stylesheet" href="style.css?v=29" />
   <style>
     .doc-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
     .btn-view-doc {
@@ -39,7 +39,7 @@
       </ul>
       <div class="nav-search">
         <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
-        <button type="button" aria-label="Search">Search</button>
+        <button type="button" aria-label="Search">&#128269;</button>
         <div id="searchResultsBox" class="search-results-box"></div>
       </div>
     </div>
@@ -50,56 +50,44 @@
       LEGAL NOTES &amp; STUDY MATERIAL
     </h1>
 
-    <div class="two-col-cards" id="portalNotesGrid" style="margin-bottom:28px;"></div>
-
-    <div class="two-col-cards">
-      <div class="action-card">
-        <div>
-          <span class="action-card-badge">Constitutional Law</span>
-          <h3>Fundamental Rights, Directive Principles &amp; Writs</h3>
-          <p>Structured exam notes covering Articles 12–35, Article 32 &amp; 226 writ jurisdiction, and the Basic Structure doctrine.</p>
-        </div>
-        <span class="action-card-link">Subject Module Ready</span>
-      </div>
-
-      <div class="action-card">
-        <div>
-          <span class="action-card-badge">Criminal Law (BNS / BNSS / BSA)</span>
-          <h3>Bharatiya Nyaya Sanhita &amp; Procedural Notes</h3>
-          <p>Comparative notes mapping IPC/CrPC/Evidence provisions to BNS, BNSS, and BSA with landmark case laws.</p>
-        </div>
-        <span class="action-card-link">Subject Module Ready</span>
-      </div>
-    </div>
+    <div class="two-col-cards" id="portalNotesGrid"></div>
+    <p id="noNotesMsg" style="text-align:center;color:#555;padding:30px 0;display:none;">
+      Official study notes uploaded via the portal will appear here.
+    </p>
   </main>
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=28"></script>
-  <script src="news-data.js?v=28"></script>
-  <script src="search.js?v=28"></script>
+  <script src="footer.js?v=29"></script>
+  <script src="news-data.js?v=29"></script>
+  <script src="search.js?v=29"></script>
   <script>
     var notesGrid = document.getElementById("portalNotesGrid");
+    var noNotesMsg = document.getElementById("noNotesMsg");
     if (notesGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
       var notesItems = ALL_LEGAL_NEWS.filter(function(item) { return item.section === "notes"; });
-      notesGrid.innerHTML = notesItems.map(function(item) {
-        var viewHref = item.pdfUrl ? item.pdfUrl : ("article.html?id=" + item.id);
-        var targetAttr = item.pdfUrl ? ' target="_blank" rel="noopener"' : "";
-        var dlBtn = item.pdfUrl
-          ? '<a href="' + item.pdfUrl + '" download class="btn-download-doc">Download Notes PDF &darr;</a>'
-          : "";
-        return '<div class="action-card">' +
-          '<div>' +
-            '<span class="action-card-badge">' + item.category + ' &bull; ' + item.date + '</span>' +
-            '<h3>' + item.title + '</h3>' +
-            '<p>' + item.summary + '</p>' +
-          '</div>' +
-          '<div class="doc-actions">' +
-            '<a href="' + viewHref + '"' + targetAttr + ' class="btn-view-doc">View Notes PDF &rarr;</a>' +
-            dlBtn +
-          '</div>' +
-        '</div>';
-      }).join("");
+      if (notesItems.length === 0) {
+        noNotesMsg.style.display = "block";
+      } else {
+        notesGrid.innerHTML = notesItems.map(function(item) {
+          var viewHref = item.pdfUrl ? item.pdfUrl : ("article.html?id=" + item.id);
+          var targetAttr = item.pdfUrl ? ' target="_blank" rel="noopener"' : "";
+          var dlBtn = item.pdfUrl
+            ? '<a href="' + item.pdfUrl + '" download class="btn-download-doc">Download Notes PDF &darr;</a>'
+            : "";
+          return '<div class="action-card">' +
+            '<div>' +
+              '<span class="action-card-badge">' + item.category + ' &bull; ' + item.date + '</span>' +
+              '<h3>' + item.title + '</h3>' +
+              '<p>' + item.summary + '</p>' +
+            '</div>' +
+            '<div class="doc-actions">' +
+              '<a href="' + viewHref + '"' + targetAttr + ' class="btn-view-doc">View Notes PDF &rarr;</a>' +
+              dlBtn +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
     }
   </script>
 </body>
