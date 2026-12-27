@@ -3,46 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Law Essence | Legal Publication</title>
+  <title>Legal Article | Law Essence</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=46" />
+  <link rel="stylesheet" href="style.css?v=74" />
   <style>
-    .article-page-wrap { max-width: 960px; margin: 0 auto; padding: 36px 5% 60px; }
-    .article-top-banner {
-      width: 100%; aspect-ratio: 8 / 3; max-height: 360px;
-      object-fit: cover; object-position: center; display: block;
-      margin-bottom: 28px; background: #181818;
+    .full-article-container {
+      width: 100%;
+      max-width: 100%;
+      padding: 36px 5% 64px;
     }
-    .article-centered-heading {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
-      font-weight: 600; text-align: center; text-transform: uppercase;
-      letter-spacing: 0.8px; line-height: 1.2; color: #181818; margin-bottom: 18px;
+    .article-wrapper {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
     }
-    .article-divider { border: none; border-top: 1px solid #d4d4d4; margin: 0 auto 28px; width: 100%; }
-    .article-text-body {
-      font-family: 'Inter', sans-serif; font-size: 1.08rem;
-      line-height: 1.85; color: #222; text-align: justify;
+    .article-back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: #7a1c1c;
+      font-weight: 700;
+      font-size: 0.92rem;
     }
-    .article-text-body p { margin-bottom: 20px; }
-    .pdf-embed-frame {
-      width: 100%; height: 680px; border: 1.5px solid #222;
-      border-radius: 6px; margin-top: 18px; background: #f3f4f6;
+    .article-back-link:hover { text-decoration: underline; }
+    .article-hero-img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      border-radius: 8px;
+      border-bottom: 5px solid #7a1c1c;
+      margin-bottom: 28px;
+      display: block;
     }
-    .posted-by-box {
-      margin-top: 40px; padding: 18px 24px; background: #f8f9fa;
-      border: 1.5px solid #222; border-left: 6px solid #7a1c1c;
-      border-radius: 5px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.96rem;
+    .article-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      color: #111111;
     }
-    .posted-by-box .label {
-      font-family: 'Oswald', sans-serif; text-transform: uppercase;
-      letter-spacing: 0.6px; color: #7a1c1c; font-weight: 700; margin-right: 6px;
+    .article-byline-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-left: 5px solid #7a1c1c;
+      border-radius: 4px;
+      margin-bottom: 28px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    .article-body {
+      width: 100%;
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #181818;
+    }
+    .article-body p {
+      margin-bottom: 20px;
+      text-align: justify;
     }
   </style>
 </head>
 <body>
-
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
       <span class="brand-nav-logo"><img src="logo.png?v=3" width="38" height="38" alt="" /></span>
@@ -51,75 +78,61 @@
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="news.html">News</a></li>
+        <li><a href="news.html" class="active">News</a></li>
         <li><a href="notes.html">Notes</a></li>
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html">Research</a></li>
-        <li>
-          <a href="portal.html">
-            <span class="pfp-circle">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-              </svg>
-            </span>
-            <span>Login</span>
-          </a>
-        </li>
+        <li><a href="portal.html"><span class="pfp-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></span><span>Login</span></a></li>
       </ul>
       <div class="nav-search">
         <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
-        <button type="button" aria-label="Search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-          </svg>
-        </button>
+        <button type="button" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
         <div id="searchResultsBox" class="search-results-box"></div>
       </div>
     </div>
   </nav>
 
-  <main class="article-page-wrap" id="articleContainer">
-    <p style="text-align:center;color:#555;">Loading publication...</p>
+  <main class="full-article-container">
+    <div class="article-wrapper" id="articleContainer"></div>
   </main>
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=46"></script>
-  <script src="news-data.js?v=46"></script>
-  <script src="search.js?v=46"></script>
+  <script src="footer.js?v=74"></script>
+  <script src="news-data.js?v=74"></script>
+  <script src="search.js?v=74"></script>
   <script>
-    var params = new URLSearchParams(window.location.search);
-    var articleId = params.get("id");
-    var container = document.getElementById("articleContainer");
+    (function() {
+      var box = document.getElementById("articleContainer");
+      if (!box || typeof ALL_LEGAL_NEWS === "undefined") return;
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get("id");
+      var art = ALL_LEGAL_NEWS.find(function(x) { return x.id === id; }) || ALL_LEGAL_NEWS[0];
 
-    if (typeof ALL_LEGAL_NEWS !== "undefined" && ALL_LEGAL_NEWS.length > 0) {
-      var item = ALL_LEGAL_NEWS.find(function(n) { return n.id === articleId; }) || ALL_LEGAL_NEWS[0];
-      document.title = item.title + " | Law Essence";
-      var authorName = item.author || "Editorial Team, Law Essence";
-      var showBanner = item.image && item.image.indexOf("logo.png") !== 0 && (item.section || "news") === "news";
+      if (!art) {
+        box.innerHTML = "<p>Article not found.</p>";
+        return;
+      }
 
-      var bannerHtml = showBanner
-        ? '<img src="' + item.image + '" alt="' + item.title + '" class="article-top-banner" />'
-        : "";
-      var bodyHtml = item.content.map(function(p) { return "<p>" + p + "</p>"; }).join("");
-      var pdfHtml = item.pdfUrl
-        ? '<div style="margin-top:22px;"><a href="' + item.pdfUrl +
-          '" download class="resource-cta">Download Full PDF Document &darr;</a>' +
-          '<iframe src="' + item.pdfUrl + '" class="pdf-embed-frame" title="' + item.title + '"></iframe></div>'
-        : "";
+      document.title = art.title + " | Law Essence";
+      var imgHtml = art.image ? '<img src="' + art.image + '" alt="" class="article-hero-img" onerror="this.style.display=\'none\';" />' : "";
+      var paras = Array.isArray(art.content) ? art.content : [art.summary];
+      var bodyHtml = paras.map(function(p) {
+        return "<p>" + p.replace(/\n/g, "<br/>") + "</p>";
+      }).join("");
 
-      container.innerHTML =
-        bannerHtml +
-        '<h1 class="article-centered-heading">' + item.title + '</h1>' +
-        '<hr class="article-divider" />' +
-        '<div class="article-text-body">' + bodyHtml + '</div>' +
-        pdfHtml +
-        '<div class="posted-by-box">' +
-          '<div><span class="label">Posted By:</span> <strong>' + authorName + '</strong></div>' +
-          '<div><span class="label">Date:</span> <strong>' + item.date + '</strong></div>' +
+      box.innerHTML =
+        '<a href="news.html" class="article-back-link">&larr; Back to All Legal News</a>' +
+        '<div class="article-meta">' + (art.year ? art.year + " &bull; " : "") + (art.category || "Legal Update") + '</div>' +
+        '<h1 class="article-title">' + art.title + '</h1>' +
+        '<div class="article-byline-bar">' +
+          '<span>By <strong>' + (art.author || "Team Law Essence") + '</strong></span>' +
+          '<span>Published on <strong>' + art.date + '</strong></span>' +
         '</div>' +
-        '<div style="margin-top: 28px;"><a href="index.html" class="bar-btn">&larr; Back to Home</a></div>';
-    }
+        imgHtml +
+        '<div class="article-body">' + bodyHtml + '</div>';
+    })();
   </script>
+  <script src="premium-guard.js?v=74"></script>
 </body>
 </html>
