@@ -1,4 +1,4 @@
-/* Black A4 Letterhead Studio with Automatic Page-Overflow Pagination */
+/* Black A4 Letterhead Studio with Character/Word Wrapping & Automatic Page-Overflow */
 (function initBlackLetterheadStudio() {
   var btnLh = document.getElementById("btnModeLetterhead"), btnStd = document.getElementById("btnModeStandardNotice");
   var secLh = document.getElementById("letterheadNoticeSection"), secStd = document.getElementById("standardNoticeSection");
@@ -16,12 +16,16 @@
   var lhDateEl = document.getElementById("lhDateVal");
   lhDateEl.value = formatIsoDate(new Date());
 
+  // Expanded-width, legible watermark tile for live preview (7 dense columns, minimal black gaps)
   var wmCanvas = document.createElement("canvas");
-  wmCanvas.width = 152; wmCanvas.height = 20;
+  wmCanvas.width = 178; wmCanvas.height = 20;
   var wmCtx = wmCanvas.getContext("2d");
-  wmCtx.fillStyle = "#191919";
-  wmCtx.font = "bold 10px Arial, sans-serif";
-  wmCtx.fillText("LAW ESSENCE", 10, 14);
+  wmCtx.save();
+  wmCtx.scale(1.22, 1);
+  wmCtx.fillStyle = "#262626";
+  wmCtx.font = "bold 12px Arial, sans-serif";
+  wmCtx.fillText("LAW ESSENCE", 6, 15);
+  wmCtx.restore();
   var wmTileUrl = wmCanvas.toDataURL("image/png");
 
   var sigCanvas = document.getElementById("sigPadCanvas");
@@ -103,21 +107,47 @@
     return null;
   }
 
+  // Wraps BOTH normal sentences AND ultra-long unbroken words, and spills automatically onto Page 2+ before touching the signature box
   function buildAutoPaginatedPages(rawBlocks) {
     var measureCanvas = document.createElement("canvas");
     var mCtx = measureCanvas.getContext("2d");
     mCtx.font = "25px Arial, sans-serif";
 
-    var maxTextW = 1240 - 82 * 2;
+    var maxTextW = 1240 - 82 * 2; // 1076px exact text width
     var lineH = 39;
 
     var firstPageStartY = 392;
     var nextPageStartY = 148;
     var bottomLimitNormal = 1650;
-    var bottomLimitWithSign = 1440;
+    var bottomLimitWithSign = 1430; // Leaves generous clearance above signature block
 
     var pages = [[]];
     var curY = firstPageStartY;
+
+    function pushLine(lineStr) {
+      if (curY + lineH > bottomLimitNormal) {
+        pages.push([]);
+        curY = nextPageStartY;
+      }
+      pages[pages.length - 1].push(lineStr);
+      curY += lineH;
+    }
+
+    function breakLongWord(word) {
+      var chunks = [];
+      var chunk = "";
+      for (var c = 0; c < word.length; c++) {
+        var test = chunk + word[c];
+        if (mCtx.measureText(test).width > maxTextW && chunk.length > 0) {
+          chunks.push(chunk);
+          chunk = word[c];
+        } else {
+          chunk = test;
+        }
+      }
+      if (chunk) chunks.push(chunk);
+      return chunks;
+    }
 
     rawBlocks.forEach(function(blockText, blockIdx) {
       if (blockIdx > 0) {
@@ -128,43 +158,35 @@
       var paragraphs = (blockText || "").split("\n");
       paragraphs.forEach(function(para) {
         if (para.trim() === "") {
-          if (curY + lineH > bottomLimitNormal) {
-            pages.push([]);
-            curY = nextPageStartY;
-          } else {
-            pages[pages.length - 1].push("");
-            curY += lineH;
-          }
+          pushLine("");
           return;
         }
 
-        var words = para.split(" ");
+        var rawWords = para.split(" ");
+        var words = [];
+        rawWords.forEach(function(w) {
+          if (mCtx.measureText(w).width > maxTextW) {
+            breakLongWord(w).forEach(function(part) { words.push(part); });
+          } else {
+            words.push(w);
+          }
+        });
+
         var line = "";
         for (var i = 0; i < words.length; i++) {
-          var testLine = line + words[i] + " ";
-          if (mCtx.measureText(testLine).width > maxTextW && i > 0) {
-            if (curY + lineH > bottomLimitNormal) {
-              pages.push([]);
-              curY = nextPageStartY;
-            }
-            pages[pages.length - 1].push(line.trim());
-            curY += lineH;
-            line = words[i] + " ";
+          var testLine = line ? (line + " " + words[i]) : words[i];
+          if (mCtx.measureText(testLine).width > maxTextW && line !== "") {
+            pushLine(line);
+            line = words[i];
           } else {
             line = testLine;
           }
         }
-        if (line.trim() !== "") {
-          if (curY + lineH > bottomLimitNormal) {
-            pages.push([]);
-            curY = nextPageStartY;
-          }
-          pages[pages.length - 1].push(line.trim());
-          curY += lineH;
-        }
+        if (line !== "") pushLine(line);
       });
     });
 
+    // If final page text reaches down into the signature zone, spill bottom lines onto a new final page
     if (curY > bottomLimitWithSign) {
       var lastPageLines = pages[pages.length - 1];
       var overflowLines = [];
@@ -200,7 +222,7 @@
               '<img src="logo.png?v=3" alt="" style="width:48px;height:48px;border-radius:50%;border:1.5px solid #d4af37;background:#fff;" />' +
               '<div>' +
                 '<div style="font-family:\'Cinzel\',serif;font-weight:700;font-size:1.35rem;letter-spacing:2px;color:#fff;line-height:1.05;">LAW ESSENCE</div>' +
-                '<div style="font-size:0.68rem;color:#d4af37;letter-spacing:0.6px;font-weight:600;">Building a smarter legal generation</div>' +
+                '<div style="font-size:0.68rem;color:#d1d5db;letter-spacing:0.6px;font-weight:500;">Building a smarter legal generation</div>' +
               '</div>' +
             '</div>' +
             '<div style="text-align:right;font-size:0.58rem;color:#d1d5db;line-height:1.45;">' +
@@ -229,7 +251,7 @@
         '</div>'
       ) : '';
 
-      return '<div class="a4-black-sheet" style="background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:12.5% 18px;">' +
+      return '<div class="a4-black-sheet" style="background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:14.28% 17px;">' +
         '<div class="a4-content-layer">' + headerHtml + '<div class="a4-body-text">' + (pageText || (isFirst ? "Type notice content..." : "")) + '</div>' + signHtml + '</div>' +
       '</div>';
     }).join("");
@@ -251,16 +273,21 @@
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, w, h);
 
+    // Legible, horizontally expanded 7-column dense watermark covering black background edge-to-edge
     ctx.save();
-    ctx.fillStyle = "#191919";
-    ctx.font = "bold 14px Arial, sans-serif";
+    ctx.fillStyle = "#262626";
+    ctx.font = "bold 17px Arial, sans-serif";
     ctx.textAlign = "center";
-    var cols = 8;
+    var cols = 7;
     var colW = w / cols;
-    var stepY = 24;
+    var stepY = 23;
     for (var y = 18; y < h + 20; y += stepY) {
       for (var col = 0; col < cols; col++) {
-        ctx.fillText("LAW ESSENCE", (col + 0.5) * colW, y);
+        ctx.save();
+        ctx.translate((col + 0.5) * colW, y);
+        ctx.scale(1.22, 1);
+        ctx.fillText("LAW ESSENCE", 0, 0);
+        ctx.restore();
       }
     }
     ctx.restore();
@@ -288,8 +315,9 @@
       ctx.font = "bold 54px Georgia, serif";
       ctx.fillText("LAW ESSENCE", padX + 136, cursorY + 52);
 
-      ctx.fillStyle = "#d4af37";
-      ctx.font = "bold 23px Arial, sans-serif";
+      // Light-gray motto as requested
+      ctx.fillStyle = "#d1d5db";
+      ctx.font = "23px Arial, sans-serif";
       ctx.fillText("Building a smarter legal generation", padX + 138, cursorY + 92);
 
       ctx.textAlign = "right";
