@@ -1,4 +1,4 @@
-/* Standalone Zero-Dependency QR Code Generator (Version 2-L / Byte Mode) */
+/* Standalone Zero-Dependency QR Code Generator (Version 3-L / Byte Mode) */
 var LE_QR = (function() {
   var EXP = new Array(256), LOG = new Array(256);
   for (var i = 0, v = 1; i < 256; i++) {
@@ -28,13 +28,12 @@ var LE_QR = (function() {
   }
 
   function makeMatrix(text) {
-    // Version 3-L (29x29, 55 data codewords, 15 EC codewords)
     var size = 29, dataCap = 55, ecLen = 15;
     var bytes = [];
     for (var i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i) & 0xff);
     var bits = [];
     function pushBits(val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); }
-    pushBits(4, 4); // Byte mode
+    pushBits(4, 4);
     pushBits(bytes.length, 8);
     bytes.forEach(function(b) { pushBits(b, 8); });
     pushBits(0, 4);
@@ -63,14 +62,12 @@ var LE_QR = (function() {
       }
     }
     placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
-    // Alignment pattern at (22, 22) for Version 3
     for (var r = -2; r <= 2; r++) for (var c = -2; c <= 2; c++) {
       setMod(22 + r, 22 + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0));
     }
     for (var i = 8; i < size - 8; i++) { setMod(6, i, i % 2 === 0); setMod(i, 6, i % 2 === 0); }
     setMod(size - 8, 8, 1);
 
-    // Reserve format areas
     for (var i = 0; i < 9; i++) { if (!isFunc[8][i]) isFunc[8][i] = true; if (!isFunc[i][8]) isFunc[i][8] = true; }
     for (var i = 0; i < 8; i++) { isFunc[8][size - 1 - i] = true; isFunc[size - 1 - i][8] = true; }
 
@@ -86,7 +83,6 @@ var LE_QR = (function() {
           var c = col - dx;
           if (!isFunc[row][c]) {
             var bit = bIdx < bitStream.length ? bitStream[bIdx++] : 0;
-            // Mask pattern 0: (row + c) % 2 === 0
             m[row][c] = ((row + c) % 2 === 0) ? (bit ^ 1) : bit;
           }
         }
@@ -94,7 +90,6 @@ var LE_QR = (function() {
       dirUp = !dirUp;
     }
 
-    // Format info for Error Level L (01) + Mask 0 (000) -> 0x77c4
     var fmt = 0x77c4;
     var fCoords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
     var fCoords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
