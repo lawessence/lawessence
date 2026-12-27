@@ -113,7 +113,7 @@ function renderPremiumAdmin() {
       var digits = (u.phone || "").replace(/[^0-9]/g, ""); if (digits.length === 10) digits = "91" + digits;
       var msg = "Hello " + u.name + ", welcome to Law Essence Gold Membership! Your User ID is " + u.username + " and Password is " + u.password + " (Valid until " + u.expiryDate + ").";
       var waUrl = "https://" + host + "/send?phone=" + digits + "&text=" + encodeURIComponent(msg);
-      return '<tr><td><strong>' + u.name + '</strong><br/><span style="font-size:0.8rem;color:#555;">Age: ' + u.age + ' &bull; ' + u.feePaid + '</span></td><td><strong style="color:#7a1c1c;">' + u.username + '</strong><br/>Pass: ' + u.password + '</td><td>' + u.phone + '<br/>' + u.email + '</td><td>' + u.expiryDate + '</td><td><a href="' + waUrl + '" target="_blank" rel="noopener" class="btn-wa">WhatsApp User &rarr;</a></td></tr>';
+      return '<tr><td><strong>' + u.name + '</strong><br/><span style="font-size:0.8rem;color:#555;">Age: ' + u.age + ' &bull; ' + u.feePaid + '</span></td><td><strong style="color:#7a1c1c;">' + u.username + '</strong><br/>Pass: ' + u.password + '</td><td>' + u.phone + '<br/>' + u.email + '</td><td>' + u.expiryDate + '</td><td><a href="' + waUrl + '" target="_blank" rel="noopener" class="btn-wa">WhatsApp &rarr;</a></td></tr>';
     }).join("");
   }
   var reqBox = document.getElementById("premiumRequestsContainer");
@@ -127,6 +127,51 @@ function renderPremiumAdmin() {
 }
 
 window.deletePremReq = async function(idx) { if (!confirm("Remove this completed request?")) return; premiumReqsList.splice(idx, 1); updateBadges(); renderPremiumAdmin(); await savePremiumData("Remove completed request"); };
+
+var lhDateInput = document.getElementById("lhDateInput");
+if (lhDateInput) {
+  lhDateInput.value = formatIsoDate(new Date());
+  function updateLetterheadPreview() {
+    document.getElementById("prevLhRef").textContent = "Ref: " + (document.getElementById("lhRefInput").value.trim() || "LE/OFF/2026/001");
+    var dParts = (lhDateInput.value || formatIsoDate(new Date())).split("-");
+    var dObj = new Date(Number(dParts[0]), Number(dParts[1]) - 1, Number(dParts[2]));
+    document.getElementById("prevLhDate").textContent = "Date: " + formatDisplayDate(dObj);
+    document.getElementById("prevLhSubject").textContent = document.getElementById("lhSubjectInput").value.trim() || "OFFICIAL NOTICE";
+    document.getElementById("prevLhBody").textContent = document.getElementById("lhBodyInput").value || "Type your official notice on the left to see the live letterhead preview here...";
+    document.getElementById("prevLhSignName").textContent = document.getElementById("lhSignNameInput").value.trim() || "Ved Dixit";
+    document.getElementById("prevLhSignRole").textContent = document.getElementById("lhSignRoleInput").value.trim() || "Founder & Managing Editor";
+  }
+  updateLetterheadPreview();
+  ["lhRefInput", "lhDateInput", "lhSubjectInput", "lhBodyInput", "lhSignNameInput", "lhSignRoleInput"].forEach(function(id) {
+    document.getElementById(id).addEventListener("input", updateLetterheadPreview);
+  });
+
+  document.getElementById("printLetterheadBtn").addEventListener("click", function() {
+    var paperHtml = document.getElementById("letterheadPreviewPaper").outerHTML;
+    var win = window.open("", "_blank", "width=850,height=950");
+    win.document.write("<html><head><title>Law Essence Letterhead Notice</title><style>body{font-family:'Times New Roman',serif;padding:20px;}.letterhead-paper{border:1.5px solid #111;padding:36px 40px;min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;}.lh-header{border-bottom:3px double #7a1c1c;padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;}.lh-body{flex:1;font-size:1.05rem;line-height:1.75;white-space:pre-wrap;}.lh-footer{border-top:1.5px solid #7a1c1c;padding-top:10px;margin-top:24px;font-size:0.8rem;text-align:center;color:#444;}</style></head><body>" + paperHtml + "<script>window.onload=function(){window.print();};<\/script></body></html>");
+    win.document.close();
+  });
+
+  document.getElementById("letterheadNoticeForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    var status = document.getElementById("lhPublishStatus"), btn = document.getElementById("publishLetterheadBtn");
+    btn.disabled = true; btn.textContent = "Publishing...";
+    try {
+      var dParts = (lhDateInput.value || formatIsoDate(new Date())).split("-");
+      var displayDate = formatDisplayDate(new Date(Number(dParts[0]), Number(dParts[1]) - 1, Number(dParts[2])));
+      var title = document.getElementById("lhSubjectInput").value.trim();
+      var ref = document.getElementById("lhRefInput").value.trim();
+      var body = document.getElementById("lhBodyInput").value.trim();
+      var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
+      noticesList.unshift({ id: slug, badge: "Letterhead • " + ref, date: displayDate, title: title, summary: "Dated : " + displayDate + " (" + ref + ") — " + body, link: "updates.html", pdfUrl: null });
+      await saveNoticesList("Publish Letterhead Notice: " + title);
+      status.className = "status-banner status-success"; status.textContent = "Letterhead Notice published live to Official Notices!"; status.style.display = "block";
+      renderAdminTables();
+    } catch (err) { status.className = "status-banner status-error"; status.textContent = err.message; status.style.display = "block"; }
+    finally { btn.disabled = false; btn.textContent = "Publish to Official Notices →"; }
+  });
+}
 
 function renderConcernsOnly() {
   var inboxEl = document.getElementById("concernsInboxContainer"), host = "api." + "whatsapp.com";
