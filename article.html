@@ -5,39 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Legal Article | Law Essence</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=74" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=75" />
   <style>
     .full-article-container {
       width: 100%;
-      max-width: 100%;
-      padding: 36px 5% 64px;
+      padding: 36px 6% 72px;
+      background: #ffffff;
     }
     .article-wrapper {
       width: 100%;
-      max-width: 100%;
-      margin: 0;
+      max-width: 1180px;
+      margin: 0 auto;
     }
     .article-back-link {
       display: inline-block;
       margin-bottom: 18px;
       color: #7a1c1c;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.92rem;
     }
     .article-back-link:hover { text-decoration: underline; }
-    .article-hero-img {
-      width: 100%;
-      max-height: 520px;
-      object-fit: cover;
-      border-radius: 8px;
-      border-bottom: 5px solid #7a1c1c;
-      margin-bottom: 28px;
-      display: block;
-    }
     .article-title {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(1.8rem, 3.2vw, 2.75rem);
-      line-height: 1.25;
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.24;
       margin-bottom: 16px;
       color: #111111;
     }
@@ -54,18 +49,64 @@
       border-radius: 4px;
       margin-bottom: 28px;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 400;
       color: #374151;
     }
-    .article-body {
+    .article-hero-img {
       width: 100%;
-      font-size: 1.08rem;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 8px;
+      border-bottom: 4px solid #7a1c1c;
+      margin-bottom: 36px;
+      display: block;
+    }
+    .article-reading-column {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .article-part-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #7a1c1c;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .article-summary-box {
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #7a1c1c;
+      border-radius: 6px;
+      padding: 24px 28px;
+      margin-bottom: 34px;
+    }
+    .article-summary-text {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.24rem;
+      font-weight: 300;
       line-height: 1.85;
+      color: #1f2937;
+      margin: 0;
+    }
+    .article-divider {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 0 0 32px;
+    }
+    .article-body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.22rem;
+      font-weight: 300;
+      line-height: 1.95;
       color: #181818;
+      letter-spacing: 0.15px;
     }
     .article-body p {
-      margin-bottom: 20px;
-      text-align: justify;
+      margin-bottom: 24px;
+      font-weight: 300;
     }
   </style>
 </head>
@@ -98,9 +139,9 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=74"></script>
-  <script src="news-data.js?v=74"></script>
-  <script src="search.js?v=74"></script>
+  <script src="footer.js?v=75"></script>
+  <script src="news-data.js?v=75"></script>
+  <script src="search.js?v=75"></script>
   <script>
     (function() {
       var box = document.getElementById("articleContainer");
@@ -130,9 +171,17 @@
           '<span>Published on <strong>' + art.date + '</strong></span>' +
         '</div>' +
         imgHtml +
-        '<div class="article-body">' + bodyHtml + '</div>';
+        '<div class="article-reading-column">' +
+          '<div class="article-summary-box">' +
+            '<span class="article-part-label">Part I &bull; Case Summary</span>' +
+            '<p class="article-summary-text">' + (art.summary || "") + '</p>' +
+          '</div>' +
+          '<hr class="article-divider" />' +
+          '<span class="article-part-label">Part II &bull; Complete Legal Take &amp; Analysis</span>' +
+          '<div class="article-body">' + bodyHtml + '</div>' +
+        '</div>';
     })();
   </script>
-  <script src="premium-guard.js?v=74"></script>
+  <script src="premium-guard.js?v=75"></script>
 </body>
 </html>
