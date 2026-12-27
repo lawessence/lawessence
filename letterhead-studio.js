@@ -1,4 +1,4 @@
-/* Black A4 Letterhead Studio with Character/Word Wrapping & Automatic Page-Overflow */
+/* Black A4 Letterhead Studio with Inline Signatory Block & Dark Maroon Accents */
 (function initBlackLetterheadStudio() {
   var btnLh = document.getElementById("btnModeLetterhead"), btnStd = document.getElementById("btnModeStandardNotice");
   var secLh = document.getElementById("letterheadNoticeSection"), secStd = document.getElementById("standardNoticeSection");
@@ -106,18 +106,39 @@
     return null;
   }
 
-  function buildAutoPaginatedPages(rawBlocks) {
+  function wrapCenteredSubjectLines(ctx, text, maxW) {
+    var clean = (text || "OFFICIAL NOTICE").toUpperCase().trim();
+    var words = clean.split(/\s+/);
+    var lines = [];
+    var line = "";
+    for (var i = 0; i < words.length; i++) {
+      var testLine = line ? (line + " " + words[i]) : words[i];
+      if (ctx.measureText(testLine).width > maxW && line !== "") {
+        lines.push(line);
+        line = words[i];
+      } else {
+        line = testLine;
+      }
+    }
+    if (line !== "") lines.push(line);
+    return lines;
+  }
+
+  function buildAutoPaginatedPages(rawBlocks, subjText) {
     var measureCanvas = document.createElement("canvas");
     var mCtx = measureCanvas.getContext("2d");
-    mCtx.font = "25px Arial, sans-serif";
 
     var maxTextW = 1240 - 82 * 2;
+    mCtx.font = "bold 28px Arial, sans-serif";
+    var subjLines = wrapCenteredSubjectLines(mCtx, subjText, maxTextW);
+
+    mCtx.font = "25px Arial, sans-serif";
     var lineH = 39;
 
-    var firstPageStartY = 392;
+    var firstPageStartY = 322 + (subjLines.length * 38) + 32;
     var nextPageStartY = 148;
     var bottomLimitNormal = 1650;
-    var bottomLimitWithSign = 1430;
+    var bottomLimitWithSign = 1435; // Reserves ~215px immediately after text for signature + designation
 
     var pages = [[]];
     var curY = firstPageStartY;
@@ -194,7 +215,10 @@
       pages.push(overflowLines);
     }
 
-    return pages.map(function(linesArr) { return linesArr.join("\n"); });
+    return {
+      pages: pages.map(function(linesArr) { return linesArr.join("\n"); }),
+      subjLines: subjLines
+    };
   }
 
   function renderLhPreview() {
@@ -207,16 +231,17 @@
     var signRole = document.getElementById("lhSignRole").value.trim() || "Founder & Managing Editor";
     var sigImgUrl = getActiveSigDataUrl();
     var rawBlocks = Array.from(pagesContainer.querySelectorAll(".lh-page-textarea")).map(function(t) { return t.value; });
-    var paginatedTexts = buildAutoPaginatedPages(rawBlocks);
+    var result = buildAutoPaginatedPages(rawBlocks, subj);
+    var paginatedTexts = result.pages;
 
     previewStack.innerHTML = paginatedTexts.map(function(pageText, idx) {
       var isFirst = idx === 0;
       var isLast = idx === paginatedTexts.length - 1;
       var headerHtml = isFirst ? (
-        '<div style="border-top:2px solid #d4af37;padding-top:10px;">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1.5px solid #d4af37;">' +
+        '<div style="border-top:2px solid #7a1c1c;padding-top:10px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:2px solid #7a1c1c;">' +
             '<div style="display:flex;align-items:center;gap:10px;">' +
-              '<img src="logo.png?v=3" alt="" style="width:48px;height:48px;border-radius:50%;border:1.5px solid #d4af37;background:#fff;" />' +
+              '<img src="logo.png?v=3" alt="" style="width:48px;height:48px;border-radius:50%;border:1.5px solid #7a1c1c;background:#fff;" />' +
               '<div>' +
                 '<div style="font-family:\'Cinzel\',serif;font-weight:700;font-size:1.35rem;letter-spacing:2px;color:#fff;line-height:1.05;">LAW ESSENCE</div>' +
                 '<div style="font-size:0.68rem;color:#d1d5db;letter-spacing:0.6px;font-weight:500;">Building a smarter legal generation</div>' +
@@ -231,25 +256,26 @@
             '<span>LETTER NUMBER- ' + letterNo + '</span>' +
             '<span>DATE- ' + dispDate + '</span>' +
           '</div>' +
-          '<div class="a4-subject" style="margin:14px 0 12px;letter-spacing:0.8px;">' + subj + '</div>' +
+          '<div class="a4-subject" style="margin:14px 0 12px;letter-spacing:0.6px;line-height:1.35;text-decoration-color:#7a1c1c;">' + subj + '</div>' +
         '</div>'
       ) : (
-        '<div style="display:flex;justify-content:space-between;font-size:0.65rem;color:#9ca3af;border-bottom:1px solid #d4af37;padding-bottom:6px;margin-bottom:12px;">' +
+        '<div style="display:flex;justify-content:space-between;font-size:0.65rem;color:#9ca3af;border-bottom:1.5px solid #7a1c1c;padding-bottom:6px;margin-bottom:12px;">' +
           '<span>LAW ESSENCE &bull; ' + letterNo + '</span><span>Page ' + (idx + 1) + ' of ' + paginatedTexts.length + '</span>' +
         '</div>'
       );
 
+      // Signatory block comes directly after the text ends (flex:none instead of flex:1 on body text)
       var signHtml = isLast ? (
-        '<div class="a4-sign-footer" style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;">' +
+        '<div class="a4-sign-footer" style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-top:20px;">' +
           (sigImgUrl ? '<img src="' + sigImgUrl + '" style="height:38px;width:auto;max-width:130px;object-fit:contain;margin-bottom:4px;" />' : '') +
-          '<div style="font-weight:700;">' + signName + '</div>' +
+          '<div style="font-weight:700;color:#fff;">' + signName + '</div>' +
           '<div style="color:#d1d5db;">' + signRole + '</div>' +
-          '<div style="color:#d4af37;font-size:0.64rem;font-weight:700;">Law Essence</div>' +
+          '<div style="color:#b91c1c;font-size:0.64rem;font-weight:700;">Law Essence</div>' +
         '</div>'
       ) : '';
 
-      return '<div class="a4-black-sheet" style="background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:14.28% 17px;">' +
-        '<div class="a4-content-layer">' + headerHtml + '<div class="a4-body-text">' + (pageText || (isFirst ? "Type notice content..." : "")) + '</div>' + signHtml + '</div>' +
+      return '<div class="a4-black-sheet" style="background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:14.28% 17px;border-bottom:2px solid #7a1c1c;">' +
+        '<div class="a4-content-layer" style="justify-content:flex-start;">' + headerHtml + '<div class="a4-body-text" style="flex:none;">' + (pageText || (isFirst ? "Type notice content..." : "")) + '</div>' + signHtml + '</div>' +
       '</div>';
     }).join("");
   }
@@ -289,11 +315,14 @@
     ctx.restore();
 
     var padX = 82;
+    var maxTextW = w - padX * 2;
     var cursorY = 76;
+    var accentMaroon = "#7a1c1c";
 
     if (isFirst) {
-      ctx.fillStyle = "#d4af37";
-      ctx.fillRect(padX, 52, w - padX * 2, 4);
+      // Top Dark Maroon Bar
+      ctx.fillStyle = accentMaroon;
+      ctx.fillRect(padX, 52, maxTextW, 5);
 
       if (logoImg) {
         ctx.save();
@@ -301,8 +330,8 @@
         ctx.fillStyle = "#ffffff"; ctx.fillRect(padX, cursorY, 112, 112);
         ctx.drawImage(logoImg, padX, cursorY, 112, 112);
         ctx.restore();
-        ctx.strokeStyle = "#d4af37";
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = accentMaroon;
+        ctx.lineWidth = 3.5;
         ctx.beginPath(); ctx.arc(padX + 56, cursorY + 56, 56, 0, Math.PI * 2); ctx.stroke();
       }
 
@@ -320,13 +349,13 @@
       ctx.font = "18px Arial, sans-serif";
       ctx.fillText("E-MAIL: moderation.team.lawessence@gmail.com", w - padX, cursorY + 34);
       ctx.fillText("Contact: +91-9410779900", w - padX, cursorY + 64);
-      ctx.fillStyle = "#d4af37";
+      ctx.fillStyle = "#d1d5db";
       ctx.font = "bold 18px Arial, sans-serif";
       ctx.fillText("lawessence.pages.dev", w - padX, cursorY + 94);
 
       cursorY += 134;
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = accentMaroon;
+      ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
 
       cursorY += 36;
@@ -346,14 +375,21 @@
       cursorY += 58;
       ctx.textAlign = "center";
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 29px Arial, sans-serif";
-      ctx.fillText(meta.subj.toUpperCase(), w / 2, cursorY);
-      var subjW = ctx.measureText(meta.subj.toUpperCase()).width;
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo((w - subjW) / 2, cursorY + 8); ctx.lineTo((w + subjW) / 2, cursorY + 8); ctx.stroke();
+      ctx.font = "bold 28px Arial, sans-serif";
+      var subjLines = meta.subjLines || wrapCenteredSubjectLines(ctx, meta.subj, maxTextW);
+      subjLines.forEach(function(sLine, sIdx) {
+        ctx.fillText(sLine, w / 2, cursorY);
+        var lineW = ctx.measureText(sLine).width;
+        ctx.strokeStyle = accentMaroon;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo((w - lineW) / 2, cursorY + 8);
+        ctx.lineTo((w + lineW) / 2, cursorY + 8);
+        ctx.stroke();
+        if (sIdx < subjLines.length - 1) cursorY += 38;
+      });
       ctx.textAlign = "left";
-      cursorY += 56;
+      cursorY += 54;
     } else {
       ctx.fillStyle = "#9ca3af";
       ctx.font = "bold 19px Arial, sans-serif";
@@ -362,12 +398,13 @@
       ctx.fillText("Page " + meta.pageNum + " of " + meta.totalPages, w - padX, cursorY);
       ctx.textAlign = "left";
       cursorY += 18;
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = accentMaroon;
+      ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
       cursorY += 54;
     }
 
+    // Notice Body Text
     ctx.fillStyle = "#ffffff";
     ctx.font = "25px Arial, sans-serif";
     var lineH = 39;
@@ -377,29 +414,34 @@
       cursorY += lineH;
     });
 
+    // Signatory & Designation Positioned Directly After Body Text Ends
     if (isLast) {
-      var signBaseY = h - 115;
+      var signStartY = cursorY + 32;
       ctx.textAlign = "right";
       if (sigImg) {
         var targetSigH = 82;
         var ratio = sigImg.width && sigImg.height ? (sigImg.width / sigImg.height) : 2.2;
         var targetSigW = Math.min(250, Math.round(targetSigH * ratio));
-        ctx.drawImage(sigImg, w - padX - targetSigW, signBaseY - 130, targetSigW, targetSigH);
+        ctx.drawImage(sigImg, w - padX - targetSigW, signStartY, targetSigW, targetSigH);
+        signStartY += targetSigH + 22;
+      } else {
+        signStartY += 24;
       }
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 24px Arial, sans-serif";
-      ctx.fillText(meta.signName, w - padX, signBaseY - 20);
+      ctx.fillText(meta.signName, w - padX, signStartY);
       ctx.fillStyle = "#d1d5db";
       ctx.font = "21px Arial, sans-serif";
-      ctx.fillText(meta.signRole, w - padX, signBaseY + 10);
-      ctx.fillStyle = "#d4af37";
+      ctx.fillText(meta.signRole, w - padX, signStartY + 30);
+      ctx.fillStyle = "#b91c1c";
       ctx.font = "bold 19px Arial, sans-serif";
-      ctx.fillText("Law Essence", w - padX, signBaseY + 38);
+      ctx.fillText("Law Essence", w - padX, signStartY + 58);
       ctx.textAlign = "left";
     }
 
-    ctx.fillStyle = "#d4af37";
-    ctx.fillRect(padX, h - 54, w - padX * 2, 3);
+    // Bottom Dark Maroon Accent Bar
+    ctx.fillStyle = accentMaroon;
+    ctx.fillRect(padX, h - 54, maxTextW, 4);
 
     return c.toDataURL("image/jpeg", 0.90);
   }
@@ -419,7 +461,8 @@
       var signName = document.getElementById("lhSignName").value.trim();
       var signRole = document.getElementById("lhSignRole").value.trim();
       var rawBlocks = Array.from(pagesContainer.querySelectorAll(".lh-page-textarea")).map(function(t) { return t.value; });
-      var paginatedTexts = buildAutoPaginatedPages(rawBlocks);
+      var result = buildAutoPaginatedPages(rawBlocks, subj);
+      var paginatedTexts = result.pages;
 
       var logoImg = await new Promise(function(res) {
         var im = new Image(); im.crossOrigin = "anonymous";
@@ -439,7 +482,7 @@
           pText,
           idx === 0,
           idx === paginatedTexts.length - 1,
-          { letterNo: letterNo, dispDate: dispDate, subj: subj, signName: signName, signRole: signRole, pageNum: idx + 1, totalPages: paginatedTexts.length },
+          { letterNo: letterNo, dispDate: dispDate, subj: subj, subjLines: result.subjLines, signName: signName, signRole: signRole, pageNum: idx + 1, totalPages: paginatedTexts.length },
           logoImg,
           sigImg
         );
