@@ -117,6 +117,25 @@ document.getElementById("premiumLoginForm").addEventListener("submit", function(
   window.location.href = "premium.html";
 });
 
+function loadSavedAuthSign() {
+  var savedSig = localStorage.getItem("le_auth_id_sign") || "";
+  var imgEl = document.getElementById("idSignPreviewImg");
+  var txtEl = document.getElementById("idSignFallbackText");
+  if (savedSig && imgEl) {
+    imgEl.src = savedSig;
+    imgEl.style.display = "block";
+    if (txtEl) txtEl.style.display = "none";
+  } else {
+    fetch("id-photos/authorized-sign.png?t=" + Date.now()).then(function(r) {
+      if (r.ok && imgEl) {
+        imgEl.src = "id-photos/authorized-sign.png?t=" + Date.now();
+        imgEl.style.display = "block";
+        if (txtEl) txtEl.style.display = "none";
+      }
+    }).catch(function() {});
+  }
+}
+
 function openMemberPanel(found) {
   document.getElementById("loginSection").style.display = "none"; document.getElementById("memberDashboard").style.display = "block";
   document.getElementById("welcomeMemberText").textContent = "Welcome, " + found.name;
@@ -126,6 +145,7 @@ function openMemberPanel(found) {
   document.getElementById("cardMemberRole").textContent = found.role;
   document.getElementById("cardMemberBranch").textContent = found.branchName || found.branchCode || "Head Office";
   document.getElementById("cardMemberId").textContent = found.memberId;
+  loadSavedAuthSign();
   postDateInput.value = formatIsoDate(new Date());
   document.getElementById("previewAuthorName").textContent = found.name + " (" + found.role + ")";
   document.getElementById("previewPostDate").textContent = formatDisplayDate(parseSelectedDate());
@@ -135,80 +155,133 @@ function openMemberPanel(found) {
   document.getElementById("optBareAct").style.display = found.permissions.bareact ? "block" : "none";
 }
 
-// Download Official Employee ID Card as High-Resolution PNG
-document.getElementById("downloadIdCardBtn").addEventListener("click", function() {
+function loadImgSafe(src) {
+  return new Promise(function(resolve) {
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function() { resolve(img); };
+    img.onerror = function() { resolve(null); };
+    img.src = src;
+  });
+}
+
+document.getElementById("downloadIdCardBtn").addEventListener("click", async function() {
   var member = JSON.parse(localStorage.getItem("le_member_user") || "null");
   if (!member) return;
-  var canvas = document.createElement("canvas");
-  canvas.width = 860; canvas.height = 520;
-  var ctx = canvas.getContext("2d");
+  var btn = this;
+  btn.disabled = true; btn.textContent = "Preparing Official ID Card...";
 
-  ctx.fillStyle = "#0d0d0d";
-  ctx.fillRect(0, 0, 860, 520);
-  ctx.fillStyle = "#7a1c1c";
-  ctx.fillRect(0, 0, 860, 118);
-  ctx.fillStyle = "#d4af37";
-  ctx.fillRect(0, 118, 860, 6);
-  ctx.strokeStyle = "#d4af37";
-  ctx.lineWidth = 6;
-  ctx.strokeRect(3, 3, 854, 514);
+  try {
+    var canvas = document.createElement("canvas");
+    canvas.width = 960; canvas.height = 520;
+    var ctx = canvas.getContext("2d");
 
-  var logoImg = new Image();
-  logoImg.crossOrigin = "anonymous";
-  logoImg.onload = function() {
-    ctx.save();
-    ctx.beginPath(); ctx.arc(78, 59, 38, 0, Math.PI * 2); ctx.clip();
-    ctx.fillStyle = "#fff"; ctx.fillRect(40, 21, 76, 76);
-    ctx.drawImage(logoImg, 40, 21, 76, 76);
-    ctx.restore();
+    ctx.fillStyle = "#0d0d0d";
+    ctx.fillRect(0, 0, 960, 520);
+
+    ctx.fillStyle = "#7a1c1c";
+    ctx.fillRect(0, 0, 960, 118);
+
+    ctx.fillStyle = "#d4af37";
+    ctx.fillRect(0, 118, 960, 5);
+
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(3, 3, 954, 514);
+
+    var logoImg = await loadImgSafe("logo.png?v=3");
+    if (logoImg) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(76, 59, 36, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(40, 23, 72, 72);
+      ctx.drawImage(logoImg, 40, 23, 72, 72);
+      ctx.restore();
+    }
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 34px Georgia, serif";
-    ctx.fillText("LAW ESSENCE", 136, 56);
+    ctx.font = "bold 32px Georgia, serif";
+    ctx.fillText("LAW ESSENCE", 132, 55);
     ctx.fillStyle = "#e5e7eb";
     ctx.font = "16px Arial, sans-serif";
-    ctx.fillText("Building a smarter legal generation  |  Official Employee ID", 136, 86);
+    ctx.fillText("Building a smarter legal generation", 132, 84);
 
-    var photoImg = new Image();
-    photoImg.crossOrigin = "anonymous";
-    photoImg.onload = function() {
+    var photoImg = await loadImgSafe(member.photoUrl || "logo.png?v=3");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(40, 160, 192, 234);
+    if (photoImg) {
+      ctx.drawImage(photoImg, 44, 164, 184, 226);
+    }
+
+    var textX = 264;
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 17px Arial, sans-serif";
+    ctx.fillText("NAME:", textX, 190);
+    ctx.font = "17px Arial, sans-serif";
+    ctx.fillText(member.name || "", textX + 64, 190);
+
+    ctx.font = "bold 17px Arial, sans-serif";
+    ctx.fillText("DESIGNATION:", textX, 238);
+    ctx.font = "17px Arial, sans-serif";
+    ctx.fillText(member.role || "", textX + 132, 238);
+
+    ctx.font = "bold 17px Arial, sans-serif";
+    ctx.fillText("BRANCH:", textX, 286);
+    ctx.font = "17px Arial, sans-serif";
+    ctx.fillText(member.branchName || member.branchCode || "Head Office", textX + 86, 286);
+
+    ctx.font = "bold 17px Arial, sans-serif";
+    ctx.fillText("EMPLOYEE ID:", textX, 334);
+    ctx.fillStyle = "#d4af37";
+    ctx.font = "bold 19px monospace";
+    ctx.fillText(member.memberId || "", textX + 130, 334);
+
+    ctx.strokeStyle = "#2b2b2b";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(718, 152); ctx.lineTo(718, 435); ctx.stroke();
+
+    var qrUrl = "https://qrserver.com" + encodeURIComponent("https://pages.dev");
+    var qrImg = await loadImgSafe(qrUrl);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(764, 162, 134, 134);
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(764, 162, 134, 134);
+    if (qrImg) {
+      ctx.drawImage(qrImg, 770, 168, 122, 122);
+    }
+
+    var sigImgEl = document.getElementById("idSignPreviewImg");
+    var sigImg = (sigImgEl && sigImgEl.src && sigImgEl.style.display !== "none") ? await loadImgSafe(sigImgEl.src) : null;
+    if (sigImg) {
+      ctx.drawImage(sigImg, 756, 316, 150, 56);
+    } else {
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(46, 158, 196, 236);
-      ctx.drawImage(photoImg, 50, 162, 188, 228);
+      ctx.font = "italic 24px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Ved Dixit", 831, 358);
+    }
 
-      ctx.fillStyle = "#9ca3af"; ctx.font = "bold 14px Arial, sans-serif";
-      ctx.fillText("EMPLOYEE NAME", 280, 182);
-      ctx.fillStyle = "#ffffff"; ctx.font = "bold 26px Arial, sans-serif";
-      ctx.fillText(member.name || "", 280, 212);
+    ctx.strokeStyle = "#6b7280";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(754, 380); ctx.lineTo(908, 380); ctx.stroke();
 
-      ctx.fillStyle = "#9ca3af"; ctx.font = "bold 14px Arial, sans-serif";
-      ctx.fillText("DESIGNATION", 280, 254);
-      ctx.fillStyle = "#f3f4f6"; ctx.font = "bold 20px Arial, sans-serif";
-      ctx.fillText(member.role || "", 280, 280);
+    ctx.fillStyle = "#d4af37";
+    ctx.font = "bold 13px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Authorized Signatory", 831, 398);
+    ctx.fillStyle = "#9ca3af";
+    ctx.font = "11px Arial, sans-serif";
+    ctx.fillText("lawessence.pages.dev", 831, 416);
+    ctx.textAlign = "left";
 
-      ctx.fillStyle = "#9ca3af"; ctx.font = "bold 14px Arial, sans-serif";
-      ctx.fillText("BRANCH / JURISDICTION", 280, 322);
-      ctx.fillStyle = "#f3f4f6"; ctx.font = "bold 20px Arial, sans-serif";
-      ctx.fillText(member.branchName || member.branchCode || "Head Office", 280, 348);
-
-      ctx.fillStyle = "#9ca3af"; ctx.font = "bold 14px Arial, sans-serif";
-      ctx.fillText("OFFICIAL EMPLOYEE ID", 280, 390);
-      ctx.fillStyle = "#d4af37"; ctx.font = "bold 24px monospace";
-      ctx.fillText(member.memberId || "", 280, 418);
-
-      ctx.fillStyle = "#7a1c1c";
-      ctx.fillRect(0, 470, 860, 50);
-      ctx.fillStyle = "#ffffff"; ctx.font = "14px Arial, sans-serif";
-      ctx.fillText("Verified Law Essence Personnel  •  lawessence.pages.dev", 46, 500);
-
-      var link = document.createElement("a");
-      link.download = (member.memberId || "law-essence-id") + ".png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    };
-    photoImg.src = member.photoUrl || "logo.png?v=3";
-  };
-  logoImg.src = "logo.png?v=3";
+    var link = document.createElement("a");
+    link.download = (member.memberId || "law-essence-id") + ".png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "⬇ Download Official ID Card (PNG)";
+  }
 });
 
 memberLoginForm.addEventListener("submit", function(e) {
