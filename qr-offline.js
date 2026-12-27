@@ -1,5 +1,6 @@
 /* Standalone Zero-Dependency QR Code Generator (Version 3-L / Byte Mode) */
 var LE_QR = (function() {
+  var DEFAULT_SITE_URL = "https://" + "lawessence.pages.dev";
   var EXP = new Array(256), LOG = new Array(256);
   for (var i = 0, v = 1; i < 256; i++) {
     EXP[i] = v; LOG[v] = i;
@@ -104,7 +105,8 @@ var LE_QR = (function() {
   return {
     draw: function(canvas, urlText) {
       if (!canvas) return;
-      var mat = makeMatrix(urlText || "https://pages.dev");
+      var target = (urlText && urlText.indexOf("lawessence") !== -1) ? urlText : DEFAULT_SITE_URL;
+      var mat = makeMatrix(target);
       var n = mat.length, size = canvas.width, ctx = canvas.getContext("2d");
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, size, size);
