@@ -11,6 +11,44 @@
   document.getElementById("sidePremExpiry").textContent = user.expiryDate;
   document.getElementById("sidePremContact").textContent = user.phone + " | " + user.email;
 
+  // Live Valid Access Countdown Timer
+  var timerEl = document.getElementById("premCountdownTimer");
+  var expiryTarget = null;
+  if (user.expiryIso) {
+    var parts = user.expiryIso.split("-");
+    expiryTarget = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 23, 59, 59).getTime();
+  } else if (user.expiryDate) {
+    expiryTarget = new Date(user.expiryDate + " 23:59:59").getTime();
+  }
+
+  function updateAccessTimer() {
+    if (!timerEl || !expiryTarget || isNaN(expiryTarget)) {
+      if (timerEl) timerEl.textContent = "30 Days Active";
+      return;
+    }
+    var diff = expiryTarget - Date.now();
+    if (diff <= 0) {
+      timerEl.textContent = "EXPIRED";
+      timerEl.style.color = "#ef4444";
+      localStorage.removeItem("le_premium_user");
+      alert("Your 1-month Law Essence Gold Membership has expired. Please renew to continue access.");
+      window.location.href = "portal.html";
+      return;
+    }
+    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    var mins = Math.floor((diff / (1000 * 60)) % 60);
+    var secs = Math.floor((diff / 1000) % 60);
+    timerEl.textContent =
+      days + "d " +
+      String(hours).padStart(2, "0") + "h " +
+      String(mins).padStart(2, "0") + "m " +
+      String(secs).padStart(2, "0") + "s";
+    if (days < 3) timerEl.style.color = "#facc15";
+  }
+  updateAccessTimer();
+  setInterval(updateAccessTimer, 1000);
+
   document.getElementById("premLogoutBtn").addEventListener("click", function() {
     localStorage.removeItem("le_premium_user");
     window.location.href = "portal.html";
