@@ -55,11 +55,23 @@ postDateInput.addEventListener("change", function() { document.getElementById("p
 
 function fileToBase64(file) { return new Promise(function(resolve, reject) { var r = new FileReader(); r.onload = function() { resolve(r.result.split(",")[1]); }; r.onerror = reject; r.readAsDataURL(file); }); }
 function encodeUtf8Base64(str) { return btoa(unescape(encodeURIComponent(str))); }
+
 async function publishToSite(path, base64Content, message) {
-  var res = await fetch("/api/publish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "upload", path: path, base64Content: base64Content, message: message }) });
-  var data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Publishing failed.");
-  return data;
+  for (var attempt = 1; attempt <= 4; attempt++) {
+    var res = await fetch("/api/publish", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "upload", path: path, base64Content: base64Content, message: message })
+    });
+    var data = await res.json();
+    if (res.ok) return data;
+    var errStr = String(data.error || "");
+    if ((res.status === 409 || errStr.indexOf("409") !== -1) && attempt < 4) {
+      await new Promise(function(r) { setTimeout(r, 1200 * attempt); });
+      continue;
+    }
+    throw new Error(data.error || "Publishing failed.");
+  }
 }
 
 async function savePremiumData(msg) {
