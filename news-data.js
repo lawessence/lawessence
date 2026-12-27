@@ -1,5 +1,22 @@
 const ALL_LEGAL_NEWS = [
   {
+    "id": "rbi-power-to-supersede-multi-state-cooperative-bank-boards-extends-beyond-six-months-without-state-consultation-3722",
+    "section": "news",
+    "isPremium": false,
+    "postedDate": "2026-09-03",
+    "year": "2026",
+    "category": "Supreme Court",
+    "date": "September 3, 2026",
+    "author": "Ved Dixit (Founder and Managing Editor)",
+    "title": "RBI Power to Supersede Multi-State Cooperative Bank Boards Extends Beyond Six Months Without State Consultation",
+    "summary": "In Sandeep S. Ghandat v. Reserve Bank of India, the Supreme Court ruled that the RBI's statutory authority to supersede a multi-state cooperative bank's board is not restricted by the six-month constitutional cap under Article 243ZL(1) and can extend up to five years.",
+    "image": "images/rbi-power-to-supersede-multi-state-cooperative-bank-boards-extends-beyond-six-months-without-state-consultation-3722.jpg",
+    "pdfUrl": null,
+    "content": [
+      "Clarifying the constitutional interplay between banking regulation and cooperative federalism, a bench of Justices P.S. Narasimha and Alok Aradhe delivered an important ruling in Sandeep S. Ghandat & Ors. v. Reserve Bank of India (2026 INSC 955). The petitioners had challenged the Reserve Bank of India's supersession of a multi-state cooperative bank's board of directors, arguing that under Article 243ZL(1) of the Constitution, no cooperative society's board can be kept under supersession for more than six months, and that mandatory consultation with the state government was bypassed.\nRejecting these contentions, the Supreme Court held that the third proviso to Article 243ZL(1) operates as an independent constitutional incorporation of the Banking Regulation Act, 1949. Consequently, the central bank's powers under Section 36AAA of the Act override the general six-month constitutional ceiling, permitting supersession of a multi-state cooperative bank's board—even beyond its original elected tenure—up to a maximum aggregate period of five years in the interest of depositors. The bench further clarified that the statutory mandate to consult a state government applies exclusively to single-state cooperative banks and does not bind the RBI when regulating multi-state banking institutions."
+    ]
+  },
+  {
     "id": "top-court-sets-aside-425-crore-customs-penalty-built-on-ai-generated-fake-precedents-and-overturns-21-year-old-conviction-7370",
     "section": "news",
     "isPremium": false,
