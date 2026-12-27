@@ -151,7 +151,8 @@ function renderAdminTables() {
     return '<tr><td>' + n.date + '</td><td><strong>' + n.title + '</strong></td><td>' + (n.pdfUrl ? '<a href="' + n.pdfUrl + '" target="_blank">PDF</a>' : "Text") + '</td><td><button type="button" class="btn-danger" onclick="deleteNotice(' + idx + ')">Remove</button></td></tr>';
   }).join("");
   document.getElementById("postsModerationBody").innerHTML = postsList.map(function(post, idx) {
-    return '<tr><td>' + (post.section || "news").toUpperCase() + '<br/>' + post.date + '</td><td><a href="' + (post.pdfUrl || ("article.html?id=" + post.id)) + '" target="_blank">' + post.title + '</a></td><td>' + (post.author || "Team") + '</td><td><button type="button" class="btn-danger" onclick="takeDownPost(' + idx + ')">Take Down</button></td></tr>';
+    var tierBadge = post.isPremium ? ' <span style="background:#111;color:#d4af37;padding:2px 6px;border-radius:3px;font-size:0.72rem;font-weight:800;">&#9733; PREMIUM</span>' : ' <span style="background:#e5e7eb;color:#111;padding:2px 6px;border-radius:3px;font-size:0.72rem;font-weight:700;">FREE</span>';
+    return '<tr><td>' + (post.section || "news").toUpperCase() + tierBadge + '<br/>' + post.date + '</td><td><a href="' + (post.pdfUrl || ("article.html?id=" + post.id)) + '" target="_blank">' + post.title + '</a></td><td>' + (post.author || "Team") + '</td><td><button type="button" class="btn-danger" onclick="takeDownPost(' + idx + ')">Take Down</button></td></tr>';
   }).join("");
   renderPremiumAdmin(); renderConcernsOnly();
 }
@@ -195,11 +196,12 @@ document.getElementById("adminDirectPdfForm").addEventListener("submit", async f
   btn.disabled = true; btn.textContent = "Uploading PDF...";
   try {
     var now = new Date(), sec = document.getElementById("adminDocSection").value, title = document.getElementById("adminDocTitle").value.trim(), summary = document.getElementById("adminDocSummary").value.trim();
+    var isPrem = document.getElementById("adminDocAccessTier").value === "premium";
     var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
     var folder = sec === "bareact" ? "bare-acts-pdfs/" : (sec === "notes" ? "notes-pdfs/" : "papers/");
     var pdfPath = folder + slug + ".pdf";
     await publishToSite(pdfPath, selectedAdminDocPdfBase64, "Admin upload PDF");
-    postsList.unshift({ id: slug, section: sec, postedDate: formatIsoDate(now), year: String(now.getFullYear()), category: document.getElementById("adminDocCategory").value.trim(), date: formatDisplayDate(now), author: "Office of Law Essence", title: title, summary: summary, image: "", pdfUrl: pdfPath, content: [summary] });
+    postsList.unshift({ id: slug, section: sec, isPremium: isPrem, postedDate: formatIsoDate(now), year: String(now.getFullYear()), category: document.getElementById("adminDocCategory").value.trim(), date: formatDisplayDate(now), author: "Office of Law Essence", title: title, summary: summary, image: "", pdfUrl: pdfPath, content: [summary] });
     await savePostsList("Admin publish " + sec);
     status.className = "status-banner status-success"; status.textContent = "PDF Document published live!"; status.style.display = "block";
     document.getElementById("adminDirectPdfForm").reset(); selectedAdminDocPdfBase64 = null; renderAdminTables();
