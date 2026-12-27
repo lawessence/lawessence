@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law Essence Portal | Premium, Employee &amp; Admin</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=65" />
-  <link rel="stylesheet" href="portal.css?v=65" />
+  <link rel="stylesheet" href="style.css?v=68" />
+  <link rel="stylesheet" href="portal.css?v=68" />
 </head>
 <body>
   <nav class="navbar">
@@ -39,7 +39,7 @@
       <div id="premiumAuthWrap">
         <div class="sub-mode-row">
           <button type="button" class="sub-mode-btn active" id="btnShowPremLogin">Premium Login</button>
-          <button type="button" class="sub-mode-btn" id="btnShowPremBuy">Get Free Gold Access (&#8377;0)</button>
+          <button type="button" class="sub-mode-btn" id="btnShowPremBuy">Buy Subscription</button>
         </div>
 
         <form id="premiumLoginForm">
@@ -59,19 +59,19 @@
         </form>
 
         <form id="premiumBuyForm" style="display:none;">
-          <h2>&#9733; Activate 1-Month Gold Membership</h2>
-          <p>Instant activation &bull; <strong>&#8377;0 (Free Launch Offer for 1 Month)</strong> &bull; Exclusive Notes, Research &amp; On-Demand Drafting.</p>
+          <h2>&#9733; Buy Gold Subscription</h2>
+          <p>Instant activation &bull; <strong>Subscription Amount: &#8377;0 (1 Month Validity)</strong> &bull; Exclusive Notes, Research &amp; On-Demand Drafting.</p>
           <div class="field-group"><label for="subFullName">Complete Name *</label><input type="text" id="subFullName" placeholder="e.g. Rohit Sharma" required /></div>
           <div class="field-group"><label for="subEmail">Email Address *</label><input type="email" id="subEmail" placeholder="Enter email" required /></div>
           <div class="field-group"><label for="subPhone">WhatsApp Phone Number *</label><input type="tel" id="subPhone" placeholder="e.g. 9876543210" required /></div>
           <div class="field-group"><label for="subAge">Age *</label><input type="number" id="subAge" min="15" max="100" placeholder="e.g. 22" required /></div>
           <div style="background:#fffdf5;border:1.5px solid #d4af37;padding:12px;border-radius:5px;margin-bottom:14px;font-size:0.88rem;">
-            <strong>Subscription Fee: &#8377;0 (Free Introductory Access • 1 Month)</strong><br/>
+            <strong>Subscription Fee: &#8377;0 / 1 Month</strong><br/>
             <label style="display:inline-flex;align-items:center;gap:8px;margin-top:6px;cursor:pointer;">
-              <input type="checkbox" id="subFeeConfirm" required /> I accept the 1-Month Free Law Essence Gold Membership terms.
+              <input type="checkbox" id="subFeeConfirm" required /> I confirm my 1-Month Law Essence Gold Subscription (&#8377;0).
             </label>
           </div>
-          <button type="submit" class="btn-gold" id="subPayBtn" style="width:100%;">Activate Free 1-Month Gold ID &rarr;</button>
+          <button type="submit" class="btn-gold" id="subPayBtn" style="width:100%;">Buy Subscription &amp; Generate ID &rarr;</button>
         </form>
 
         <div class="cred-reveal-box" id="newSubCredBox"></div>
@@ -169,7 +169,7 @@
 
           <div class="workspace-card admin-panel" id="tabPremiumAdmin" style="display:none;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-              <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:0;">2A. Live Premium Subscribers (&#8377;0 Free Launch)</h2>
+              <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:0;">2A. Live Premium Subscribers</h2>
               <button type="button" class="btn-secondary" id="refreshPremNowBtn">Refresh Live</button>
             </div>
             <table class="data-table"><thead><tr><th>Subscriber</th><th>Username &amp; Password</th><th>Contact</th><th>Valid Until</th><th>WhatsApp</th></tr></thead><tbody id="premiumUsersTableBody"></tbody></table>
@@ -196,8 +196,9 @@
           <div class="workspace-card admin-panel" id="tabPdfs" style="display:none;">
             <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">4. Admin Direct Upload — Bare Act / Notes / Research (PDF)</h2>
             <form id="adminDirectPdfForm">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
                 <div class="field-group"><label for="adminDocSection">Target Section</label><select id="adminDocSection" required><option value="bareact">Bare Acts &amp; Legislation</option><option value="notes">Legal Notes &amp; Study Material</option><option value="research">Research &amp; Legal Analysis</option></select></div>
+                <div class="field-group"><label for="adminDocAccessTier">Material Access Tag *</label><select id="adminDocAccessTier" required><option value="free">Free Material (Public)</option><option value="premium">&#9733; Premium Gold Material</option></select></div>
                 <div class="field-group"><label for="adminDocCategory">Act Year / Subject Tag</label><input type="text" id="adminDocCategory" required /></div>
               </div>
               <div class="field-group"><label for="adminDocTitle">Document / Bare Act Title</label><input type="text" id="adminDocTitle" required /></div>
@@ -211,7 +212,7 @@
           <div class="workspace-card admin-panel" id="tabModeration" style="display:none;">
             <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">5. Live Posts &amp; PDFs Moderation</h2>
             <div id="takedownStatus" class="status-banner"></div>
-            <table class="data-table"><thead><tr><th>Section &amp; Date</th><th>Title</th><th>Author</th><th>Action</th></tr></thead><tbody id="postsModerationBody"></tbody></table>
+            <table class="data-table"><thead><tr><th>Section &amp; Tier</th><th>Title</th><th>Author</th><th>Action</th></tr></thead><tbody id="postsModerationBody"></tbody></table>
           </div>
 
           <div class="workspace-card admin-panel" id="tabConcerns" style="display:none;">
@@ -233,8 +234,8 @@
       <div class="portal-grid">
         <button type="button" class="portal-option" data-mode="idcard" id="optIdCard"><h3>1. Employee ID Card</h3><p>View your official Law Essence Employee Identification Card.</p></button>
         <button type="button" class="portal-option" data-mode="news" id="optNews"><h3>2. Upload Legal News</h3><p>Publish legal news updates (with adjustable top banner).</p></button>
-        <button type="button" class="portal-option" data-mode="notes" id="optNotes"><h3>3. Upload Study Notes (PDF)</h3><p>Attach and publish downloadable PDF study notes.</p></button>
-        <button type="button" class="portal-option" data-mode="research" id="optResearch"><h3>4. Upload Research Paper (PDF)</h3><p>Attach and publish downloadable research papers.</p></button>
+        <button type="button" class="portal-option" data-mode="notes" id="optNotes"><h3>3. Upload Study Notes (PDF)</h3><p>Attach and publish Free or Premium PDF study notes.</p></button>
+        <button type="button" class="portal-option" data-mode="research" id="optResearch"><h3>4. Upload Research Paper (PDF)</h3><p>Attach and publish Free or Premium research papers.</p></button>
         <button type="button" class="portal-option" data-mode="bareact" id="optBareAct"><h3>5. Upload Bare Act (PDF)</h3><p>Attach and publish verified Bare Act PDFs.</p></button>
       </div>
       <div id="idCardWorkspace" class="workspace-card" style="display:none;">
@@ -270,6 +271,13 @@
             <div class="field-group"><label for="categoryInput" id="categoryFieldLabel">Subject / Court Tag</label><input type="text" id="categoryInput" required /></div>
             <div class="field-group"><label for="postDateInput">Publication Date (Change for Past News)</label><input type="date" id="postDateInput" required /></div>
           </div>
+          <div class="field-group" id="empAccessTierGroup" style="display:none;background:#fffdf5;border:1.5px solid #d4af37;padding:12px;border-radius:5px;">
+            <label for="empAccessTierSelect" style="color:#111;">Material Access Tag (Free vs. Premium Gold) *</label>
+            <select id="empAccessTierSelect">
+              <option value="free">Free Material (Accessible to All Visitors)</option>
+              <option value="premium">&#9733; Premium Gold Material (Locked with Gold Star for Non-Subscribers)</option>
+            </select>
+          </div>
           <div class="field-group"><label for="postTitleInput">Heading / Document Title</label><input type="text" id="postTitleInput" required /></div>
           <div class="field-group"><label for="postSummaryInput" id="summaryFieldLabel">Short Summary / Abstract</label><textarea id="postSummaryInput" rows="3" required></textarea></div>
           <div class="field-group" id="newsTextBodyGroup"><label for="postBodyInput">Full Legal News Article (Minimum 500 Words Recommended)</label><textarea id="postBodyInput" rows="14"></textarea></div>
@@ -283,14 +291,15 @@
 
   <footer><p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p></footer>
 
-  <script src="footer.js?v=65"></script>
-  <script src="branches-data.js?v=65"></script>
-  <script src="premium-data.js?v=65"></script>
-  <script src="inquiries-data.js?v=65"></script>
-  <script src="notices-data.js?v=65"></script>
-  <script src="members-data.js?v=65"></script>
-  <script src="news-data.js?v=65"></script>
-  <script src="portal-auth.js?v=65"></script>
-  <script src="portal-admin.js?v=65"></script>
+  <script src="footer.js?v=68"></script>
+  <script src="branches-data.js?v=68"></script>
+  <script src="premium-data.js?v=68"></script>
+  <script src="inquiries-data.js?v=68"></script>
+  <script src="notices-data.js?v=68"></script>
+  <script src="members-data.js?v=68"></script>
+  <script src="news-data.js?v=68"></script>
+  <script src="portal-auth.js?v=68"></script>
+  <script src="portal-admin.js?v=68"></script>
+  <script src="premium-guard.js?v=68"></script>
 </body>
 </html>
