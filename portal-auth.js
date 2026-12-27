@@ -91,19 +91,19 @@ document.getElementById("premiumBuyForm").addEventListener("submit", async funct
     var generatedPass = cleanName;
     var now = new Date(), exp = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
 
-    var newSub = { username: generatedUser, password: generatedPass, name: name, email: email, phone: phone, age: age, feePaid: "Rs. 0 (Free Offer)", joinedDate: formatDisplayDate(now), expiryIso: formatIsoDate(exp), expiryDate: formatDisplayDate(exp) };
+    var newSub = { username: generatedUser, password: generatedPass, name: name, email: email, phone: phone, age: age, feePaid: "Rs. 0", joinedDate: formatDisplayDate(now), expiryIso: formatIsoDate(exp), expiryDate: formatDisplayDate(exp) };
     premiumUsersList.unshift(newSub);
-    await savePremiumData("New Free Gold Member: " + generatedUser);
+    await savePremiumData("New Gold Subscriber: " + generatedUser);
     localStorage.setItem("le_premium_user", JSON.stringify(newSub));
 
     credBox.style.display = "block";
-    credBox.innerHTML = "<strong style='color:#d4af37;font-size:1.05rem;'>&#9733; GOLD MEMBERSHIP ACTIVATED (1 MONTH • &#8377;0 FREE)</strong>" +
+    credBox.innerHTML = "<strong style='color:#d4af37;font-size:1.05rem;'>&#9733; GOLD SUBSCRIPTION ACTIVATED (1 MONTH • &#8377;0)</strong>" +
       "<p style='color:#e5e7eb;margin:8px 0;'>Save your auto-generated login credentials:</p>" +
       "<div style='background:#181818;padding:10px;border-radius:4px;margin-bottom:12px;'><div><strong>Username:</strong> <span style='color:#d4af37;'>" + generatedUser + "</span></div><div><strong>Password:</strong> <span style='color:#4ade80;'>" + generatedPass + "</span></div><div><strong>Valid Until:</strong> " + newSub.expiryDate + "</div></div>" +
       "<a href='premium.html' class='btn-gold' style='display:inline-block;text-align:center;width:100%;'>Open Premium Member Hub &rarr;</a>";
     document.getElementById("premiumBuyForm").reset();
   } catch (err) { loginError.textContent = err.message; loginError.style.display = "block"; }
-  finally { btn.disabled = false; btn.textContent = "Activate Free 1-Month Gold ID →"; }
+  finally { btn.disabled = false; btn.textContent = "Buy Subscription & Generate ID →"; }
 });
 
 document.getElementById("premiumLoginForm").addEventListener("submit", function(e) {
@@ -180,11 +180,14 @@ document.querySelectorAll(".portal-option").forEach(function(btn) {
   btn.addEventListener("click", function() {
     document.querySelectorAll(".portal-option").forEach(function(b) { b.classList.remove("selected"); });
     btn.classList.add("selected"); currentMode = btn.dataset.mode;
-    var idCardWs = document.getElementById("idCardWorkspace"), pubWs = document.getElementById("publisherWorkspace"), bannerGroup = document.getElementById("bannerFieldGroup"), bannerInput = document.getElementById("bannerImageInput"), pdfGroup = document.getElementById("pdfAttachmentGroup"), pdfInput = document.getElementById("documentPdfInput"), textBodyGroup = document.getElementById("newsTextBodyGroup"), textBodyInput = document.getElementById("postBodyInput");
+    var idCardWs = document.getElementById("idCardWorkspace"), pubWs = document.getElementById("publisherWorkspace"), bannerGroup = document.getElementById("bannerFieldGroup"), bannerInput = document.getElementById("bannerImageInput"), pdfGroup = document.getElementById("pdfAttachmentGroup"), pdfInput = document.getElementById("documentPdfInput"), textBodyGroup = document.getElementById("newsTextBodyGroup"), textBodyInput = document.getElementById("postBodyInput"), tierGroup = document.getElementById("empAccessTierGroup");
     if (currentMode === "idcard") { idCardWs.style.display = "block"; pubWs.style.display = "none"; return; }
     idCardWs.style.display = "none"; pubWs.style.display = "block"; document.getElementById("publishStatus").style.display = "none";
     loadedBannerImg = null; croppedBannerBase64 = null; selectedPdfBase64 = null; document.getElementById("cropControlsBar").style.display = "none";
     postDateInput.value = formatIsoDate(new Date()); document.getElementById("previewPostDate").textContent = formatDisplayDate(parseSelectedDate());
+    tierGroup.style.display = (currentMode === "notes" || currentMode === "research") ? "block" : "none";
+    document.getElementById("empAccessTierSelect").value = "free";
+
     if (currentMode === "news") {
       document.getElementById("publisherHeading").textContent = "Upload Legal News & Judgments"; bannerGroup.style.display = "block"; bannerInput.required = true; pdfGroup.style.display = "none"; pdfInput.required = false; textBodyGroup.style.display = "block"; textBodyInput.required = true;
       document.getElementById("categoryInput").value = "Supreme Court"; textBodyInput.value = DEFAULT_NEWS_BODY;
@@ -208,10 +211,27 @@ document.getElementById("publishContentForm").addEventListener("submit", async f
     if (currentMode !== "news" && selectedPdfBase64) { var folder = currentMode === "bareact" ? "bare-acts-pdfs/" : (currentMode === "notes" ? "notes-pdfs/" : "papers/"); pdfPath = folder + slug + ".pdf"; await publishToSite(pdfPath, selectedPdfBase64, "Upload PDF"); }
     var summaryText = document.getElementById("postSummaryInput").value.trim();
     var paragraphs = currentMode === "news" ? document.getElementById("postBodyInput").value.split(/\n\s*\n/).map(function(p) { return p.trim(); }).filter(Boolean) : [summaryText];
-    postsList.unshift({ id: slug, section: currentMode, postedDate: formatIsoDate(chosenDate), year: String(chosenDate.getFullYear()), category: document.getElementById("categoryInput").value.trim(), date: formatDisplayDate(chosenDate), author: member.name + " (" + member.role + ")", title: rawTitle, summary: summaryText, image: bannerPath, pdfUrl: pdfPath, content: paragraphs });
+    var isPrem = (currentMode === "notes" || currentMode === "research") && document.getElementById("empAccessTierSelect").value === "premium";
+    postsList.unshift({ id: slug, section: currentMode, isPremium: isPrem, postedDate: formatIsoDate(chosenDate), year: String(chosenDate.getFullYear()), category: document.getElementById("categoryInput").value.trim(), date: formatDisplayDate(chosenDate), author: member.name + " (" + member.role + ")", title: rawTitle, summary: summaryText, image: bannerPath, pdfUrl: pdfPath, content: paragraphs });
     await savePostsList("Publish " + currentMode);
     statusBox.className = "status-banner status-success"; statusBox.textContent = 'Published live! "' + rawTitle + '" is now live.'; statusBox.style.display = "block";
     document.getElementById("publishContentForm").reset(); loadedBannerImg = null; croppedBannerBase64 = null; selectedPdfBase64 = null; document.getElementById("cropControlsBar").style.display = "none";
   } catch (err) { statusBox.className = "status-banner status-error"; statusBox.textContent = err.message; statusBox.style.display = "block"; }
   finally { submitBtn.disabled = false; submitBtn.textContent = "Publish Live to Website →"; }
 });
+
+(function checkPremiumSession() {
+  var premUser = JSON.parse(localStorage.getItem("le_premium_user") || "null");
+  if (premUser && premUser.username) {
+    var wrap = document.getElementById("premiumAuthWrap");
+    if (wrap) {
+      wrap.innerHTML =
+        '<div style="background:#0d0d0d;color:#fff;border:2px solid #d4af37;border-radius:6px;padding:20px;text-align:center;">' +
+          '<div style="color:#d4af37;font-weight:800;font-size:1.05rem;">&#9733; LOGGED IN AS GOLD MEMBER</div>' +
+          '<p style="color:#e5e7eb;margin:8px 0 14px;">' + premUser.name + ' (<strong>' + premUser.username + '</strong>)</p>' +
+          '<a href="premium.html" class="btn-gold" style="display:block;width:100%;margin-bottom:10px;">Go to Premium Hub &rarr;</a>' +
+          '<button type="button" class="btn-secondary" style="width:100%;" onclick="localStorage.removeItem(\'le_premium_user\');location.reload();">Log Out of Premium</button>' +
+        '</div>';
+    }
+  }
+})();
