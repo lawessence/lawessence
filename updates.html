@@ -3,15 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Official Notices &amp; Updates | Law Essence</title>
+  <title>Official Notices | Law Essence</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=34" />
+  <link rel="stylesheet" href="style.css?v=86" />
+  <style>
+    .all-notices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 22px;
+    }
+    .notice-box-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #7a1c1c;
+      border-radius: 6px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .notice-box-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: #fdf2f2;
+      color: #7a1c1c;
+      border: 1px solid #f5c2c2;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .notice-box-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #111827;
+      margin: 2px 0;
+      word-break: break-word;
+    }
+    .notice-box-date {
+      font-size: 0.88rem;
+      color: #4b5563;
+      margin: 0;
+    }
+    .notice-box-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #7a1c1c;
+      text-decoration: none;
+      margin-top: 4px;
+      display: inline-block;
+    }
+    .notice-box-link:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+      .all-notices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
-      <span class="brand-nav-logo"><img src="logo.png?v=3" alt="" /></span>
+      <span class="brand-nav-logo"><img src="logo.png?v=3" width="38" height="38" alt="" /></span>
       <span>LAW ESSENCE</span>
     </a>
     <div class="nav-right">
@@ -21,59 +81,46 @@
         <li><a href="notes.html">Notes</a></li>
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html">Research</a></li>
-        <li>
-          <a href="portal.html">
-            <span class="pfp-circle">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-              </svg>
-            </span>
-            <span>Login</span>
-          </a>
-        </li>
+        <li><a href="portal.html"><span class="pfp-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></span><span>Login</span></a></li>
       </ul>
-      <div class="nav-search">
-        <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
-        <button type="button" aria-label="Search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-          </svg>
-        </button>
-        <div id="searchResultsBox" class="search-results-box"></div>
-      </div>
     </div>
   </nav>
 
-  <main class="container">
-    <h1 class="section-title" style="text-decoration:underline;text-decoration-color:#7a1c1c;text-underline-offset:6px;">
-      NOTICES FROM THE OFFICE OF LAW ESSENCE
-    </h1>
-    <div class="two-col-cards" id="allNoticesContainer"></div>
+  <main class="container" style="padding-top:36px;padding-bottom:60px;">
+    <h1 class="section-title">ALL OFFICIAL NOTICES — OFFICE OF LAW ESSENCE</h1>
+    <div class="all-notices-grid" id="allNoticesGrid"></div>
+    <div style="margin-top:28px;">
+      <a href="index.html" style="font-weight:700;color:#7a1c1c;text-decoration:underline;">&larr; Back to Home</a>
+    </div>
   </main>
 
-  <footer id="siteFooter"></footer>
+  <footer><p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p></footer>
 
-  <script src="footer.js?v=34"></script>
-  <script src="notices-data.js?v=34"></script>
-  <script src="news-data.js?v=34"></script>
-  <script src="search.js?v=34"></script>
+  <script src="footer.js?v=86"></script>
+  <script src="notices-data.js?v=86"></script>
   <script>
-    var noticesContainer = document.getElementById("allNoticesContainer");
-    if (noticesContainer && typeof OFFICIAL_NOTICES !== "undefined") {
-      noticesContainer.innerHTML = OFFICIAL_NOTICES.map(function(n) {
+    (function renderAllNotices() {
+      var grid = document.getElementById("allNoticesGrid");
+      if (!grid) return;
+      var list = typeof OFFICIAL_NOTICES !== "undefined" ? OFFICIAL_NOTICES : [];
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="notice-box-card"><p class="notice-box-date">No official notices published yet.</p></div>';
+        return;
+      }
+      grid.innerHTML = list.map(function(n) {
         var href = n.pdfUrl || n.link || "#";
-        var target = n.pdfUrl ? ' target="_blank" rel="noopener"' : "";
-        var cta = n.pdfUrl ? "View Official Notice PDF &rarr;" : "Official Notice";
-        return '<a href="' + href + '"' + target + ' class="action-card">' +
+        var target = n.pdfUrl ? ' target="_blank" rel="noopener"' : '';
+        var linkText = n.pdfUrl ? "View Notice PDF &rarr;" : "Read Notice &rarr;";
+        return '<article class="notice-box-card">' +
           '<div>' +
-            '<span class="action-card-badge">' + n.badge + '</span>' +
-            '<h3>' + n.title + '</h3>' +
-            '<p>' + n.summary + '</p>' +
+            '<span class="notice-box-tag">' + (n.badge || "OFFICIAL NOTICE") + '</span>' +
+            '<h3 class="notice-box-title">' + (n.title || "Official Notice") + '</h3>' +
+            '<p class="notice-box-date">Dated: ' + (n.date || "") + '</p>' +
           '</div>' +
-          '<span class="action-card-link">' + cta + '</span>' +
-        '</a>';
+          '<a href="' + href + '" class="notice-box-link"' + target + '>' + linkText + '</a>' +
+        '</article>';
       }).join("");
-    }
+    })();
   </script>
 </body>
 </html>
