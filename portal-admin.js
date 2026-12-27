@@ -68,6 +68,64 @@ document.getElementById("registerMemberForm").addEventListener("submit", async f
   finally { btn.disabled = false; btn.textContent = "Register Employee & Generate Credentials →"; }
 });
 
+(function initAdminIdSignPad() {
+  var canvas = document.getElementById("adminIdSigCanvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = "round";
+  var drawing = false, hasSig = false, uploadedData = null;
+
+  function pos(e) {
+    var r = canvas.getBoundingClientRect();
+    var cx = e.touches ? e.touches[0].clientX : e.clientX;
+    var cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) };
+  }
+  canvas.addEventListener("mousedown", function(e) { drawing = true; hasSig = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+  canvas.addEventListener("mousemove", function(e) { if (!drawing) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+  window.addEventListener("mouseup", function() { drawing = false; });
+  canvas.addEventListener("touchstart", function(e) { drawing = true; hasSig = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+  canvas.addEventListener("touchmove", function(e) { if (!drawing) return; e.preventDefault(); var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+  canvas.addEventListener("touchend", function() { drawing = false; });
+
+  document.getElementById("clearAdminIdSigBtn").addEventListener("click", function() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasSig = false; uploadedData = null;
+    document.getElementById("uploadAdminIdSigInput").value = "";
+  });
+
+  document.getElementById("uploadAdminIdSigInput").addEventListener("change", function(e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(ev) {
+      uploadedData = ev.target.result; hasSig = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      var im = new Image(); im.onload = function() { ctx.drawImage(im, 40, 10, 220, 90); }; im.src = uploadedData;
+    };
+    r.readAsDataURL(f);
+  });
+
+  document.getElementById("saveAdminIdSigBtn").addEventListener("click", async function() {
+    var status = document.getElementById("idSigSavedStatus"), btn = this;
+    var dataUrl = uploadedData || (hasSig ? canvas.toDataURL("image/png") : null);
+    if (!dataUrl) { status.className = "status-banner status-error"; status.textContent = "Please draw or upload your signature first."; status.style.display = "block"; return; }
+    btn.disabled = true; btn.textContent = "Saving...";
+    try {
+      localStorage.setItem("le_auth_id_sign", dataUrl);
+      await publishToSite("id-photos/authorized-sign.png", dataUrl.split(",")[1], "Update authorized ID signature");
+      status.className = "status-banner status-success";
+      status.textContent = "Authorized signature saved! All Employee ID Cards now display your signature.";
+      status.style.display = "block";
+    } catch (err) {
+      status.className = "status-banner status-error"; status.textContent = err.message; status.style.display = "block";
+    } finally {
+      btn.disabled = false; btn.textContent = "Save ID Sign";
+    }
+  });
+})();
+
 function updateBadges() {
   var cCount = inquiriesList.filter(function(i) { return i.unread; }).length, cBadge = document.getElementById("concernRedBadge");
   cBadge.textContent = cCount; cBadge.style.display = cCount > 0 ? "inline-block" : "none";
