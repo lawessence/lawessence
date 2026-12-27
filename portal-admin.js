@@ -35,6 +35,96 @@ function trimHighResSignatureCanvas(srcCanvas) {
   return out.toDataURL("image/png");
 }
 
+function buildZeroDepA4PdfBase64(jpegDataUrls) {
+  var pagesData = jpegDataUrls.map(function(dataUrl) {
+    var b64 = dataUrl.split(",")[1];
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  });
+
+  var chunks = [];
+  var offsets = [0];
+  var currentPos = 0;
+
+  function pushStr(s) {
+    var arr = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) arr[i] = s.charCodeAt(i) & 0xff;
+    chunks.push(arr);
+    currentPos += arr.length;
+  }
+  function pushBytes(u8) {
+    chunks.push(u8);
+    currentPos += u8.length;
+  }
+  function startObj(id) {
+    offsets[id] = currentPos;
+    pushStr(id + " 0 obj\n");
+  }
+  function endObj() {
+    pushStr("\nendobj\n");
+  }
+
+  pushStr("%PDF-1.4\n");
+  startObj(1);
+  pushStr("<< /Type /Catalog /Pages 2 0 R >>");
+  endObj();
+
+  var kids = [];
+  for (var p = 0; p < pagesData.length; p++) {
+    kids.push((3 + p * 3) + " 0 R");
+  }
+  startObj(2);
+  pushStr("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pagesData.length + " >>");
+  endObj();
+
+  for (var p = 0; p < pagesData.length; p++) {
+    var pageObjId = 3 + p * 3;
+    var contentObjId = 4 + p * 3;
+    var imgObjId = 5 + p * 3;
+    var imgBytes = pagesData[p];
+    var streamContent = "q\n595.28 0 0 841.89 0 0 cm\n/Im" + p + " Do\nQ\n";
+
+    startObj(pageObjId);
+    pushStr("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im" + p + " " + imgObjId + " 0 R >> >> /Contents " + contentObjId + " 0 R >>");
+    endObj();
+
+    startObj(contentObjId);
+    pushStr("<< /Length " + streamContent.length + " >>\nstream\n" + streamContent + "endstream");
+    endObj();
+
+    startObj(imgObjId);
+    pushStr("<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + imgBytes.length + " >>\nstream\n");
+    pushBytes(imgBytes);
+    pushStr("\nendstream");
+    endObj();
+  }
+
+  var xrefPos = currentPos;
+  var totalObjs = 3 + pagesData.length * 3;
+  pushStr("xref\n0 " + totalObjs + "\n");
+  pushStr("0000000000 65535 f \n");
+  for (var id = 1; id < totalObjs; id++) {
+    var offStr = String(offsets[id]).padStart(10, "0");
+    pushStr(offStr + " 00000 n \n");
+  }
+  pushStr("trailer\n<< /Size " + totalObjs + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
+
+  var totalLen = 0;
+  chunks.forEach(function(c) { totalLen += c.length; });
+  var fullPdf = new Uint8Array(totalLen);
+  var offset = 0;
+  chunks.forEach(function(c) { fullPdf.set(c, offset); offset += c.length; });
+
+  var binOut = "";
+  var step = 0x8000;
+  for (var i = 0; i < fullPdf.length; i += step) {
+    binOut += String.fromCharCode.apply(null, fullPdf.subarray(i, i + step));
+  }
+  return btoa(binOut);
+}
+
 function populateBranchDropdowns(filterText) {
   var sel = document.getElementById("newMemBranchSelect"), filterSel = document.getElementById("filterEmpBranchSelect");
   if (!sel) return;
@@ -98,7 +188,6 @@ document.getElementById("registerMemberForm").addEventListener("submit", async f
   finally { btn.disabled = false; btn.textContent = "Register Employee & Generate Credentials →"; }
 });
 
-// High-DPI Authorized Signatory Stamp Pad for Employee ID Cards
 (function initAdminIdSignPad() {
   var canvas = document.getElementById("adminIdSigCanvas");
   if (!canvas) return;
@@ -239,8 +328,14 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
   var lhDateEl = document.getElementById("lhDateVal");
   lhDateEl.value = formatIsoDate(new Date());
 
-  var wmSvg = "<svg xmlns='http://w3.org' width='135' height='18'><text x='4' y='13' fill='#ffffff' font-family='Arial, sans-serif' font-weight='bold' font-size='11' letter-spacing='1'>LAW ESSENCE</text></svg>";
-  var wmDataUrl = "url(\"data:image/svg+xml;utf8," + encodeURIComponent(wmSvg) + "\")";
+  // Generate crisp visible dark-gray repeating watermark PNG data URL
+  var wmCanvas = document.createElement("canvas");
+  wmCanvas.width = 160; wmCanvas.height = 24;
+  var wmCtx = wmCanvas.getContext("2d");
+  wmCtx.fillStyle = "#2b2b2b";
+  wmCtx.font = "bold 12px Arial, sans-serif";
+  wmCtx.fillText("LAW ESSENCE", 6, 16);
+  var wmTileUrl = wmCanvas.toDataURL("image/png");
 
   var sigCanvas = document.getElementById("sigPadCanvas");
   var sigCtx = sigCanvas.getContext("2d");
@@ -358,8 +453,7 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
         '</div>'
       ) : '';
 
-      return '<div class="a4-black-sheet">' +
-        '<div class="a4-watermark-layer" style=\'background-image:' + wmDataUrl + ';\'></div>' +
+      return '<div class="a4-black-sheet" style="background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:115px 17px;">' +
         '<div class="a4-content-layer">' + headerHtml + '<div class="a4-body-text">' + (ta.value || "Type notice content...") + '</div>' + signHtml + '</div>' +
       '</div>';
     }).join("");
@@ -378,16 +472,18 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
     c.width = w; c.height = h;
     var ctx = c.getContext("2d");
 
+    // 1. Pure Black Full-Bleed Sheet
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, w, h);
 
+    // 2. Clearly Visible Full-Bleed Dark Gray Watermark Across Every Edge & Border
     ctx.save();
-    ctx.fillStyle = "#191919";
+    ctx.fillStyle = "#262626";
     ctx.font = "bold 20px Arial, sans-serif";
-    var wmText = "LAW ESSENCE   ";
-    var stepX = 185, stepY = 30;
-    for (var y = 18; y < h + 20; y += stepY) {
-      for (var x = -20; x < w + 60; x += stepX) {
+    var wmText = "LAW ESSENCE";
+    var stepX = 172, stepY = 28;
+    for (var y = 20; y < h + 28; y += stepY) {
+      for (var x = 8; x < w + 40; x += stepX) {
         ctx.fillText(wmText, x, y);
       }
     }
@@ -501,31 +597,16 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
       ctx.textAlign = "left";
     }
 
-    return c.toDataURL("image/jpeg", 0.92);
-  }
-
-  async function ensureJsPdfLoaded() {
-    if (window.jspdf && window.jspdf.jsPDF) return window.jspdf.jsPDF;
-    await new Promise(function(resolve, reject) {
-      var s = document.createElement("script");
-      s.src = "https://jsdelivr.net";
-      s.onload = resolve;
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
-    return window.jspdf && window.jspdf.jsPDF;
+    return c.toDataURL("image/jpeg", 0.90);
   }
 
   document.getElementById("letterheadPdfForm").addEventListener("submit", async function(e) {
     e.preventDefault();
     var btn = document.getElementById("publishLhPdfBtn"), status = document.getElementById("lhStatusBanner");
-    btn.disabled = true; btn.textContent = "Generating Black A4 PDF & Publishing...";
+    btn.disabled = true; btn.textContent = "Building Black A4 PDF & Uploading...";
     status.style.display = "none";
 
     try {
-      var JsPDFCtor = await ensureJsPdfLoaded();
-      if (!JsPDFCtor) throw new Error("Could not load PDF generator. Check your internet connection.");
-
       var letterNo = document.getElementById("lhLetterNo").value.trim();
       var dParts = (lhDateEl.value || formatIsoDate(new Date())).split("-");
       var dispDate = formatDisplayDate(new Date(Number(dParts[0]), Number(dParts[1]) - 1, Number(dParts[2])));
@@ -548,11 +629,8 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
         im.src = sigUrl;
       }) : null;
 
-      var pdf = new JsPDFCtor({ orientation: "portrait", unit: "mm", format: "a4" });
-
-      textareas.forEach(function(ta, idx) {
-        if (idx > 0) pdf.addPage("a4", "portrait");
-        var pageJpg = drawWatermarkedA4Canvas(
+      var pageJpegs = textareas.map(function(ta, idx) {
+        return drawWatermarkedA4Canvas(
           ta.value,
           idx === 0,
           idx === textareas.length - 1,
@@ -560,11 +638,9 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
           logoImg,
           sigImg
         );
-        pdf.addImage(pageJpg, "JPEG", 0, 0, 210, 297);
       });
 
-      var pdfDataUri = pdf.output("datauristring");
-      var pdfBase64 = pdfDataUri.split(",")[1];
+      var pdfBase64 = buildZeroDepA4PdfBase64(pageJpegs);
       var slug = subj.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
       var pdfPath = "notices/" + slug + ".pdf";
 
@@ -683,3 +759,4 @@ document.getElementById("adminDirectPdfForm").addEventListener("submit", async f
   var savedMem = JSON.parse(localStorage.getItem("le_member_user") || "null");
   if (savedMem && savedMem.active) openMemberPanel(savedMem);
 })();
+
