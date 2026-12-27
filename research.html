@@ -5,25 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research &amp; Legal Analysis | Law Essence</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=46" />
+  <link rel="stylesheet" href="style.css?v=69" />
   <style>
-    .doc-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-    .btn-view-doc {
-      display: inline-block; background: #7a1c1c; color: #fff;
-      padding: 7px 14px; border-radius: 4px; font-size: 0.84rem;
-      font-weight: 600; text-decoration: none;
-    }
-    .btn-view-doc:hover { background: #561212; }
     .btn-download-doc {
-      display: inline-block; background: #1f1f1f; color: #fff;
-      padding: 7px 14px; border-radius: 4px; font-size: 0.84rem;
+      display: inline-block; margin-top: 12px; background: #7a1c1c;
+      color: #fff; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem;
       font-weight: 600; text-decoration: none;
     }
     .btn-download-doc:hover { background: #000; }
   </style>
 </head>
 <body>
-
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
       <span class="brand-nav-logo"><img src="logo.png?v=3" width="38" height="38" alt="" /></span>
@@ -36,24 +28,11 @@
         <li><a href="notes.html">Notes</a></li>
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html" class="active">Research</a></li>
-        <li>
-          <a href="portal.html">
-            <span class="pfp-circle">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-              </svg>
-            </span>
-            <span>Login</span>
-          </a>
-        </li>
+        <li><a href="portal.html"><span class="pfp-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></span><span>Login</span></a></li>
       </ul>
       <div class="nav-search">
         <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
-        <button type="button" aria-label="Search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-          </svg>
-        </button>
+        <button type="button" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
         <div id="searchResultsBox" class="search-results-box"></div>
       </div>
     </div>
@@ -63,46 +42,35 @@
     <h1 class="section-title" style="text-decoration:underline;text-decoration-color:#7a1c1c;text-underline-offset:6px;">
       RESEARCH &amp; LEGAL ANALYSIS
     </h1>
-
-    <div class="two-col-cards" id="portalResearchGrid"></div>
-    <p id="noResearchMsg" style="text-align:center;color:#555;padding:30px 0;display:none;">
-      Official Law Essence research papers and legal briefs will appear here shortly.
-    </p>
+    <div id="researchGrid" class="news-grid"></div>
   </main>
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=46"></script>
-  <script src="news-data.js?v=46"></script>
-  <script src="search.js?v=46"></script>
+  <script src="footer.js?v=69"></script>
+  <script src="news-data.js?v=69"></script>
+  <script src="search.js?v=69"></script>
   <script>
-    var researchGrid = document.getElementById("portalResearchGrid");
-    var noResearchMsg = document.getElementById("noResearchMsg");
-    if (researchGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
-      var researchItems = ALL_LEGAL_NEWS.filter(function(item) { return item.section === "research"; });
-      if (researchItems.length === 0) {
-        noResearchMsg.style.display = "block";
-      } else {
-        researchGrid.innerHTML = researchItems.map(function(item) {
-          var viewHref = item.pdfUrl ? item.pdfUrl : ("article.html?id=" + item.id);
-          var targetAttr = item.pdfUrl ? ' target="_blank" rel="noopener"' : "";
-          var dlBtn = item.pdfUrl
-            ? '<a href="' + item.pdfUrl + '" download class="btn-download-doc">Download Paper PDF &darr;</a>'
-            : "";
-          return '<div class="action-card">' +
-            '<div>' +
-              '<span class="action-card-badge">' + item.category + ' &bull; ' + item.date + '</span>' +
-              '<h3>' + item.title + '</h3>' +
-              '<p>' + item.summary + '</p>' +
-            '</div>' +
-            '<div class="doc-actions">' +
-              '<a href="' + viewHref + '"' + targetAttr + ' class="btn-view-doc">View Paper PDF &rarr;</a>' +
-              dlBtn +
-            '</div>' +
-          '</div>';
-        }).join("");
+    (function() {
+      var grid = document.getElementById("researchGrid");
+      if (!grid || typeof ALL_LEGAL_NEWS === "undefined") return;
+      var items = ALL_LEGAL_NEWS.filter(function(x) { return x.section === "research"; });
+      if (items.length === 0) {
+        grid.innerHTML = '<div class="news-card" style="grid-column:1/-1;"><p style="color:#4b5563;">Research papers and legal analyses uploaded via the Law Essence portal appear here.</p></div>';
+        return;
       }
-    }
+      grid.innerHTML = items.map(function(item) {
+        var href = item.pdfUrl ? item.pdfUrl : ("article.html?id=" + item.id);
+        return '<article class="news-card">' +
+          '<span class="news-category">' + (item.category || "Research Paper") + '</span>' +
+          '<h3><a href="' + href + '" target="_blank">' + item.title + '</a></h3>' +
+          '<p>' + item.summary + '</p>' +
+          '<div class="news-meta"><span>' + item.date + '</span><span>' + (item.author || "Team Law Essence") + '</span></div>' +
+          '<a href="' + href + '" target="_blank" class="btn-download-doc">' + (item.pdfUrl ? "Download Research PDF &rarr;" : "Read Research &rarr;") + '</a>' +
+        '</article>';
+      }).join("");
+    })();
   </script>
+  <script src="premium-guard.js?v=69"></script>
 </body>
 </html>
