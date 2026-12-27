@@ -21,16 +21,23 @@
     var resources = ALL_LEGAL_NEWS.filter(function(item) {
       return item.section === "notes" || item.section === "research";
     });
+    resources.sort(function(a, b) {
+      return (b.isPremium ? 1 : 0) - (a.isPremium ? 1 : 0);
+    });
+
     if (resources.length === 0) {
       vaultGrid.innerHTML = '<div class="prem-res-card"><strong>Premium Vault Ready</strong><p style="font-size:0.88rem;color:#555;margin-top:6px;">All uploaded Notes and Research PDFs appear here automatically for Gold Members.</p></div>';
     } else {
       vaultGrid.innerHTML = resources.map(function(r) {
         var href = r.pdfUrl ? r.pdfUrl : ("article.html?id=" + r.id);
+        var starBadge = r.isPremium
+          ? '<span style="background:#111;color:#d4af37;padding:2px 7px;border-radius:3px;font-size:0.72rem;font-weight:800;margin-left:6px;">&#9733; GOLD EXCLUSIVE</span>'
+          : '';
         return '<div class="prem-res-card">' +
-          '<span style="font-size:0.75rem;font-weight:800;color:#7a1c1c;text-transform:uppercase;">' + (r.section || "NOTES") + ' &bull; ' + r.date + '</span>' +
+          '<span style="font-size:0.75rem;font-weight:800;color:#7a1c1c;text-transform:uppercase;">' + (r.section || "NOTES") + ' &bull; ' + r.date + '</span>' + starBadge +
           '<h3 style="font-size:1.05rem;margin:6px 0;">' + r.title + '</h3>' +
           '<p style="font-size:0.86rem;color:#444;margin-bottom:12px;">' + r.summary + '</p>' +
-          '<a href="' + href + '" target="_blank" style="background:#111;color:#d4af37;padding:7px 14px;border-radius:4px;font-size:0.82rem;font-weight:700;display:inline-block;">Access Document &rarr;</a>' +
+          '<a href="' + href + '" target="_blank" style="background:#111;color:#d4af37;padding:7px 14px;border-radius:4px;font-size:0.82rem;font-weight:700;display:inline-block;">Open Unlocked PDF &rarr;</a>' +
         '</div>';
       }).join("");
     }
@@ -115,7 +122,7 @@
       receipt.style.display = "block";
       receipt.innerHTML =
         "<strong>REQUEST SUBMITTED SUCCESSFULLY! (Request ID: " + reqId + ")</strong>" +
-        "<p style='margin-top:8px;'><strong>REMINDER: THIS ON-DEMAND LEGAL RESOURCE / COURT DOCUMENT WILL TAKE AT LEAST 3 DAYS AND MAXIMUM 10 DAYS TO GET COMPLETED BY OUR TEAM.</strong></p>";
+        "<p style='margin-top:8px;'><strong>REMINDER: THIS ON-DEMAND LEGAL RESOURCE / COURT DOCUMENT WILL TAKE AT LEAST 3 DAYS AND MAXIMUM 10 DAYS TO GET COMPLETED BY OUR LEGAL TEAM.</strong></p>";
     } catch (err) {
       alert("Error: " + err.message);
     } finally {
