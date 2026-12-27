@@ -16,7 +16,6 @@
   var lhDateEl = document.getElementById("lhDateVal");
   lhDateEl.value = formatIsoDate(new Date());
 
-  // Expanded-width, legible watermark tile for live preview (7 dense columns, minimal black gaps)
   var wmCanvas = document.createElement("canvas");
   wmCanvas.width = 178; wmCanvas.height = 20;
   var wmCtx = wmCanvas.getContext("2d");
@@ -107,19 +106,18 @@
     return null;
   }
 
-  // Wraps BOTH normal sentences AND ultra-long unbroken words, and spills automatically onto Page 2+ before touching the signature box
   function buildAutoPaginatedPages(rawBlocks) {
     var measureCanvas = document.createElement("canvas");
     var mCtx = measureCanvas.getContext("2d");
     mCtx.font = "25px Arial, sans-serif";
 
-    var maxTextW = 1240 - 82 * 2; // 1076px exact text width
+    var maxTextW = 1240 - 82 * 2;
     var lineH = 39;
 
     var firstPageStartY = 392;
     var nextPageStartY = 148;
     var bottomLimitNormal = 1650;
-    var bottomLimitWithSign = 1430; // Leaves generous clearance above signature block
+    var bottomLimitWithSign = 1430;
 
     var pages = [[]];
     var curY = firstPageStartY;
@@ -186,7 +184,6 @@
       });
     });
 
-    // If final page text reaches down into the signature zone, spill bottom lines onto a new final page
     if (curY > bottomLimitWithSign) {
       var lastPageLines = pages[pages.length - 1];
       var overflowLines = [];
@@ -273,7 +270,6 @@
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, w, h);
 
-    // Legible, horizontally expanded 7-column dense watermark covering black background edge-to-edge
     ctx.save();
     ctx.fillStyle = "#262626";
     ctx.font = "bold 17px Arial, sans-serif";
@@ -315,7 +311,6 @@
       ctx.font = "bold 54px Georgia, serif";
       ctx.fillText("LAW ESSENCE", padX + 136, cursorY + 52);
 
-      // Light-gray motto as requested
       ctx.fillStyle = "#d1d5db";
       ctx.font = "23px Arial, sans-serif";
       ctx.fillText("Building a smarter legal generation", padX + 138, cursorY + 92);
@@ -455,6 +450,7 @@
       var pdfPath = "notices/" + slug + ".pdf";
 
       await publishToSite(pdfPath, pdfBase64, "Publish Black A4 Letterhead Notice PDF: " + subj);
+      await new Promise(function(r) { setTimeout(r, 1200); });
 
       var firstSnippet = (paginatedTexts[0] || "").trim().slice(0, 180);
       noticesList.unshift({
