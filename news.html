@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Legal News &amp; Judgments | Law Essence</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=72" />
+  <link rel="stylesheet" href="style.css?v=74" />
   <style>
     .news-filter-bar {
       display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 12px;
@@ -28,6 +28,15 @@
       font-weight: 700; font-size: 0.88rem; border-radius: 4px; cursor: pointer;
     }
     .archive-tab-btn.active { background: #7a1c1c; border-color: #7a1c1c; color: #fff; }
+    .news-card-inner { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .btn-read-article {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 14px; background: #7a1c1c; color: #ffffff !important;
+      padding: 9px 15px; border-radius: 4px; font-size: 0.85rem;
+      font-weight: 700; text-decoration: none; align-self: flex-start;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .btn-read-article:hover { background: #0a0a0a; transform: translateX(2px); }
     @media (max-width: 820px) { .news-filter-bar { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -81,9 +90,9 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=72"></script>
-  <script src="news-data.js?v=72"></script>
-  <script src="search.js?v=72"></script>
+  <script src="footer.js?v=74"></script>
+  <script src="news-data.js?v=74"></script>
+  <script src="search.js?v=74"></script>
   <script>
     (function() {
       var grid = document.getElementById("allNewsGrid");
@@ -101,7 +110,6 @@
         return new Date(b.postedDate || b.date) - new Date(a.postedDate || a.date);
       });
 
-      // Populate dynamic Year and Category filter dropdowns
       var years = {}, cats = {};
       allNews.forEach(function(item) {
         if (item.year) years[String(item.year)] = true;
@@ -138,18 +146,21 @@
         countLabel.textContent = "Showing " + filtered.length + " article" + (filtered.length === 1 ? "" : "s");
 
         if (filtered.length === 0) {
-          grid.innerHTML = '<div class="news-card" style="grid-column:1/-1;"><p style="color:#4b5563;">No news articles match your current filter selection.</p></div>';
+          grid.innerHTML = '<div class="news-card" style="grid-column:1/-1;padding:24px;"><p style="color:#4b5563;margin:0;">No news articles match your current filter selection.</p></div>';
           return;
         }
 
         grid.innerHTML = filtered.map(function(item) {
-          var imgHtml = item.image ? '<img src="' + item.image + '" alt="" class="news-card-img" onerror="this.style.display=\'none\';" />' : "";
+          var imgHtml = item.image ? '<a href="article.html?id=' + item.id + '"><img src="' + item.image + '" alt="" class="news-card-img" onerror="this.style.display=\'none\';" /></a>' : "";
           return '<article class="news-card">' +
             imgHtml +
-            '<span class="news-category">' + (item.year ? item.year + " &bull; " : "") + (item.category || "Legal News") + '</span>' +
-            '<h3><a href="article.html?id=' + item.id + '">' + item.title + '</a></h3>' +
-            '<p>' + item.summary + '</p>' +
-            '<div class="news-meta"><span>' + item.date + '</span><span>' + (item.author || "Team Law Essence") + '</span></div>' +
+            '<div class="news-card-inner">' +
+              '<span class="news-category">' + (item.year ? item.year + " &bull; " : "") + (item.category || "Legal News") + '</span>' +
+              '<h3><a href="article.html?id=' + item.id + '">' + item.title + '</a></h3>' +
+              '<p>' + item.summary + '</p>' +
+              '<div class="news-meta"><span>' + item.date + '</span><span>' + (item.author || "Team Law Essence") + '</span></div>' +
+              '<a href="article.html?id=' + item.id + '" class="btn-read-article">Read Complete Article &rarr;</a>' +
+            '</div>' +
           '</article>';
         }).join("");
       }
@@ -176,6 +187,6 @@
       renderFilteredNews();
     })();
   </script>
-  <script src="premium-guard.js?v=72"></script>
+  <script src="premium-guard.js?v=74"></script>
 </body>
 </html>
