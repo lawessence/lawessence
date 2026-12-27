@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Law Essence Premium | Exclusive Legal Hub</title>
+  <link rel="icon" type="image/png" href="logo.png?v=3" />
+  <link rel="stylesheet" href="style.css?v=60" />
+  <style>
+    .prem-hero {
+      background: linear-gradient(135deg, #0a0a0a 0%, #2a0808 65%, #4a0e0e 100%);
+      color: #fff; padding: 34px 5%; border-bottom: 4px solid #d4af37;
+    }
+    .prem-badge {
+      display: inline-block; background: #d4af37; color: #111;
+      font-weight: 800; font-size: 0.78rem; padding: 4px 12px;
+      border-radius: 999px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .prem-layout {
+      display: grid; grid-template-columns: 280px 1fr; gap: 28px;
+      max-width: 1200px; margin: 0 auto; padding: 32px 5% 60px;
+      align-items: start;
+    }
+    .prem-account-card {
+      background: #0d0d0d; color: #fff; border-radius: 8px;
+      border: 1.5px solid #d4af37; padding: 22px; position: sticky; top: 82px;
+    }
+    .prem-account-card h3 {
+      font-family: 'Cinzel', serif; color: #d4af37; font-size: 1.15rem;
+      border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .acc-row { margin-bottom: 12px; font-size: 0.88rem; }
+    .acc-row span { display: block; color: #9ca3af; font-size: 0.74rem; text-transform: uppercase; }
+    .acc-row strong { color: #fff; word-break: break-all; }
+    .prem-section-box {
+      background: #fff; border: 1px solid #dcdcdc; border-top: 6px solid #d4af37;
+      border-radius: 6px; padding: 26px; margin-bottom: 28px;
+    }
+    .prem-section-box h2 {
+      font-family: 'Oswald', sans-serif; font-size: 1.45rem;
+      text-transform: uppercase; color: #111; margin-bottom: 8px;
+    }
+    .sla-warning {
+      background: #fef2f2; border: 2px solid #7a1c1c; border-left: 8px solid #7a1c1c;
+      color: #7a1c1c; padding: 14px 18px; border-radius: 5px;
+      font-size: 0.96rem; margin: 14px 0 18px; line-height: 1.55;
+    }
+    .prem-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+    .prem-field label {
+      display: block; font-weight: 700; font-size: 0.84rem;
+      text-transform: uppercase; margin-bottom: 6px; color: #111;
+    }
+    .prem-field select, .prem-field textarea {
+      width: 100%; padding: 11px 12px; border: 1.5px solid #181818;
+      border-radius: 5px; font-family: inherit; font-size: 0.95rem;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b8860b); color: #111;
+      border: none; padding: 12px 24px; border-radius: 5px; font-weight: 800;
+      font-size: 0.96rem; cursor: pointer; text-transform: uppercase;
+    }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .prem-res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 14px; }
+    .prem-res-card {
+      border: 1.5px solid #d4af37; background: #fffdf5;
+      border-radius: 6px; padding: 18px;
+    }
+    .prem-receipt {
+      display: none; margin-top: 18px; padding: 18px; background: #ecfdf5;
+      border: 2px solid #059669; color: #065f46; border-radius: 6px;
+    }
+    @media (max-width: 860px) {
+      .prem-layout, .prem-form-grid, .prem-res-grid { grid-template-columns: 1fr; }
+      .prem-account-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand-nav">
+      <span class="brand-nav-logo"><img src="logo.png?v=3" width="38" height="38" alt="" /></span>
+      <span>LAW ESSENCE</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="bare-acts.html">Bare Acts</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="premium.html" class="active" style="color:#d4af37;">&#9733; Premium Hub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="prem-hero">
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+      <div>
+        <span class="prem-badge">&#9733; Law Essence Gold Membership</span>
+        <h1 style="font-family:'Cinzel',serif;font-size:clamp(1.6rem,3vw,2.3rem);margin-top:8px;">
+          EXCLUSIVE LEGAL RESEARCH &amp; ON-DEMAND DRAFTING DESK
+        </h1>
+      </div>
+      <button type="button" id="premLogoutBtn" style="background:#7a1c1c;color:#fff;border:1px solid #d4af37;padding:10px 18px;border-radius:5px;font-weight:700;cursor:pointer;">
+        Log Out
+      </button>
+    </div>
+  </header>
+
+  <div class="prem-layout">
+    <aside class="prem-account-card">
+      <h3>&#9733; Member Credentials</h3>
+      <div class="acc-row"><span>Subscriber Name</span><strong id="sidePremName">—</strong></div>
+      <div class="acc-row"><span>Premium Username</span><strong id="sidePremUser" style="color:#d4af37;">—</strong></div>
+      <div class="acc-row"><span>Allotted Password</span><strong id="sidePremPass">—</strong></div>
+      <div class="acc-row"><span>Plan &amp; Fee</span><strong>1 Month &bull; &#8377;99</strong></div>
+      <div class="acc-row"><span>Valid Until</span><strong id="sidePremExpiry" style="color:#4ade80;">—</strong></div>
+      <div class="acc-row" style="margin-bottom:0;"><span>Registered Contact</span><strong id="sidePremContact">—</strong></div>
+    </aside>
+
+    <div>
+      <section class="prem-section-box">
+        <h2>1. Premium Curated Notes &amp; Research Vault</h2>
+        <p style="font-size:0.92rem;color:#4b5563;">
+          Direct access to all Law Essence study notes, research briefs, and exclusive member digests.
+        </p>
+        <div class="prem-res-grid" id="premVaultGrid"></div>
+      </section>
+
+      <section class="prem-section-box" style="border-top-color:#7a1c1c;">
+        <h2>2. On-Demand Legal Study Material &amp; Court Drafting Desk</h2>
+        <p style="font-size:0.93rem;color:#333;">
+          Need custom case notes, pleadings, legal notices, petitions, or research tailored to your exact facts? Submit your request below with as much detailed information as possible.
+        </p>
+
+        <div class="sla-warning">
+          <strong>IMPORTANT NOTICE: PLEASE NOTE THAT THESE ON-DEMAND CURATED RESOURCES AND COURT DOCUMENTS WILL TAKE AT LEAST 3 DAYS AND MAXIMUM 10 DAYS TO GET COMPLETED BY OUR LEGAL TEAM.</strong>
+        </div>
+
+        <form id="premDemandForm">
+          <div class="prem-form-grid">
+            <div class="prem-field">
+              <label for="reqTypeSelect">Select Resource / Service Type *</label>
+              <select id="reqTypeSelect" required>
+                <option value="Custom Legal Study Material / Notes">Custom Legal Study Material / Notes</option>
+                <option value="Court Document Drafting (Plaint / Petition / Reply)">Court Document Drafting (Plaint / Petition / Reply)</option>
+                <option value="Legal Notice / Agreement Drafting">Legal Notice / Agreement Drafting</option>
+                <option value="Case Law Compilation & Research Brief">Case Law Compilation &amp; Research Brief</option>
+                <option value="Moot Court Memorial / Research Paper Assistance">Moot Court Memorial / Research Paper Assistance</option>
+              </select>
+            </div>
+            <div class="prem-field">
+              <label for="reqJurisdiction">Court / Subject / Act Involved *</label>
+              <select id="reqJurisdiction" required>
+                <option value="Supreme Court / Constitutional Law">Supreme Court / Constitutional Law</option>
+                <option value="High Court / Civil & Writ">High Court / Civil &amp; Writ</option>
+                <option value="District Court / Criminal (BNS / BNSS)">District Court / Criminal (BNS / BNSS)</option>
+                <option value="Commercial / Corporate / Arbitration">Commercial / Corporate / Arbitration</option>
+                <option value="Academic / Exam Preparation">Academic / Exam Preparation</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="prem-field">
+            <label for="reqSummaryText">Detailed Requirements &amp; Facts (Provide as much detailed info as possible — Max 10,000 Words) *</label>
+            <textarea id="reqSummaryText" rows="10" placeholder="Provide complete facts, dates, sections, party details, formatting needs, and every detail so our team can draft accurately..." required></textarea>
+            <div id="premWordCount" style="text-align:right;font-size:0.82rem;font-weight:700;color:#4b5563;margin-top:4px;">0 / 10,000 words</div>
+          </div>
+
+          <button type="submit" class="btn-gold" id="premDemandSubmitBtn">Submit On-Demand Request &rarr;</button>
+        </form>
+
+        <div class="prem-receipt" id="premDemandReceipt"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="footer.js?v=60"></script>
+  <script src="premium-data.js?v=60"></script>
+  <script src="news-data.js?v=60"></script>
+  <script src="premium.js?v=60"></script>
+</body>
+</html>
