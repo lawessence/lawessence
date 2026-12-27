@@ -91,19 +91,19 @@ document.getElementById("premiumBuyForm").addEventListener("submit", async funct
     var generatedPass = cleanName;
     var now = new Date(), exp = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
 
-    var newSub = { username: generatedUser, password: generatedPass, name: name, email: email, phone: phone, age: age, feePaid: "Rs. 99", joinedDate: formatDisplayDate(now), expiryIso: formatIsoDate(exp), expiryDate: formatDisplayDate(exp) };
+    var newSub = { username: generatedUser, password: generatedPass, name: name, email: email, phone: phone, age: age, feePaid: "Rs. 0 (Free Offer)", joinedDate: formatDisplayDate(now), expiryIso: formatIsoDate(exp), expiryDate: formatDisplayDate(exp) };
     premiumUsersList.unshift(newSub);
-    await savePremiumData("New Premium Subscriber: " + generatedUser);
+    await savePremiumData("New Free Gold Member: " + generatedUser);
     localStorage.setItem("le_premium_user", JSON.stringify(newSub));
 
     credBox.style.display = "block";
-    credBox.innerHTML = "<strong style='color:#d4af37;font-size:1.05rem;'>&#9733; GOLD SUBSCRIPTION ACTIVATED (1 MONTH • &#8377;99)</strong>" +
+    credBox.innerHTML = "<strong style='color:#d4af37;font-size:1.05rem;'>&#9733; GOLD MEMBERSHIP ACTIVATED (1 MONTH • &#8377;0 FREE)</strong>" +
       "<p style='color:#e5e7eb;margin:8px 0;'>Save your auto-generated login credentials:</p>" +
       "<div style='background:#181818;padding:10px;border-radius:4px;margin-bottom:12px;'><div><strong>Username:</strong> <span style='color:#d4af37;'>" + generatedUser + "</span></div><div><strong>Password:</strong> <span style='color:#4ade80;'>" + generatedPass + "</span></div><div><strong>Valid Until:</strong> " + newSub.expiryDate + "</div></div>" +
       "<a href='premium.html' class='btn-gold' style='display:inline-block;text-align:center;width:100%;'>Open Premium Member Hub &rarr;</a>";
     document.getElementById("premiumBuyForm").reset();
   } catch (err) { loginError.textContent = err.message; loginError.style.display = "block"; }
-  finally { btn.disabled = false; btn.textContent = "Complete ₹99 Subscription & Generate ID →"; }
+  finally { btn.disabled = false; btn.textContent = "Activate Free 1-Month Gold ID →"; }
 });
 
 document.getElementById("premiumLoginForm").addEventListener("submit", function(e) {
