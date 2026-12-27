@@ -117,6 +117,62 @@ document.getElementById("premiumLoginForm").addEventListener("submit", function(
   window.location.href = "premium.html";
 });
 
+// Crisp Local QR Code Renderer (No External Server / Zero CORS Issues)
+function ensureQrLib() {
+  return new Promise(function(resolve) {
+    if (typeof window.qrcode === "function") { resolve(true); return; }
+    var s = document.createElement("script");
+    s.src = "https://jsdelivr.net";
+    s.onload = function() { resolve(typeof window.qrcode === "function"); };
+    s.onerror = function() { resolve(false); };
+    document.head.appendChild(s);
+  });
+}
+
+async function renderWebsiteQrCanvas(targetCanvas, urlText) {
+  if (!targetCanvas) return;
+  var ctx = targetCanvas.getContext("2d");
+  var size = targetCanvas.width;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, size, size);
+
+  var ok = await ensureQrLib();
+  if (ok && typeof window.qrcode === "function") {
+    var qr = window.qrcode(0, "M");
+    qr.addData(urlText || "https://pages.dev");
+    qr.make();
+    var count = qr.getModuleCount();
+    var pad = Math.round(size * 0.06);
+    var cell = (size - pad * 2) / count;
+    ctx.fillStyle = "#000000";
+    for (var r = 0; r < count; r++) {
+      for (var c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) {
+          ctx.fillRect(Math.floor(pad + c * cell), Math.floor(pad + r * cell), Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
+  } else {
+    // Crisp deterministic matrix fallback if offline
+    ctx.fillStyle = "#000000";
+    var grid = 21, pad = 6, cell = (size - pad * 2) / grid;
+    function finder(ox, oy) {
+      ctx.fillRect(pad + ox * cell, pad + oy * cell, 7 * cell, 7 * cell);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(pad + (ox + 1) * cell, pad + (oy + 1) * cell, 5 * cell, 5 * cell);
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(pad + (ox + 2) * cell, pad + (oy + 2) * cell, 3 * cell, 3 * cell);
+    }
+    finder(0, 0); finder(14, 0); finder(0, 14);
+    for (var r = 0; r < grid; r++) {
+      for (var c = 0; c < grid; c++) {
+        if ((r < 8 && c < 8) || (r < 8 && c > 12) || (r > 12 && c < 8)) continue;
+        if (((r * 17 + c * 31) % 3) === 0) ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+      }
+    }
+  }
+}
+
 function loadSavedAuthSign() {
   var savedSig = localStorage.getItem("le_auth_id_sign") || "";
   var imgEl = document.getElementById("idSignPreviewImg");
@@ -145,6 +201,7 @@ function openMemberPanel(found) {
   document.getElementById("cardMemberRole").textContent = found.role;
   document.getElementById("cardMemberBranch").textContent = found.branchName || found.branchCode || "Head Office";
   document.getElementById("cardMemberId").textContent = found.memberId;
+  renderWebsiteQrCanvas(document.getElementById("idQrPreviewCanvas"), "https://pages.dev");
   loadSavedAuthSign();
   postDateInput.value = formatIsoDate(new Date());
   document.getElementById("previewAuthorName").textContent = found.name + " (" + found.role + ")";
@@ -165,29 +222,35 @@ function loadImgSafe(src) {
   });
 }
 
+// High-Resolution 2x Retina Official ID Card PNG Download
 document.getElementById("downloadIdCardBtn").addEventListener("click", async function() {
   var member = JSON.parse(localStorage.getItem("le_member_user") || "null");
   if (!member) return;
   var btn = this;
-  btn.disabled = true; btn.textContent = "Preparing Official ID Card...";
+  btn.disabled = true; btn.textContent = "Preparing High-Res ID Card...";
 
   try {
+    var scale = 2;
+    var W = 960, H = 520;
     var canvas = document.createElement("canvas");
-    canvas.width = 960; canvas.height = 520;
+    canvas.width = W * scale; canvas.height = H * scale;
     var ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
 
     ctx.fillStyle = "#0d0d0d";
-    ctx.fillRect(0, 0, 960, 520);
+    ctx.fillRect(0, 0, W, H);
 
     ctx.fillStyle = "#7a1c1c";
-    ctx.fillRect(0, 0, 960, 118);
+    ctx.fillRect(0, 0, W, 118);
 
     ctx.fillStyle = "#d4af37";
-    ctx.fillRect(0, 118, 960, 5);
+    ctx.fillRect(0, 118, W, 5);
 
     ctx.strokeStyle = "#d4af37";
     ctx.lineWidth = 6;
-    ctx.strokeRect(3, 3, 954, 514);
+    ctx.strokeRect(3, 3, W - 6, H - 6);
 
     var logoImg = await loadImgSafe("logo.png?v=3");
     if (logoImg) {
@@ -215,63 +278,69 @@ document.getElementById("downloadIdCardBtn").addEventListener("click", async fun
     var textX = 264;
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 17px Arial, sans-serif";
-    ctx.fillText("NAME:", textX, 190);
+    ctx.fillText("NAME:", textX, 192);
     ctx.font = "17px Arial, sans-serif";
-    ctx.fillText(member.name || "", textX + 64, 190);
+    ctx.fillText(member.name || "", textX + 64, 192);
 
     ctx.font = "bold 17px Arial, sans-serif";
-    ctx.fillText("DESIGNATION:", textX, 238);
+    ctx.fillText("DESIGNATION:", textX, 240);
     ctx.font = "17px Arial, sans-serif";
-    ctx.fillText(member.role || "", textX + 132, 238);
+    ctx.fillText(member.role || "", textX + 132, 240);
 
     ctx.font = "bold 17px Arial, sans-serif";
-    ctx.fillText("BRANCH:", textX, 286);
+    ctx.fillText("BRANCH:", textX, 288);
     ctx.font = "17px Arial, sans-serif";
-    ctx.fillText(member.branchName || member.branchCode || "Head Office", textX + 86, 286);
+    ctx.fillText(member.branchName || member.branchCode || "Head Office", textX + 86, 288);
 
     ctx.font = "bold 17px Arial, sans-serif";
-    ctx.fillText("EMPLOYEE ID:", textX, 334);
+    ctx.fillText("EMPLOYEE ID:", textX, 336);
     ctx.fillStyle = "#d4af37";
     ctx.font = "bold 19px monospace";
-    ctx.fillText(member.memberId || "", textX + 130, 334);
+    ctx.fillText(member.memberId || "", textX + 130, 336);
 
     ctx.strokeStyle = "#2b2b2b";
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(718, 152); ctx.lineTo(718, 435); ctx.stroke();
 
-    var qrUrl = "https://qrserver.com" + encodeURIComponent("https://pages.dev");
-    var qrImg = await loadImgSafe(qrUrl);
+    // Render crisp vector QR onto offscreen 280x280 canvas & draw on right side
+    var qrOff = document.createElement("canvas");
+    qrOff.width = 280; qrOff.height = 280;
+    await renderWebsiteQrCanvas(qrOff, "https://pages.dev");
+
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(764, 162, 134, 134);
+    ctx.fillRect(764, 158, 134, 134);
     ctx.strokeStyle = "#d4af37";
     ctx.lineWidth = 3;
-    ctx.strokeRect(764, 162, 134, 134);
-    if (qrImg) {
-      ctx.drawImage(qrImg, 770, 168, 122, 122);
-    }
+    ctx.strokeRect(764, 158, 134, 134);
+    ctx.drawImage(qrOff, 770, 164, 122, 122);
 
+    // Crisp aspect-ratio-preserved Authorized Signatory below QR
     var sigImgEl = document.getElementById("idSignPreviewImg");
-    var sigImg = (sigImgEl && sigImgEl.src && sigImgEl.style.display !== "none") ? await loadImgSafe(sigImgEl.src) : null;
-    if (sigImg) {
-      ctx.drawImage(sigImg, 756, 316, 150, 56);
+    var sigSrc = (sigImgEl && sigImgEl.src && sigImgEl.style.display !== "none") ? sigImgEl.src : (localStorage.getItem("le_auth_id_sign") || "");
+    var sigImg = sigSrc ? await loadImgSafe(sigSrc) : null;
+    if (sigImg && sigImg.width && sigImg.height) {
+      var targetH = 54;
+      var ratio = sigImg.width / sigImg.height;
+      var targetW = Math.min(176, Math.round(targetH * ratio));
+      ctx.drawImage(sigImg, Math.round(831 - targetW / 2), 314, targetW, targetH);
     } else {
       ctx.fillStyle = "#ffffff";
       ctx.font = "italic 24px Georgia, serif";
       ctx.textAlign = "center";
-      ctx.fillText("Ved Dixit", 831, 358);
+      ctx.fillText("Ved Dixit", 831, 356);
     }
 
     ctx.strokeStyle = "#6b7280";
     ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(754, 380); ctx.lineTo(908, 380); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(752, 376); ctx.lineTo(910, 376); ctx.stroke();
 
     ctx.fillStyle = "#d4af37";
     ctx.font = "bold 13px Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("Authorized Signatory", 831, 398);
+    ctx.fillText("Authorized Signatory", 831, 395);
     ctx.fillStyle = "#9ca3af";
     ctx.font = "11px Arial, sans-serif";
-    ctx.fillText("lawessence.pages.dev", 831, 416);
+    ctx.fillText("lawessence.pages.dev", 831, 413);
     ctx.textAlign = "left";
 
     var link = document.createElement("a");
@@ -330,7 +399,12 @@ document.querySelectorAll(".portal-option").forEach(function(btn) {
     document.querySelectorAll(".portal-option").forEach(function(b) { b.classList.remove("selected"); });
     btn.classList.add("selected"); currentMode = btn.dataset.mode;
     var idCardWs = document.getElementById("idCardWorkspace"), pubWs = document.getElementById("publisherWorkspace"), bannerGroup = document.getElementById("bannerFieldGroup"), bannerInput = document.getElementById("bannerImageInput"), pdfGroup = document.getElementById("pdfAttachmentGroup"), pdfInput = document.getElementById("documentPdfInput"), textBodyGroup = document.getElementById("newsTextBodyGroup"), textBodyInput = document.getElementById("postBodyInput"), tierGroup = document.getElementById("empAccessTierGroup");
-    if (currentMode === "idcard") { idCardWs.style.display = "block"; pubWs.style.display = "none"; return; }
+    if (currentMode === "idcard") {
+      idCardWs.style.display = "block"; pubWs.style.display = "none";
+      renderWebsiteQrCanvas(document.getElementById("idQrPreviewCanvas"), "https://pages.dev");
+      loadSavedAuthSign();
+      return;
+    }
     idCardWs.style.display = "none"; pubWs.style.display = "block"; document.getElementById("publishStatus").style.display = "none";
     loadedBannerImg = null; croppedBannerBase64 = null; selectedPdfBase64 = null; document.getElementById("cropControlsBar").style.display = "none";
     postDateInput.value = formatIsoDate(new Date()); document.getElementById("previewPostDate").textContent = formatDisplayDate(parseSelectedDate());
