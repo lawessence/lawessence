@@ -9,7 +9,7 @@ const LAW_ESSENCE_MEMBERS = [
     "username": "@veddixit.ntl0001",
     "password": "Ved Dixit",
     "photoUrl": "id-photos/lwes-ntl0001-6119.jpg",
-    "active": true,
+    "active": false,
     "permissions": {
       "news": true,
       "notes": true,
