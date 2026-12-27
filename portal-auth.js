@@ -1,5 +1,6 @@
 var ADMIN_USERNAME = "@moderationteam", ADMIN_PASSWORD = "Sem@123";
 var DEFAULT_NEWS_BODY = "CASE OVERVIEW:\nWrite the primary ruling here.\n\nKEY OBSERVATIONS:\n1. Observation 1\n\nIMPACT:\nExplain significance.";
+var OFFICIAL_PORTAL_URL = "https://" + "lawessence.pages.dev";
 var branchesList = typeof LAW_ESSENCE_BRANCHES !== "undefined" ? LAW_ESSENCE_BRANCHES.slice() : [{ name: "Nainital", code: "ntl" }];
 var premiumUsersList = typeof PREMIUM_USERS !== "undefined" ? PREMIUM_USERS.slice() : [];
 var premiumReqsList = typeof PREMIUM_REQUESTS !== "undefined" ? PREMIUM_REQUESTS.slice() : [];
@@ -117,9 +118,9 @@ document.getElementById("premiumLoginForm").addEventListener("submit", function(
   window.location.href = "premium.html";
 });
 
-function renderWebsiteQrCanvas(targetCanvas, urlText) {
+function renderWebsiteQrCanvas(targetCanvas) {
   if (!targetCanvas || typeof LE_QR === "undefined") return;
-  LE_QR.draw(targetCanvas, urlText || "https://pages.dev");
+  LE_QR.draw(targetCanvas, OFFICIAL_PORTAL_URL);
 }
 
 function loadSavedAuthSign() {
@@ -150,7 +151,7 @@ function openMemberPanel(found) {
   document.getElementById("cardMemberRole").textContent = found.role;
   document.getElementById("cardMemberBranch").textContent = found.branchName || found.branchCode || "Head Office";
   document.getElementById("cardMemberId").textContent = found.memberId;
-  renderWebsiteQrCanvas(document.getElementById("idQrPreviewCanvas"), "https://pages.dev");
+  renderWebsiteQrCanvas(document.getElementById("idQrPreviewCanvas"));
   loadSavedAuthSign();
   postDateInput.value = formatIsoDate(new Date());
   document.getElementById("previewAuthorName").textContent = found.name + " (" + found.role + ")";
@@ -271,7 +272,7 @@ document.getElementById("downloadIdCardBtn").addEventListener("click", async fun
 
     var qrOff = document.createElement("canvas");
     qrOff.width = 320; qrOff.height = 320;
-    if (typeof LE_QR !== "undefined") LE_QR.draw(qrOff, "https://pages.dev");
+    if (typeof LE_QR !== "undefined") LE_QR.draw(qrOff, OFFICIAL_PORTAL_URL);
 
     var qrBoxX = 786, qrBoxY = 166, qrBoxS = 144;
     ctx.fillStyle = "#ffffff";
@@ -380,7 +381,7 @@ document.querySelectorAll(".portal-option").forEach(function(btn) {
     var idCardWs = document.getElementById("idCardWorkspace"), pubWs = document.getElementById("publisherWorkspace"), bannerGroup = document.getElementById("bannerFieldGroup"), bannerInput = document.getElementById("bannerImageInput"), pdfGroup = document.getElementById("pdfAttachmentGroup"), pdfInput = document.getElementById("documentPdfInput"), textBodyGroup = document.getElementById("newsTextBodyGroup"), textBodyInput = document.getElementById("postBodyInput"), tierGroup = document.getElementById("empAccessTierGroup");
     if (currentMode === "idcard") {
       idCardWs.style.display = "block"; pubWs.style.display = "none";
-      renderWebsiteQrCanvas(document.getElementById("idQrPreviewCanvas"), "https://pages.dev");
+      renderWebsiteQrCanvas(document.getElementById("idQrPreviewCanvas"));
       loadSavedAuthSign();
       return;
     }
