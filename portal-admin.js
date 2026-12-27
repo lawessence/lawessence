@@ -5,6 +5,36 @@ async function saveMembersList(msg) { await publishToSite("members-data.js", enc
 async function saveNoticesList(msg) { await publishToSite("notices-data.js", encodeUtf8Base64("const OFFICIAL_NOTICES = " + JSON.stringify(noticesList, null, 2) + ";\n"), msg); }
 async function saveInquiriesList(msg) { await publishToSite("inquiries-data.js", encodeUtf8Base64("const ALL_INQUIRIES = " + JSON.stringify(inquiriesList, null, 2) + ";\n"), msg); }
 
+function trimHighResSignatureCanvas(srcCanvas) {
+  var ctx = srcCanvas.getContext("2d");
+  var imgData = ctx.getImageData(0, 0, srcCanvas.width, srcCanvas.height).data;
+  var minX = srcCanvas.width, minY = srcCanvas.height, maxX = 0, maxY = 0, found = false;
+  for (var y = 0; y < srcCanvas.height; y++) {
+    for (var x = 0; x < srcCanvas.width; x++) {
+      if (imgData[(y * srcCanvas.width + x) * 4 + 3] > 10) {
+        found = true;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (!found) return null;
+  var pad = 12;
+  minX = Math.max(0, minX - pad);
+  minY = Math.max(0, minY - pad);
+  maxX = Math.min(srcCanvas.width, maxX + pad);
+  maxY = Math.min(srcCanvas.height, maxY + pad);
+  var trimW = Math.max(30, maxX - minX);
+  var trimH = Math.max(30, maxY - minY);
+  var out = document.createElement("canvas");
+  out.width = trimW;
+  out.height = trimH;
+  out.getContext("2d").drawImage(srcCanvas, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
+  return out.toDataURL("image/png");
+}
+
 function populateBranchDropdowns(filterText) {
   var sel = document.getElementById("newMemBranchSelect"), filterSel = document.getElementById("filterEmpBranchSelect");
   if (!sel) return;
@@ -68,13 +98,15 @@ document.getElementById("registerMemberForm").addEventListener("submit", async f
   finally { btn.disabled = false; btn.textContent = "Register Employee & Generate Credentials →"; }
 });
 
+// High-DPI Authorized Signatory Stamp Pad for Employee ID Cards
 (function initAdminIdSignPad() {
   var canvas = document.getElementById("adminIdSigCanvas");
   if (!canvas) return;
   var ctx = canvas.getContext("2d");
   ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 2.6;
+  ctx.lineWidth = 5;
   ctx.lineCap = "round";
+  ctx.lineJoin = "round";
   var drawing = false, hasSig = false, uploadedData = null;
 
   function pos(e) {
@@ -102,21 +134,25 @@ document.getElementById("registerMemberForm").addEventListener("submit", async f
     r.onload = function(ev) {
       uploadedData = ev.target.result; hasSig = false;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      var im = new Image(); im.onload = function() { ctx.drawImage(im, 40, 10, 220, 90); }; im.src = uploadedData;
+      var im = new Image(); im.onload = function() {
+        var scale = Math.min((canvas.width - 40) / im.width, (canvas.height - 20) / im.height);
+        var dw = im.width * scale, dh = im.height * scale;
+        ctx.drawImage(im, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      }; im.src = uploadedData;
     };
     r.readAsDataURL(f);
   });
 
   document.getElementById("saveAdminIdSigBtn").addEventListener("click", async function() {
     var status = document.getElementById("idSigSavedStatus"), btn = this;
-    var dataUrl = uploadedData || (hasSig ? canvas.toDataURL("image/png") : null);
+    var dataUrl = uploadedData || (hasSig ? trimHighResSignatureCanvas(canvas) : null);
     if (!dataUrl) { status.className = "status-banner status-error"; status.textContent = "Please draw or upload your signature first."; status.style.display = "block"; return; }
     btn.disabled = true; btn.textContent = "Saving...";
     try {
       localStorage.setItem("le_auth_id_sign", dataUrl);
       await publishToSite("id-photos/authorized-sign.png", dataUrl.split(",")[1], "Update authorized ID signature");
       status.className = "status-banner status-success";
-      status.textContent = "Authorized signature saved! All Employee ID Cards now display your signature.";
+      status.textContent = "High-resolution Authorized Signature saved! All Employee ID Cards now display it crisply.";
       status.style.display = "block";
     } catch (err) {
       status.className = "status-banner status-error"; status.textContent = err.message; status.style.display = "block";
@@ -209,8 +245,9 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
   var sigCanvas = document.getElementById("sigPadCanvas");
   var sigCtx = sigCanvas.getContext("2d");
   sigCtx.strokeStyle = "#ffffff";
-  sigCtx.lineWidth = 2.6;
+  sigCtx.lineWidth = 5;
   sigCtx.lineCap = "round";
+  sigCtx.lineJoin = "round";
   var drawing = false, hasDrawnSig = false, uploadedSigDataUrl = null;
 
   function getSigPos(e) {
@@ -250,7 +287,12 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
       hasDrawnSig = false;
       sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
       var im = new Image();
-      im.onload = function() { sigCtx.drawImage(im, 20, 10, 180, 90); renderLhPreview(); };
+      im.onload = function() {
+        var scale = Math.min((sigCanvas.width - 40) / im.width, (sigCanvas.height - 20) / im.height);
+        var dw = im.width * scale, dh = im.height * scale;
+        sigCtx.drawImage(im, (sigCanvas.width - dw) / 2, (sigCanvas.height - dh) / 2, dw, dh);
+        renderLhPreview();
+      };
       im.src = uploadedSigDataUrl;
     };
     r.readAsDataURL(f);
@@ -275,7 +317,7 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
 
   function getActiveSigDataUrl() {
     if (uploadedSigDataUrl) return uploadedSigDataUrl;
-    if (hasDrawnSig) return sigCanvas.toDataURL("image/png");
+    if (hasDrawnSig) return trimHighResSignatureCanvas(sigCanvas);
     return null;
   }
 
@@ -308,8 +350,8 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
       );
 
       var signHtml = isLast ? (
-        '<div class="a4-sign-footer">' +
-          (sigImgUrl ? '<img src="' + sigImgUrl + '" style="max-height:46px;max-width:140px;display:block;margin-left:auto;margin-bottom:4px;" />' : '') +
+        '<div class="a4-sign-footer" style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;">' +
+          (sigImgUrl ? '<img src="' + sigImgUrl + '" style="height:38px;width:auto;max-width:130px;object-fit:contain;margin-bottom:4px;" />' : '') +
           '<div style="font-weight:700;">' + signName + '</div>' +
           '<div style="color:#d1d5db;">' + signRole + '</div>' +
           '<div style="color:#9ca3af;font-size:0.64rem;">Law Essence</div>' +
@@ -442,7 +484,10 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
       var signBaseY = h - 120;
       ctx.textAlign = "right";
       if (sigImg) {
-        ctx.drawImage(sigImg, w - padX - 240, signBaseY - 135, 240, 85);
+        var targetSigH = 84;
+        var ratio = sigImg.width && sigImg.height ? (sigImg.width / sigImg.height) : 2.2;
+        var targetSigW = Math.min(260, Math.round(targetSigH * ratio));
+        ctx.drawImage(sigImg, w - padX - targetSigW, signBaseY - 134, targetSigW, targetSigH);
       }
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 25px Arial, sans-serif";
@@ -459,20 +504,28 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
     return c.toDataURL("image/jpeg", 0.92);
   }
 
+  async function ensureJsPdfLoaded() {
+    if (window.jspdf && window.jspdf.jsPDF) return window.jspdf.jsPDF;
+    await new Promise(function(resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "https://jsdelivr.net";
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    return window.jspdf && window.jspdf.jsPDF;
+  }
+
   document.getElementById("letterheadPdfForm").addEventListener("submit", async function(e) {
     e.preventDefault();
     var btn = document.getElementById("publishLhPdfBtn"), status = document.getElementById("lhStatusBanner");
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-      status.className = "status-banner status-error";
-      status.textContent = "PDF engine is still loading. Please try again in 2 seconds.";
-      status.style.display = "block";
-      return;
-    }
-
     btn.disabled = true; btn.textContent = "Generating Black A4 PDF & Publishing...";
     status.style.display = "none";
 
     try {
+      var JsPDFCtor = await ensureJsPdfLoaded();
+      if (!JsPDFCtor) throw new Error("Could not load PDF generator. Check your internet connection.");
+
       var letterNo = document.getElementById("lhLetterNo").value.trim();
       var dParts = (lhDateEl.value || formatIsoDate(new Date())).split("-");
       var dispDate = formatDisplayDate(new Date(Number(dParts[0]), Number(dParts[1]) - 1, Number(dParts[2])));
@@ -495,8 +548,7 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
         im.src = sigUrl;
       }) : null;
 
-      var jsPDF = window.jspdf.jsPDF;
-      var pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      var pdf = new JsPDFCtor({ orientation: "portrait", unit: "mm", format: "a4" });
 
       textareas.forEach(function(ta, idx) {
         if (idx > 0) pdf.addPage("a4", "portrait");
