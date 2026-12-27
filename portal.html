@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law Essence Portal | Premium, Employee &amp; Admin</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=80" />
-  <link rel="stylesheet" href="portal.css?v=80" />
+  <link rel="stylesheet" href="style.css?v=82" />
+  <link rel="stylesheet" href="portal.css?v=82" />
+  <script src="https://cloudflare.com"></script>
   <script src="https://cloudflare.com"></script>
   <style>
     .prem-admin-split {
@@ -176,7 +177,7 @@
       color: #ffffff;
     }
     .id-card-wrap {
-      max-width: 620px;
+      max-width: 660px;
       background: #0d0d0d;
       color: #ffffff;
       border: 2.5px solid #d4af37;
@@ -223,8 +224,9 @@
       justify-content: space-between;
       gap: 10px;
       border-left: 1px solid #2b2b2b;
-      padding-left: 16px;
+      padding-left: 18px;
       text-align: center;
+      min-width: 132px;
     }
     .id-qr-box {
       background: #ffffff;
@@ -232,11 +234,15 @@
       border-radius: 5px;
       border: 1.5px solid #d4af37;
       line-height: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .id-sign-block {
       text-align: center;
       font-size: 0.72rem;
       color: #d1d5db;
+      width: 100%;
     }
     @media (max-width: 1024px) {
       .prem-admin-split, .lh-studio-grid { grid-template-columns: 1fr; }
@@ -391,9 +397,9 @@
             </form>
 
             <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:26px 0 10px;">1B. Authorized Signatory Stamp for Employee ID Cards</h3>
-            <p style="font-size:0.86rem;color:#4b5563;margin-bottom:8px;">Draw or upload your signature below to stamp it automatically onto every Employee ID Card.</p>
-            <div class="sig-pad-wrap" style="max-width:440px;">
-              <canvas id="adminIdSigCanvas" width="420" height="110"></canvas>
+            <p style="font-size:0.86rem;color:#4b5563;margin-bottom:8px;">Draw in crisp high-resolution white ink or upload a transparent PNG signature to stamp onto every Employee ID Card.</p>
+            <div class="sig-pad-wrap" style="max-width:460px;">
+              <canvas id="adminIdSigCanvas" width="840" height="220"></canvas>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn-secondary" id="clearAdminIdSigBtn" style="padding:4px 10px;font-size:0.78rem;">Clear</button>
                 <input type="file" id="uploadAdminIdSigInput" accept="image/*" style="color:#fff;font-size:0.78rem;" />
@@ -473,7 +479,7 @@
                   <div class="field-group">
                     <label>Draw Signature (White Ink) or Upload Signature Image</label>
                     <div class="sig-pad-wrap">
-                      <canvas id="sigPadCanvas" width="420" height="110"></canvas>
+                      <canvas id="sigPadCanvas" width="840" height="220"></canvas>
                       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;flex-wrap:wrap;">
                         <button type="button" class="btn-secondary" id="clearSigBtn" style="padding:4px 10px;font-size:0.78rem;">Clear Drawn Sign</button>
                         <input type="file" id="uploadSigImgInput" accept="image/*" style="color:#fff;font-size:0.78rem;" />
@@ -576,10 +582,10 @@
             </div>
             <div class="id-right-verify">
               <div class="id-qr-box">
-                <img id="idQrPreviewImg" src="https://qrserver.com" width="76" height="76" alt="Verify Law Essence" />
+                <canvas id="idQrPreviewCanvas" width="84" height="84"></canvas>
               </div>
               <div class="id-sign-block">
-                <img id="idSignPreviewImg" src="" alt="Authorized Sign" style="max-height:36px;max-width:110px;display:none;margin:0 auto 2px;" />
+                <img id="idSignPreviewImg" src="" alt="Authorized Sign" style="height:34px;width:auto;max-width:120px;object-fit:contain;display:none;margin:0 auto 3px;" />
                 <div id="idSignFallbackText" style="font-family:'Georgia',serif;font-style:italic;font-size:0.95rem;color:#ffffff;">Ved Dixit</div>
                 <div style="border-top:1px solid #6b7280;padding-top:2px;font-size:0.65rem;color:#d4af37;font-weight:700;">Authorized Signatory</div>
               </div>
@@ -628,15 +634,15 @@
 
   <footer><p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p></footer>
 
-  <script src="footer.js?v=80"></script>
-  <script src="branches-data.js?v=80"></script>
-  <script src="premium-data.js?v=80"></script>
-  <script src="inquiries-data.js?v=80"></script>
-  <script src="notices-data.js?v=80"></script>
-  <script src="members-data.js?v=80"></script>
-  <script src="news-data.js?v=80"></script>
-  <script src="portal-auth.js?v=80"></script>
-  <script src="portal-admin.js?v=80"></script>
-  <script src="premium-guard.js?v=80"></script>
+  <script src="footer.js?v=82"></script>
+  <script src="branches-data.js?v=82"></script>
+  <script src="premium-data.js?v=82"></script>
+  <script src="inquiries-data.js?v=82"></script>
+  <script src="notices-data.js?v=82"></script>
+  <script src="members-data.js?v=82"></script>
+  <script src="news-data.js?v=82"></script>
+  <script src="portal-auth.js?v=82"></script>
+  <script src="portal-admin.js?v=82"></script>
+  <script src="premium-guard.js?v=82"></script>
 </body>
 </html>
