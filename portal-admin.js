@@ -328,13 +328,13 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
   var lhDateEl = document.getElementById("lhDateVal");
   lhDateEl.value = formatIsoDate(new Date());
 
-  // Generate crisp visible dark-gray repeating watermark PNG data URL
+  // 8-column small darker watermark tile for live preview
   var wmCanvas = document.createElement("canvas");
-  wmCanvas.width = 160; wmCanvas.height = 24;
+  wmCanvas.width = 152; wmCanvas.height = 20;
   var wmCtx = wmCanvas.getContext("2d");
-  wmCtx.fillStyle = "#2b2b2b";
-  wmCtx.font = "bold 12px Arial, sans-serif";
-  wmCtx.fillText("LAW ESSENCE", 6, 16);
+  wmCtx.fillStyle = "#191919";
+  wmCtx.font = "bold 10px Arial, sans-serif";
+  wmCtx.fillText("LAW ESSENCE", 10, 14);
   var wmTileUrl = wmCanvas.toDataURL("image/png");
 
   var sigCanvas = document.getElementById("sigPadCanvas");
@@ -431,13 +431,26 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
       var isFirst = idx === 0;
       var isLast = idx === textareas.length - 1;
       var headerHtml = isFirst ? (
-        '<div class="a4-top-row">' +
-          '<img src="logo.png?v=3" alt="" />' +
-          '<div><div class="a4-brand-title">LAW ESSENCE</div><div class="a4-brand-motto">Building a smarter legal generation</div></div>' +
-        '</div>' +
-        '<div class="a4-contact-right">E-MAIL: moderation.team.lawessence@gmail.com<br/>Contact: +91-9410779900</div>' +
-        '<div class="a4-meta-left">LETTER NUMBER- ' + letterNo + '<br/>DATE- ' + dispDate + '</div>' +
-        '<div class="a4-subject">' + subj + '</div>'
+        '<div style="border-top:2px solid #d4af37;padding-top:10px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1.5px solid #d4af37;">' +
+            '<div style="display:flex;align-items:center;gap:10px;">' +
+              '<img src="logo.png?v=3" alt="" style="width:48px;height:48px;border-radius:50%;border:1.5px solid #d4af37;background:#fff;" />' +
+              '<div>' +
+                '<div style="font-family:\'Cinzel\',serif;font-weight:700;font-size:1.35rem;letter-spacing:2px;color:#fff;line-height:1.05;">LAW ESSENCE</div>' +
+                '<div style="font-size:0.68rem;color:#d4af37;letter-spacing:0.6px;font-weight:600;">Building a smarter legal generation</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="text-align:right;font-size:0.58rem;color:#d1d5db;line-height:1.45;">' +
+              '<div>moderation.team.lawessence@gmail.com</div>' +
+              '<div>+91-9410779900 &bull; lawessence.pages.dev</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:space-between;font-size:0.65rem;font-weight:700;color:#fff;padding:7px 0;border-bottom:1px solid #333;">' +
+            '<span>LETTER NUMBER- ' + letterNo + '</span>' +
+            '<span>DATE- ' + dispDate + '</span>' +
+          '</div>' +
+          '<div class="a4-subject" style="margin:14px 0 12px;letter-spacing:0.8px;">' + subj + '</div>' +
+        '</div>'
       ) : (
         '<div style="display:flex;justify-content:space-between;font-size:0.65rem;color:#9ca3af;border-bottom:1px solid #333;padding-bottom:6px;margin-bottom:12px;">' +
           '<span>LAW ESSENCE &bull; ' + letterNo + '</span><span>Page ' + (idx + 1) + '</span>' +
@@ -449,11 +462,11 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
           (sigImgUrl ? '<img src="' + sigImgUrl + '" style="height:38px;width:auto;max-width:130px;object-fit:contain;margin-bottom:4px;" />' : '') +
           '<div style="font-weight:700;">' + signName + '</div>' +
           '<div style="color:#d1d5db;">' + signRole + '</div>' +
-          '<div style="color:#9ca3af;font-size:0.64rem;">Law Essence</div>' +
+          '<div style="color:#d4af37;font-size:0.64rem;font-weight:700;">Law Essence</div>' +
         '</div>'
       ) : '';
 
-      return '<div class="a4-black-sheet" style="background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:115px 17px;">' +
+      return '<div class="a4-black-sheet" style="background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:12.5% 18px;">' +
         '<div class="a4-content-layer">' + headerHtml + '<div class="a4-body-text">' + (ta.value || "Type notice content...") + '</div>' + signHtml + '</div>' +
       '</div>';
     }).join("");
@@ -476,88 +489,115 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, w, h);
 
-    // 2. Clearly Visible Full-Bleed Dark Gray Watermark Across Every Edge & Border
+    // 2. 8 Complete Columns of Small Darker Watermark ("LAW ESSENCE") Across Full Page & Borders
     ctx.save();
-    ctx.fillStyle = "#262626";
-    ctx.font = "bold 20px Arial, sans-serif";
-    var wmText = "LAW ESSENCE";
-    var stepX = 172, stepY = 28;
-    for (var y = 20; y < h + 28; y += stepY) {
-      for (var x = 8; x < w + 40; x += stepX) {
-        ctx.fillText(wmText, x, y);
+    ctx.fillStyle = "#191919";
+    ctx.font = "bold 14px Arial, sans-serif";
+    ctx.textAlign = "center";
+    var cols = 8;
+    var colW = w / cols; // 155px per column -> fits 14px "LAW ESSENCE" with clean spacing and zero edge clipping
+    var stepY = 24;
+    for (var y = 18; y < h + 20; y += stepY) {
+      for (var col = 0; col < cols; col++) {
+        ctx.fillText("LAW ESSENCE", (col + 0.5) * colW, y);
       }
     }
     ctx.restore();
 
-    var padX = 85;
-    var cursorY = 80;
+    var padX = 82;
 
     if (isFirst) {
+      // Top Gold Accent Bar
+      ctx.fillStyle = "#d4af37";
+      ctx.fillRect(padX, 52, w - padX * 2, 4);
+
+      var cursorY = 76;
+      // Circular Logo with Gold Ring
       if (logoImg) {
         ctx.save();
-        ctx.beginPath(); ctx.arc(padX + 68, cursorY + 68, 68, 0, Math.PI * 2); ctx.clip();
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(padX, cursorY, 136, 136);
-        ctx.drawImage(logoImg, padX, cursorY, 136, 136);
+        ctx.beginPath(); ctx.arc(padX + 56, cursorY + 56, 56, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(padX, cursorY, 112, 112);
+        ctx.drawImage(logoImg, padX, cursorY, 112, 112);
         ctx.restore();
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(padX + 56, cursorY + 56, 56, 0, Math.PI * 2); ctx.stroke();
       }
 
+      // Brand Name & Gold Motto on Left
+      ctx.textAlign = "left";
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 62px Georgia, serif";
-      ctx.fillText("LAW ESSENCE", padX + 162, cursorY + 62);
+      ctx.font = "bold 54px Georgia, serif";
+      ctx.fillText("LAW ESSENCE", padX + 136, cursorY + 52);
 
-      ctx.fillStyle = "#d1d5db";
-      ctx.font = "31px Arial, sans-serif";
-      ctx.fillText("Building a smarter legal generation", padX + 164, cursorY + 112);
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "bold 23px Arial, sans-serif";
+      ctx.fillText("Building a smarter legal generation", padX + 138, cursorY + 92);
 
-      cursorY += 156;
-      ctx.strokeStyle = "#a3a3a3";
-      ctx.lineWidth = 2;
+      // Contact Info Cleanly Aligned on Right Side of Header
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#e5e7eb";
+      ctx.font = "18px Arial, sans-serif";
+      ctx.fillText("E-MAIL: moderation.team.lawessence@gmail.com", w - padX, cursorY + 34);
+      ctx.fillText("Contact: +91-9410779900", w - padX, cursorY + 64);
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "bold 18px Arial, sans-serif";
+      ctx.fillText("lawessence.pages.dev", w - padX, cursorY + 94);
+
+      // Gold Divider Rule
+      cursorY += 134;
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
 
-      cursorY += 32;
-      ctx.fillStyle = "#f3f4f6";
-      ctx.font = "bold 21px Arial, sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText("E-MAIL: moderation.team.lawessence@gmail.com", w - padX, cursorY);
-      cursorY += 30;
-      ctx.fillText("Contact: +91-9410779900", w - padX, cursorY);
-
+      // LETTER NUMBER- (Left) and DATE- (Right) on One Clean Metadata Row
       cursorY += 36;
       ctx.textAlign = "left";
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 23px Arial, sans-serif";
+      ctx.font = "bold 22px Arial, sans-serif";
       ctx.fillText("LETTER NUMBER- " + meta.letterNo, padX, cursorY);
-      cursorY += 34;
-      ctx.fillText("DATE- " + meta.dispDate, padX, cursorY);
 
+      ctx.textAlign = "right";
+      ctx.fillText("DATE- " + meta.dispDate, w - padX, cursorY);
+
+      // Subtle Bottom Rule Under Metadata Row
+      cursorY += 18;
+      ctx.strokeStyle = "#333333";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
+
+      // Centered Underlined Subject Heading
       cursorY += 58;
       ctx.textAlign = "center";
-      ctx.font = "bold 28px Arial, sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 29px Arial, sans-serif";
       ctx.fillText(meta.subj.toUpperCase(), w / 2, cursorY);
       var subjW = ctx.measureText(meta.subj.toUpperCase()).width;
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo((w - subjW) / 2, cursorY + 6); ctx.lineTo((w + subjW) / 2, cursorY + 6); ctx.stroke();
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo((w - subjW) / 2, cursorY + 8); ctx.lineTo((w + subjW) / 2, cursorY + 8); ctx.stroke();
       ctx.textAlign = "left";
-      cursorY += 54;
+      cursorY += 56;
     } else {
+      var cursorY = 76;
       ctx.fillStyle = "#9ca3af";
-      ctx.font = "bold 20px Arial, sans-serif";
+      ctx.font = "bold 19px Arial, sans-serif";
       ctx.fillText("LAW ESSENCE  •  LETTER NUMBER- " + meta.letterNo, padX, cursorY);
       ctx.textAlign = "right";
       ctx.fillText("Page " + meta.pageNum, w - padX, cursorY);
       ctx.textAlign = "left";
-      cursorY += 20;
-      ctx.strokeStyle = "#4b5563";
+      cursorY += 18;
+      ctx.strokeStyle = "#d4af37";
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
       cursorY += 54;
     }
 
+    // White Notice Body Text
     ctx.fillStyle = "#ffffff";
-    ctx.font = "26px Arial, sans-serif";
+    ctx.font = "25px Arial, sans-serif";
     var maxTextW = w - padX * 2;
-    var lineH = 40;
+    var lineH = 39;
     var paragraphs = (pageText || "").split("\n");
     paragraphs.forEach(function(para) {
       var words = para.split(" ");
@@ -576,26 +616,31 @@ window.deletePremReq = async function(idx) { if (!confirm("Remove this completed
       cursorY += lineH;
     });
 
+    // Signatory Block & Bottom Gold Accent on Final Page
     if (isLast) {
-      var signBaseY = h - 120;
+      var signBaseY = h - 115;
       ctx.textAlign = "right";
       if (sigImg) {
-        var targetSigH = 84;
+        var targetSigH = 82;
         var ratio = sigImg.width && sigImg.height ? (sigImg.width / sigImg.height) : 2.2;
-        var targetSigW = Math.min(260, Math.round(targetSigH * ratio));
-        ctx.drawImage(sigImg, w - padX - targetSigW, signBaseY - 134, targetSigW, targetSigH);
+        var targetSigW = Math.min(250, Math.round(targetSigH * ratio));
+        ctx.drawImage(sigImg, w - padX - targetSigW, signBaseY - 130, targetSigW, targetSigH);
       }
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 25px Arial, sans-serif";
-      ctx.fillText(meta.signName, w - padX, signBaseY - 22);
+      ctx.font = "bold 24px Arial, sans-serif";
+      ctx.fillText(meta.signName, w - padX, signBaseY - 20);
       ctx.fillStyle = "#d1d5db";
-      ctx.font = "22px Arial, sans-serif";
+      ctx.font = "21px Arial, sans-serif";
       ctx.fillText(meta.signRole, w - padX, signBaseY + 10);
-      ctx.fillStyle = "#9ca3af";
-      ctx.font = "bold 20px Arial, sans-serif";
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "bold 19px Arial, sans-serif";
       ctx.fillText("Law Essence", w - padX, signBaseY + 38);
       ctx.textAlign = "left";
     }
+
+    // Bottom Gold Bar on Every Page
+    ctx.fillStyle = "#d4af37";
+    ctx.fillRect(padX, h - 54, w - padX * 2, 3);
 
     return c.toDataURL("image/jpeg", 0.90);
   }
@@ -759,4 +804,3 @@ document.getElementById("adminDirectPdfForm").addEventListener("submit", async f
   var savedMem = JSON.parse(localStorage.getItem("le_member_user") || "null");
   if (savedMem && savedMem.active) openMemberPanel(savedMem);
 })();
-
