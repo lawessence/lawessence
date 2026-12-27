@@ -117,60 +117,9 @@ document.getElementById("premiumLoginForm").addEventListener("submit", function(
   window.location.href = "premium.html";
 });
 
-// Crisp Local QR Code Renderer (No External Server / Zero CORS Issues)
-function ensureQrLib() {
-  return new Promise(function(resolve) {
-    if (typeof window.qrcode === "function") { resolve(true); return; }
-    var s = document.createElement("script");
-    s.src = "https://jsdelivr.net";
-    s.onload = function() { resolve(typeof window.qrcode === "function"); };
-    s.onerror = function() { resolve(false); };
-    document.head.appendChild(s);
-  });
-}
-
-async function renderWebsiteQrCanvas(targetCanvas, urlText) {
-  if (!targetCanvas) return;
-  var ctx = targetCanvas.getContext("2d");
-  var size = targetCanvas.width;
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, size, size);
-
-  var ok = await ensureQrLib();
-  if (ok && typeof window.qrcode === "function") {
-    var qr = window.qrcode(0, "M");
-    qr.addData(urlText || "https://pages.dev");
-    qr.make();
-    var count = qr.getModuleCount();
-    var pad = Math.round(size * 0.06);
-    var cell = (size - pad * 2) / count;
-    ctx.fillStyle = "#000000";
-    for (var r = 0; r < count; r++) {
-      for (var c = 0; c < count; c++) {
-        if (qr.isDark(r, c)) {
-          ctx.fillRect(Math.floor(pad + c * cell), Math.floor(pad + r * cell), Math.ceil(cell), Math.ceil(cell));
-        }
-      }
-    }
-  } else {
-    // Crisp deterministic matrix fallback if offline
-    ctx.fillStyle = "#000000";
-    var grid = 21, pad = 6, cell = (size - pad * 2) / grid;
-    function finder(ox, oy) {
-      ctx.fillRect(pad + ox * cell, pad + oy * cell, 7 * cell, 7 * cell);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(pad + (ox + 1) * cell, pad + (oy + 1) * cell, 5 * cell, 5 * cell);
-      ctx.fillStyle = "#000000";
-      ctx.fillRect(pad + (ox + 2) * cell, pad + (oy + 2) * cell, 3 * cell, 3 * cell);
-    }
-    finder(0, 0); finder(14, 0); finder(0, 14);
-    for (var r = 0; r < grid; r++) {
-      for (var c = 0; c < grid; c++) {
-        if ((r < 8 && c < 8) || (r < 8 && c > 12) || (r > 12 && c < 8)) continue;
-        if (((r * 17 + c * 31) % 3) === 0) ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
-      }
-    }
-  }
+function renderWebsiteQrCanvas(targetCanvas, urlText) {
+  if (!targetCanvas || typeof LE_QR === "undefined") return;
+  LE_QR.draw(targetCanvas, urlText || "https://pages.dev");
 }
 
 function loadSavedAuthSign() {
@@ -222,7 +171,6 @@ function loadImgSafe(src) {
   });
 }
 
-// High-Resolution 2x Retina Official ID Card PNG Download
 document.getElementById("downloadIdCardBtn").addEventListener("click", async function() {
   var member = JSON.parse(localStorage.getItem("le_member_user") || "null");
   if (!member) return;
@@ -230,8 +178,7 @@ document.getElementById("downloadIdCardBtn").addEventListener("click", async fun
   btn.disabled = true; btn.textContent = "Preparing High-Res ID Card...";
 
   try {
-    var scale = 2;
-    var W = 960, H = 520;
+    var scale = 2, W = 1000, H = 560;
     var canvas = document.createElement("canvas");
     canvas.width = W * scale; canvas.height = H * scale;
     var ctx = canvas.getContext("2d");
@@ -239,108 +186,140 @@ document.getElementById("downloadIdCardBtn").addEventListener("click", async fun
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
 
-    ctx.fillStyle = "#0d0d0d";
+    var bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, "#141414");
+    bgGrad.addColorStop(1, "#080808");
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = "#7a1c1c";
-    ctx.fillRect(0, 0, W, 118);
+    var hdrGrad = ctx.createLinearGradient(0, 0, W, 0);
+    hdrGrad.addColorStop(0, "#6e1414");
+    hdrGrad.addColorStop(1, "#450a0a");
+    ctx.fillStyle = hdrGrad;
+    ctx.fillRect(0, 0, W, 122);
 
     ctx.fillStyle = "#d4af37";
-    ctx.fillRect(0, 118, W, 5);
-
+    ctx.fillRect(0, 122, W, 4);
     ctx.strokeStyle = "#d4af37";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(3, 3, W - 6, H - 6);
+    ctx.lineWidth = 5;
+    ctx.strokeRect(2.5, 2.5, W - 5, H - 5);
+
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.fillRect(W - 220, 42, 180, 38);
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(W - 220, 42, 180, 38);
+    ctx.fillStyle = "#d4af37";
+    ctx.font = "bold 14px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("IDENTITY CARD", W - 130, 66);
+    ctx.textAlign = "left";
 
     var logoImg = await loadImgSafe("logo.png?v=3");
     if (logoImg) {
       ctx.save();
-      ctx.beginPath(); ctx.arc(76, 59, 36, 0, Math.PI * 2); ctx.clip();
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(40, 23, 72, 72);
-      ctx.drawImage(logoImg, 40, 23, 72, 72);
+      ctx.beginPath(); ctx.arc(78, 61, 38, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(40, 23, 76, 76);
+      ctx.drawImage(logoImg, 40, 23, 76, 76);
       ctx.restore();
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(78, 61, 38, 0, Math.PI * 2); ctx.stroke();
     }
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 32px Georgia, serif";
-    ctx.fillText("LAW ESSENCE", 132, 55);
-    ctx.fillStyle = "#e5e7eb";
+    ctx.font = "bold 34px Georgia, serif";
+    ctx.fillText("LAW ESSENCE", 136, 58);
+    ctx.fillStyle = "#f3f4f6";
     ctx.font = "16px Arial, sans-serif";
-    ctx.fillText("Building a smarter legal generation", 132, 84);
+    ctx.fillText("Building a smarter legal generation", 136, 86);
 
     var photoImg = await loadImgSafe(member.photoUrl || "logo.png?v=3");
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(40, 160, 192, 234);
-    if (photoImg) {
-      ctx.drawImage(photoImg, 44, 164, 184, 226);
-    }
-
-    var textX = 264;
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 17px Arial, sans-serif";
-    ctx.fillText("NAME:", textX, 192);
-    ctx.font = "17px Arial, sans-serif";
-    ctx.fillText(member.name || "", textX + 64, 192);
-
-    ctx.font = "bold 17px Arial, sans-serif";
-    ctx.fillText("DESIGNATION:", textX, 240);
-    ctx.font = "17px Arial, sans-serif";
-    ctx.fillText(member.role || "", textX + 132, 240);
-
-    ctx.font = "bold 17px Arial, sans-serif";
-    ctx.fillText("BRANCH:", textX, 288);
-    ctx.font = "17px Arial, sans-serif";
-    ctx.fillText(member.branchName || member.branchCode || "Head Office", textX + 86, 288);
-
-    ctx.font = "bold 17px Arial, sans-serif";
-    ctx.fillText("EMPLOYEE ID:", textX, 336);
-    ctx.fillStyle = "#d4af37";
-    ctx.font = "bold 19px monospace";
-    ctx.fillText(member.memberId || "", textX + 130, 336);
-
-    ctx.strokeStyle = "#2b2b2b";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(718, 152); ctx.lineTo(718, 435); ctx.stroke();
-
-    // Render crisp vector QR onto offscreen 280x280 canvas & draw on right side
-    var qrOff = document.createElement("canvas");
-    qrOff.width = 280; qrOff.height = 280;
-    await renderWebsiteQrCanvas(qrOff, "https://pages.dev");
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(764, 158, 134, 134);
+    ctx.fillRect(44, 166, 208, 264);
     ctx.strokeStyle = "#d4af37";
     ctx.lineWidth = 3;
-    ctx.strokeRect(764, 158, 134, 134);
-    ctx.drawImage(qrOff, 770, 164, 122, 122);
+    ctx.strokeRect(44, 166, 208, 264);
+    if (photoImg) {
+      ctx.drawImage(photoImg, 48, 170, 200, 256);
+    }
 
-    // Crisp aspect-ratio-preserved Authorized Signatory below QR
+    var cx = 286;
+    ctx.fillStyle = "#9ca3af"; ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("NAME", cx, 192);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 26px Arial, sans-serif";
+    ctx.fillText(member.name || "", cx, 222);
+
+    ctx.fillStyle = "#9ca3af"; ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("DESIGNATION", cx, 268);
+    ctx.fillStyle = "#f3f4f6"; ctx.font = "bold 20px Arial, sans-serif";
+    ctx.fillText(member.role || "", cx, 296);
+
+    ctx.fillStyle = "#9ca3af"; ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("BRANCH / JURISDICTION", cx, 344);
+    ctx.fillStyle = "#e5e7eb"; ctx.font = "18px Arial, sans-serif";
+    ctx.fillText(member.branchName || member.branchCode || "Head Office", cx, 370);
+
+    ctx.fillStyle = "#9ca3af"; ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("EMPLOYEE ID", cx, 408);
+    ctx.fillStyle = "#d4af37"; ctx.font = "bold 21px monospace";
+    ctx.fillText(member.memberId || "", cx, 434);
+
+    ctx.strokeStyle = "#262626";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(744, 162); ctx.lineTo(744, 444); ctx.stroke();
+
+    var qrOff = document.createElement("canvas");
+    qrOff.width = 320; qrOff.height = 320;
+    if (typeof LE_QR !== "undefined") LE_QR.draw(qrOff, "https://pages.dev");
+
+    var qrBoxX = 786, qrBoxY = 166, qrBoxS = 144;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(qrBoxX, qrBoxY, qrBoxS, qrBoxS);
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(qrBoxX, qrBoxY, qrBoxS, qrBoxS);
+    ctx.drawImage(qrOff, qrBoxX + 6, qrBoxY + 6, qrBoxS - 12, qrBoxS - 12);
+
+    var centerRightX = qrBoxX + qrBoxS / 2;
     var sigImgEl = document.getElementById("idSignPreviewImg");
     var sigSrc = (sigImgEl && sigImgEl.src && sigImgEl.style.display !== "none") ? sigImgEl.src : (localStorage.getItem("le_auth_id_sign") || "");
     var sigImg = sigSrc ? await loadImgSafe(sigSrc) : null;
     if (sigImg && sigImg.width && sigImg.height) {
-      var targetH = 54;
+      var targetH = 52;
       var ratio = sigImg.width / sigImg.height;
-      var targetW = Math.min(176, Math.round(targetH * ratio));
-      ctx.drawImage(sigImg, Math.round(831 - targetW / 2), 314, targetW, targetH);
+      var targetW = Math.min(180, Math.round(targetH * ratio));
+      ctx.drawImage(sigImg, Math.round(centerRightX - targetW / 2), 342, targetW, targetH);
     } else {
       ctx.fillStyle = "#ffffff";
       ctx.font = "italic 24px Georgia, serif";
       ctx.textAlign = "center";
-      ctx.fillText("Ved Dixit", 831, 356);
+      ctx.fillText("Ved Dixit", centerRightX, 384);
     }
 
-    ctx.strokeStyle = "#6b7280";
+    ctx.strokeStyle = "#525252";
     ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(752, 376); ctx.lineTo(910, 376); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(772, 404); ctx.lineTo(944, 404); ctx.stroke();
 
     ctx.fillStyle = "#d4af37";
     ctx.font = "bold 13px Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("Authorized Signatory", 831, 395);
+    ctx.fillText("Authorized Signatory", centerRightX, 424);
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#141414";
+    ctx.fillRect(4, H - 48, W - 8, 44);
+    ctx.strokeStyle = "#262626";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(4, H - 48); ctx.lineTo(W - 4, H - 48); ctx.stroke();
+
     ctx.fillStyle = "#9ca3af";
-    ctx.font = "11px Arial, sans-serif";
-    ctx.fillText("lawessence.pages.dev", 831, 413);
+    ctx.font = "14px Arial, sans-serif";
+    ctx.fillText("Official Personnel Credential  •  Law Essence", 44, H - 20);
+    ctx.fillStyle = "#d4af37";
+    ctx.font = "bold 14px Arial, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("lawessence.pages.dev", W - 44, H - 20);
     ctx.textAlign = "left";
 
     var link = document.createElement("a");
