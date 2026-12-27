@@ -5,74 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law Essence Premium | Exclusive Legal Hub</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=60" />
+  <link rel="stylesheet" href="style.css?v=65" />
   <style>
-    .prem-hero {
-      background: linear-gradient(135deg, #0a0a0a 0%, #2a0808 65%, #4a0e0e 100%);
-      color: #fff; padding: 34px 5%; border-bottom: 4px solid #d4af37;
-    }
-    .prem-badge {
-      display: inline-block; background: #d4af37; color: #111;
-      font-weight: 800; font-size: 0.78rem; padding: 4px 12px;
-      border-radius: 999px; letter-spacing: 1px; text-transform: uppercase;
-    }
-    .prem-layout {
-      display: grid; grid-template-columns: 280px 1fr; gap: 28px;
-      max-width: 1200px; margin: 0 auto; padding: 32px 5% 60px;
-      align-items: start;
-    }
-    .prem-account-card {
-      background: #0d0d0d; color: #fff; border-radius: 8px;
-      border: 1.5px solid #d4af37; padding: 22px; position: sticky; top: 82px;
-    }
-    .prem-account-card h3 {
-      font-family: 'Cinzel', serif; color: #d4af37; font-size: 1.15rem;
-      border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 14px;
-    }
+    .prem-hero { background: linear-gradient(135deg, #0a0a0a 0%, #2a0808 65%, #4a0e0e 100%); color: #fff; padding: 34px 5%; border-bottom: 4px solid #d4af37; }
+    .prem-badge { display: inline-block; background: #d4af37; color: #111; font-weight: 800; font-size: 0.78rem; padding: 4px 12px; border-radius: 999px; letter-spacing: 1px; text-transform: uppercase; }
+    .prem-layout { display: grid; grid-template-columns: 280px 1fr; gap: 28px; max-width: 1200px; margin: 0 auto; padding: 32px 5% 60px; align-items: start; }
+    .prem-account-card { background: #0d0d0d; color: #fff; border-radius: 8px; border: 1.5px solid #d4af37; padding: 22px; position: sticky; top: 82px; }
+    .prem-account-card h3 { font-family: 'Cinzel', serif; color: #d4af37; font-size: 1.15rem; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 14px; }
     .acc-row { margin-bottom: 12px; font-size: 0.88rem; }
     .acc-row span { display: block; color: #9ca3af; font-size: 0.74rem; text-transform: uppercase; }
     .acc-row strong { color: #fff; word-break: break-all; }
-    .prem-section-box {
-      background: #fff; border: 1px solid #dcdcdc; border-top: 6px solid #d4af37;
-      border-radius: 6px; padding: 26px; margin-bottom: 28px;
-    }
-    .prem-section-box h2 {
-      font-family: 'Oswald', sans-serif; font-size: 1.45rem;
-      text-transform: uppercase; color: #111; margin-bottom: 8px;
-    }
-    .sla-warning {
-      background: #fef2f2; border: 2px solid #7a1c1c; border-left: 8px solid #7a1c1c;
-      color: #7a1c1c; padding: 14px 18px; border-radius: 5px;
-      font-size: 0.96rem; margin: 14px 0 18px; line-height: 1.55;
-    }
+    .prem-section-box { background: #fff; border: 1px solid #dcdcdc; border-top: 6px solid #d4af37; border-radius: 6px; padding: 26px; margin-bottom: 28px; }
+    .prem-section-box h2 { font-family: 'Oswald', sans-serif; font-size: 1.45rem; text-transform: uppercase; color: #111; margin-bottom: 8px; }
+    .sla-warning { background: #fef2f2; border: 2px solid #7a1c1c; border-left: 8px solid #7a1c1c; color: #7a1c1c; padding: 14px 18px; border-radius: 5px; font-size: 0.96rem; margin: 14px 0 18px; line-height: 1.55; }
     .prem-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
-    .prem-field label {
-      display: block; font-weight: 700; font-size: 0.84rem;
-      text-transform: uppercase; margin-bottom: 6px; color: #111;
-    }
-    .prem-field select, .prem-field textarea {
-      width: 100%; padding: 11px 12px; border: 1.5px solid #181818;
-      border-radius: 5px; font-family: inherit; font-size: 0.95rem;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, #d4af37, #b8860b); color: #111;
-      border: none; padding: 12px 24px; border-radius: 5px; font-weight: 800;
-      font-size: 0.96rem; cursor: pointer; text-transform: uppercase;
-    }
+    .prem-field label { display: block; font-weight: 700; font-size: 0.84rem; text-transform: uppercase; margin-bottom: 6px; color: #111; }
+    .prem-field select, .prem-field textarea { width: 100%; padding: 11px 12px; border: 1.5px solid #181818; border-radius: 5px; font-family: inherit; font-size: 0.95rem; }
+    .btn-gold { background: linear-gradient(135deg, #d4af37, #b8860b); color: #111; border: none; padding: 12px 24px; border-radius: 5px; font-weight: 800; font-size: 0.96rem; cursor: pointer; text-transform: uppercase; }
     .btn-gold:hover { filter: brightness(1.08); }
     .prem-res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 14px; }
-    .prem-res-card {
-      border: 1.5px solid #d4af37; background: #fffdf5;
-      border-radius: 6px; padding: 18px;
-    }
-    .prem-receipt {
-      display: none; margin-top: 18px; padding: 18px; background: #ecfdf5;
-      border: 2px solid #059669; color: #065f46; border-radius: 6px;
-    }
-    @media (max-width: 860px) {
-      .prem-layout, .prem-form-grid, .prem-res-grid { grid-template-columns: 1fr; }
-      .prem-account-card { position: static; }
-    }
+    .prem-res-card { border: 1.5px solid #d4af37; background: #fffdf5; border-radius: 6px; padding: 18px; }
+    .prem-receipt { display: none; margin-top: 18px; padding: 18px; background: #ecfdf5; border: 2px solid #059669; color: #065f46; border-radius: 6px; }
+    @media (max-width: 860px) { .prem-layout, .prem-form-grid, .prem-res-grid { grid-template-columns: 1fr; } .prem-account-card { position: static; } }
   </style>
 </head>
 <body>
@@ -113,7 +67,7 @@
       <div class="acc-row"><span>Subscriber Name</span><strong id="sidePremName">—</strong></div>
       <div class="acc-row"><span>Premium Username</span><strong id="sidePremUser" style="color:#d4af37;">—</strong></div>
       <div class="acc-row"><span>Allotted Password</span><strong id="sidePremPass">—</strong></div>
-      <div class="acc-row"><span>Plan &amp; Fee</span><strong>1 Month &bull; &#8377;99</strong></div>
+      <div class="acc-row"><span>Plan &amp; Fee</span><strong>1 Month &bull; &#8377;0 (Free Launch Offer)</strong></div>
       <div class="acc-row"><span>Valid Until</span><strong id="sidePremExpiry" style="color:#4ade80;">—</strong></div>
       <div class="acc-row" style="margin-bottom:0;"><span>Registered Contact</span><strong id="sidePremContact">—</strong></div>
     </aside>
@@ -177,9 +131,9 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=60"></script>
-  <script src="premium-data.js?v=60"></script>
-  <script src="news-data.js?v=60"></script>
-  <script src="premium.js?v=60"></script>
+  <script src="footer.js?v=65"></script>
+  <script src="premium-data.js?v=65"></script>
+  <script src="news-data.js?v=65"></script>
+  <script src="premium.js?v=65"></script>
 </body>
 </html>
