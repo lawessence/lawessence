@@ -1,74 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="google-site-verification" content="t4b9yxfl_Fm0rXutmZAK05KC2XHMPl2x2B8jnmx9Lu0" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Law Essence | Legal Portal</title>
-  <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=86" />
-  <style>
-    .home-notices-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-top: 18px;
-    }
-    .home-notice-box {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-left: 4px solid #7a1c1c;
-      border-radius: 6px;
-      padding: 22px 24px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .home-notice-tag {
-      display: inline-block;
-      align-self: flex-start;
-      background: #fdf2f2;
-      color: #7a1c1c;
-      border: 1px solid #f5c2c2;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
-    }
-    .home-notice-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #111827;
-      margin: 2px 0;
-      word-break: break-word;
-    }
-    .home-notice-date {
-      font-size: 0.88rem;
-      color: #4b5563;
-      margin: 0;
-    }
-    .home-notice-link {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #7a1c1c;
-      text-decoration: none;
-      margin-top: 4px;
-      display: inline-block;
-    }
-    .home-notice-link:hover {
-      text-decoration: underline;
-    }
-    @media (max-width: 768px) {
-      .home-notices-grid {
-        grid-template-columns: 1fr;
+  <title>Law Essence | Building a smarter legal generation</title>
+  <meta name="description" content="Law Essence is an Indian legal education and research platform offering daily Supreme Court and High Court news updates, structured law notes, verified Bare Acts, and legal analysis." />
+  <meta property="og:site_name" content="Law Essence" />
+  <meta property="og:title" content="Law Essence | Building a smarter legal generation" />
+  <meta property="og:description" content="Law Essence is an Indian legal education and research platform offering daily Supreme Court and High Court news updates, structured law notes, verified Bare Acts, and legal analysis." />
+  <meta property="og:image" content="https://pages.dev" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png?v=3" />
+  <link rel="apple-touch-icon" href="/logo.png?v=3" />
+  <link rel="stylesheet" href="style.css?v=71" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Law Essence",
+        "alternateName": "Law Essence India",
+        "url": "https://pages.dev"
+      },
+      {
+        "@type": "Organization",
+        "name": "Law Essence",
+        "url": "https://pages.dev",
+        "logo": "https://pages.dev",
+        "description": "Law Essence is an Indian legal education and research initiative providing daily Supreme Court and High Court updates, structured law notes, and Bare Acts.",
+        "sameAs": [
+          "https://instagram.com",
+          "https://x.com_",
+          "https://t.me"
+        ]
       }
-    }
-  </style>
+    ]
+  }
+  </script>
 </head>
 <body>
+
   <nav class="navbar">
     <a href="index.html" class="brand-nav">
       <span class="brand-nav-logo"><img src="logo.png?v=3" width="38" height="38" alt="" /></span>
@@ -81,133 +53,246 @@
         <li><a href="notes.html">Notes</a></li>
         <li><a href="bare-acts.html">Bare Acts</a></li>
         <li><a href="research.html">Research</a></li>
-        <li><a href="portal.html"><span class="pfp-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></span><span>Login</span></a></li>
+        <li>
+          <a href="portal.html">
+            <span class="pfp-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+            </span>
+            <span>Login</span>
+          </a>
+        </li>
       </ul>
+      <div class="nav-search">
+        <input type="text" id="siteSearchInput" placeholder="Search news, acts, notes..." autocomplete="off" />
+        <button type="button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+        <div id="searchResultsBox" class="search-results-box"></div>
+      </div>
     </div>
   </nav>
 
   <header class="hero">
-    <div class="hero-logo-box"><img src="logo.png?v=3" width="130" height="130" alt="" /></div>
-    <h1>LAW ESSENCE</h1>
-    <p>Empowering law students with structured legal resources</p>
+    <div class="logo-emblem">
+      <img src="logo.png?v=3" width="130" height="130" alt="" />
+    </div>
+    <div class="hero-text">
+      <h1>LAW ESSENCE</h1>
+      <p>Building a smarter legal generation</p>
+    </div>
   </header>
 
-  <main class="container">
-    <section id="homeLatestSliderSection" style="margin-bottom:44px;">
-      <h2 class="section-title">LATEST LEGAL UPDATES</h2>
-      <div id="homeUpdatesSliderWrap"></div>
-      <div style="text-align:center;margin-top:16px;">
-        <a href="news.html" style="font-weight:700;color:#7a1c1c;text-decoration:underline;">See More Latest Updates &rarr;</a>
-      </div>
-    </section>
+  <hr class="section-line" />
 
-    <section style="margin-bottom:48px;">
-      <h2 class="section-title">RESOURCES</h2>
-      <div class="cards-grid">
-        <article class="card">
-          <h3>Study Notes</h3>
-          <ul>
-            <li>Structured legal summaries</li>
-            <li>Clear topic breakdowns</li>
-            <li>Built for exam preparation</li>
-          </ul>
-          <a href="notes.html" class="btn-link">Explore Notes &rarr;</a>
-        </article>
-        <article class="card">
-          <h3>Legal News</h3>
-          <ul>
-            <li>Supreme Court &amp; High Court rulings</li>
-            <li>Key statutory updates</li>
-            <li>Daily legal developments</li>
-          </ul>
-          <a href="news.html" class="btn-link">Read Legal News &rarr;</a>
-        </article>
-        <article class="card">
-          <h3>Bare Acts</h3>
-          <ul>
-            <li>Verified statutory texts</li>
-            <li>Central &amp; state legislation</li>
-            <li>Quick reference PDFs</li>
-          </ul>
-          <a href="bare-acts.html" class="btn-link">Browse Bare Acts &rarr;</a>
-        </article>
-        <article class="card">
-          <h3>Research Papers</h3>
-          <ul>
-            <li>In-depth legal commentary</li>
-            <li>Policy &amp; case analysis</li>
-            <li>Academic perspectives</li>
-          </ul>
-          <a href="research.html" class="btn-link">Explore Research &rarr;</a>
-        </article>
-      </div>
-    </section>
+  <section class="container">
+    <h2 class="section-title">Latest Legal Updates</h2>
+    <div class="updates-grid" id="homeLatestUpdates"></div>
+    <div class="center-link">
+      <a href="news.html">See More Latest Updates &rarr;</a>
+    </div>
+  </section>
 
-    <section class="about-section" style="margin-bottom:48px;">
-      <h2 class="section-title">ABOUT LAW ESSENCE</h2>
-      <p>Law Essence is a digital legal repository built to make Indian law accessible, structured, and practical for students and young professionals.</p>
-    </section>
+  <hr class="section-line" />
 
-    <section style="margin-bottom:48px;">
-      <h2 class="section-title">NOTICES FROM THE OFFICE OF LAW ESSENCE</h2>
-      <div class="home-notices-grid" id="homeNoticesGrid"></div>
-      <div style="text-align:center;margin-top:18px;">
-        <a href="updates.html" style="font-weight:700;color:#7a1c1c;text-decoration:underline;">See More Notices &rarr;</a>
-      </div>
-    </section>
+  <section class="container">
+    <h2 class="section-title">Resources</h2>
+    <div class="resources-grid">
 
-    <section>
-      <h2 class="section-title">CONTACT AND COPYRIGHT</h2>
-      <div class="home-notices-grid">
-        <div class="home-notice-box">
+      <div class="resource-card">
+        <div class="resource-content">
           <div>
-            <span class="home-notice-tag">LEGAL &amp; IP POLICY</span>
-            <h3 class="home-notice-title">Terms of Use &amp; Copyright</h3>
-            <p class="home-notice-date">Read copyright protections, bare act rules, and DMCA policies.</p>
+            <h3>Legal Notes &amp; Study Material</h3>
+            <div class="resource-underline"></div>
+            <ul>
+              <li>Structured and comprehensive legal notes.</li>
+              <li>Simplified explanations of complex legal concepts.</li>
+              <li>Designed for students and aspiring legal professionals.</li>
+            </ul>
           </div>
-          <a href="terms.html" class="home-notice-link">Read Terms &amp; Policy &rarr;</a>
+          <a href="notes.html" class="resource-cta">Explore Notes &rarr;</a>
         </div>
-        <div class="home-notice-box">
-          <div>
-            <span class="home-notice-tag">GET IN TOUCH</span>
-            <h3 class="home-notice-title">Contact Team Law Essence</h3>
-            <p class="home-notice-date">Reach out via email, WhatsApp, Telegram, or inquiry form.</p>
+        <a href="notes.html" class="doc-preview" title="View Legal Notes">
+          <div class="doc-header-maroon">CONSTITUTIONAL LAW NOTES</div>
+          <div class="doc-caption">1. Introduction</div>
+          <div class="doc-lines">
+            <span></span><span></span><span></span><span></span><span></span>
           </div>
-          <a href="contact.html" class="home-notice-link">Open Contact Us &rarr;</a>
-        </div>
+          <div class="doc-caption">2. Historical Background</div>
+        </a>
       </div>
-    </section>
-  </main>
 
-  <footer><p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p></footer>
+      <div class="resource-card">
+        <div class="resource-content">
+          <div>
+            <h3>Legal News &amp; Updates</h3>
+            <div class="resource-underline"></div>
+            <ul>
+              <li>Latest developments in the Indian legal system.</li>
+              <li>Important Supreme Court and High Court judgments.</li>
+              <li>Legislative changes and important legal developments.</li>
+            </ul>
+          </div>
+          <a href="news.html" class="resource-cta">Read Legal News &rarr;</a>
+        </div>
+        <a href="news.html" class="doc-preview" title="View Top 50 Latest News">
+          <div class="doc-banner-sc">SUPREME COURT OF INDIA</div>
+          <div class="doc-caption">Latest Legal News</div>
+          <div class="doc-lines">
+            <span></span><span></span><span></span>
+          </div>
+        </a>
+      </div>
 
-  <script src="footer.js?v=86"></script>
-  <script src="notices-data.js?v=86"></script>
-  <script src="news-data.js?v=86"></script>
+      <div class="resource-card">
+        <div class="resource-content">
+          <div>
+            <h3>Bare Acts &amp; Legislation</h3>
+            <div class="resource-underline"></div>
+            <ul>
+              <li>Access to important Indian Bare Acts.</li>
+              <li>Central legislation and statutory provisions.</li>
+              <li>Reliable reference material for legal studies.</li>
+            </ul>
+          </div>
+          <a href="bare-acts.html" class="resource-cta">Browse Bare Acts &rarr;</a>
+        </div>
+        <a href="bare-acts.html" class="doc-preview" title="View Bare Acts">
+          <div class="doc-header-gazette">भारत का राजपत्र<br/>The Gazette of India</div>
+          <div class="doc-lines">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="doc-caption" style="text-align:center;">BNS, 2023 • CONSTITUTION</div>
+        </a>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-content">
+          <div>
+            <h3>Research &amp; Legal Analysis</h3>
+            <div class="resource-underline"></div>
+            <ul>
+              <li>Research-based legal articles and publications.</li>
+              <li>Analysis of important legal issues and developments.</li>
+              <li>Resources to encourage critical legal thinking.</li>
+            </ul>
+          </div>
+          <a href="research.html" class="resource-cta">Explore Research &rarr;</a>
+        </div>
+        <a href="research.html" class="doc-preview" title="View Research">
+          <div class="doc-header-maroon">LEGAL RESEARCH BRIEF</div>
+          <div class="doc-lines">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="doc-caption">Case &amp; Policy Analysis</div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-line" />
+
+  <section class="container">
+    <h2 class="section-title">About Law Essence</h2>
+    <div class="about-box">
+      <div class="about-copy">
+        <p>Law Essence is a premier digital repository dedicated to cultivating the next generation of legal minds. Founded on the principle that legal education should be structured, accessible, and dynamic, we provide high-quality resources to simplify your academic journey. From real-time legal news analysis to exhaustive study notes, verified bare acts, and rigorous research insights, we cover every facet of a law student's needs. We strip away the academic clutter to deliver the true essence of the law, helping you build a rock-solid foundation for your future career.</p>
+        <p>The Team at Law Essence is committed to guiding you every step of the way toward legal excellence.</p>
+      </div>
+      <div class="about-brand">
+        <div class="logo-emblem">
+          <img src="logo.png?v=3" width="130" height="130" alt="" />
+        </div>
+        <div class="handle">@lawessence_</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-line" />
+
+  <section class="container">
+    <h2 class="section-title">Notices From The Office Of Law Essence</h2>
+    <div class="two-col-cards" id="homeNoticesContainer"></div>
+    <div class="center-link">
+      <a href="updates.html">See More Notices &rarr;</a>
+    </div>
+  </section>
+
+  <hr class="section-line" />
+
+  <section class="container">
+    <h2 class="section-title">Contact And Copyright</h2>
+    <div class="two-col-cards">
+      <a href="terms.html" class="action-card">
+        <div>
+          <span class="action-card-badge">Legal &amp; IP Policy</span>
+          <h3>Terms of Use, Copyright &amp; Trademark</h3>
+          <p>Read full copyright protections, public domain bare act rules, and DMCA policies.</p>
+        </div>
+        <span class="action-card-link">Read Terms &amp; Trademark Policy &rarr;</span>
+      </a>
+
+      <a href="contact.html" class="action-card">
+        <div>
+          <span class="action-card-badge">Get In Touch</span>
+          <h3>Contact Team Law Essence</h3>
+          <p>Reach out via email, WhatsApp, Telegram, or submit an inquiry through our Google Form.</p>
+        </div>
+        <span class="action-card-link">Open Contact Us &amp; Form &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="footer.js?v=71"></script>
+  <script src="notices-data.js?v=71"></script>
+  <script src="news-data.js?v=71"></script>
+  <script src="search.js?v=71"></script>
   <script>
-    (function renderHomeNotices() {
-      var grid = document.getElementById("homeNoticesGrid");
-      if (!grid) return;
-      var list = typeof OFFICIAL_NOTICES !== "undefined" ? OFFICIAL_NOTICES.slice(0, 2) : [];
-      if (list.length === 0) {
-        grid.innerHTML = '<div class="home-notice-box"><p class="home-notice-date">No official notices published yet.</p></div>';
-        return;
-      }
-      grid.innerHTML = list.map(function(n) {
-        var href = n.pdfUrl || n.link || "updates.html";
-        var target = n.pdfUrl ? ' target="_blank" rel="noopener"' : '';
-        var linkText = n.pdfUrl ? "View Notice PDF &rarr;" : "Read Notice &rarr;";
-        return '<article class="home-notice-box">' +
-          '<div>' +
-            '<span class="home-notice-tag">' + (n.badge || "OFFICIAL NOTICE") + '</span>' +
-            '<h3 class="home-notice-title">' + (n.title || "Official Notice") + '</h3>' +
-            '<p class="home-notice-date">Dated: ' + (n.date || "") + '</p>' +
+    var homeGrid = document.getElementById("homeLatestUpdates");
+    if (homeGrid && typeof ALL_LEGAL_NEWS !== "undefined") {
+      var top50 = ALL_LEGAL_NEWS
+        .filter(function(item) { return item.postedDate >= "2026-07-01" && (item.section || "news") === "news"; })
+        .sort(function(a, b) { return new Date(b.postedDate) - new Date(a.postedDate); })
+        .slice(0, 50);
+
+      homeGrid.innerHTML = top50.slice(0, 4).map(function(item) {
+        return '<article class="update-card">' +
+          '<a href="article.html?id=' + item.id + '" class="update-photo-wrap">' +
+            '<img src="' + item.image + '" alt="" onerror="this.style.display=\'none\';" />' +
+            '<span class="update-tag">' + item.year + ' &bull; ' + item.category + '</span>' +
+          '</a>' +
+          '<div class="update-body">' +
+            '<span class="update-date">' + item.date + '</span>' +
+            '<h3><a href="article.html?id=' + item.id + '">' + item.title + '</a></h3>' +
+            '<p>' + item.summary + '</p>' +
           '</div>' +
-          '<a href="' + href + '" class="home-notice-link"' + target + '>' + linkText + '</a>' +
         '</article>';
       }).join("");
-    })();
+    }
+
+    var homeNotices = document.getElementById("homeNoticesContainer");
+    if (homeNotices && typeof OFFICIAL_NOTICES !== "undefined") {
+      homeNotices.innerHTML = OFFICIAL_NOTICES.slice(0, 2).map(function(n) {
+        var href = n.pdfUrl || n.link || "updates.html";
+        var target = n.pdfUrl ? ' target="_blank" rel="noopener"' : "";
+        var cta = n.pdfUrl ? "View Notice PDF &rarr;" : "View Notice &rarr;";
+        return '<a href="' + href + '"' + target + ' class="action-card">' +
+          '<div>' +
+            '<span class="action-card-badge">' + n.badge + '</span>' +
+            '<h3>' + n.title + '</h3>' +
+            '<p>' + n.summary + '</p>' +
+          '</div>' +
+          '<span class="action-card-link">' + cta + '</span>' +
+        '</a>';
+      }).join("");
+    }
   </script>
-  <script src="script.js?v=86"></script>
+  <script src="premium-guard.js?v=71"></script>
 </body>
 </html>
