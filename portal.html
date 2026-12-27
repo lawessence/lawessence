@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law Essence Portal | Premium, Employee &amp; Admin</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=79" />
-  <link rel="stylesheet" href="portal.css?v=79" />
+  <link rel="stylesheet" href="style.css?v=80" />
+  <link rel="stylesheet" href="portal.css?v=80" />
   <script src="https://cloudflare.com"></script>
   <style>
     .prem-admin-split {
@@ -64,7 +64,7 @@
       padding: 8px;
       margin-top: 6px;
     }
-    #sigPadCanvas {
+    #sigPadCanvas, #adminIdSigCanvas {
       width: 100%;
       height: 110px;
       background: #000000;
@@ -175,8 +175,74 @@
       font-size: 0.72rem;
       color: #ffffff;
     }
+    .id-card-wrap {
+      max-width: 620px;
+      background: #0d0d0d;
+      color: #ffffff;
+      border: 2.5px solid #d4af37;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    }
+    .id-card-top {
+      background: #7a1c1c;
+      border-bottom: 3px solid #d4af37;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .id-card-top img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      object-fit: cover;
+    }
+    .id-card-body {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .id-photo {
+      width: 112px;
+      height: 136px;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      border-radius: 6px;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .id-right-verify {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-left: 1px solid #2b2b2b;
+      padding-left: 16px;
+      text-align: center;
+    }
+    .id-qr-box {
+      background: #ffffff;
+      padding: 5px;
+      border-radius: 5px;
+      border: 1.5px solid #d4af37;
+      line-height: 0;
+    }
+    .id-sign-block {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #d1d5db;
+    }
     @media (max-width: 1024px) {
       .prem-admin-split, .lh-studio-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .id-right-verify { border-left: none; border-top: 1px solid #2b2b2b; padding-left: 0; padding-top: 12px; width: 100%; flex-direction: row; justify-content: space-around; }
     }
   </style>
 </head>
@@ -324,7 +390,19 @@
               <div id="adminMemberStatus" class="status-banner"></div>
             </form>
 
-            <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:26px 0 10px;">1B. Add New District / Branch</h3>
+            <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:26px 0 10px;">1B. Authorized Signatory Stamp for Employee ID Cards</h3>
+            <p style="font-size:0.86rem;color:#4b5563;margin-bottom:8px;">Draw or upload your signature below to stamp it automatically onto every Employee ID Card.</p>
+            <div class="sig-pad-wrap" style="max-width:440px;">
+              <canvas id="adminIdSigCanvas" width="420" height="110"></canvas>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" id="clearAdminIdSigBtn" style="padding:4px 10px;font-size:0.78rem;">Clear</button>
+                <input type="file" id="uploadAdminIdSigInput" accept="image/*" style="color:#fff;font-size:0.78rem;" />
+                <button type="button" class="btn-gold" id="saveAdminIdSigBtn" style="padding:5px 12px;font-size:0.78rem;">Save ID Sign</button>
+              </div>
+            </div>
+            <div id="idSigSavedStatus" class="status-banner"></div>
+
+            <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:26px 0 10px;">1C. Add New District / Branch</h3>
             <form id="addBranchForm" style="display:grid;grid-template-columns:1fr 180px auto;gap:12px;align-items:end;">
               <div class="field-group" style="margin:0;"><label for="newBranchName">District / Branch Name</label><input type="text" id="newBranchName" placeholder="e.g. Almora" required /></div>
               <div class="field-group" style="margin:0;"><label for="newBranchCode">3-Letter Code</label><input type="text" id="newBranchCode" maxlength="3" placeholder="e.g. alm" required /></div>
@@ -333,7 +411,7 @@
             <div id="branchAddStatus" class="status-banner"></div>
 
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:26px 0 8px;">
-              <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:0;">1C. Complete Employee Directory</h3>
+              <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:0;">1D. Complete Employee Directory</h3>
               <select id="filterEmpBranchSelect" style="padding:7px 12px;border:1.5px solid #181818;border-radius:4px;font-weight:600;"></select>
             </div>
             <table class="data-table"><thead><tr><th>Employee ID &amp; Name</th><th>Branch</th><th>Login Credentials</th><th>Status</th><th>Control</th></tr></thead><tbody id="membersTableBody"></tbody></table>
@@ -479,14 +557,32 @@
       <div id="idCardWorkspace" class="workspace-card" style="display:none;">
         <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:16px;">Official Law Essence Employee ID Card</h2>
         <div class="id-card-wrap">
-          <div class="id-card-top"><img src="logo.png?v=3" alt="Law Essence" /><div><div style="font-family:'Cinzel',serif;font-weight:700;font-size:1.2rem;letter-spacing:1.5px;">LAW ESSENCE</div><div style="font-size:0.75rem;color:#ccc;">Building a smarter legal generation</div></div></div>
+          <div class="id-card-top">
+            <img src="logo.png?v=3" alt="Law Essence" />
+            <div>
+              <div style="font-family:'Cinzel',serif;font-weight:700;font-size:1.25rem;letter-spacing:1.5px;">LAW ESSENCE</div>
+              <div style="font-size:0.75rem;color:#e5e7eb;">Building a smarter legal generation</div>
+            </div>
+          </div>
           <div class="id-card-body">
-            <img id="idPhotoPreview" class="id-photo" src="logo.png?v=3" alt="Employee Photo" />
-            <div style="font-size:0.9rem;line-height:1.7;">
-              <div><strong>NAME:</strong> <span id="cardMemberName"></span></div>
-              <div><strong>DESIGNATION:</strong> <span id="cardMemberRole"></span></div>
-              <div><strong>BRANCH:</strong> <span id="cardMemberBranch"></span></div>
-              <div><strong>EMPLOYEE ID:</strong> <span id="cardMemberId" style="color:#d4af37;font-weight:700;"></span></div>
+            <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:240px;">
+              <img id="idPhotoPreview" class="id-photo" src="logo.png?v=3" alt="Employee Photo" />
+              <div style="font-size:0.88rem;line-height:1.75;">
+                <div><strong>NAME:</strong> <span id="cardMemberName"></span></div>
+                <div><strong>DESIGNATION:</strong> <span id="cardMemberRole"></span></div>
+                <div><strong>BRANCH:</strong> <span id="cardMemberBranch"></span></div>
+                <div><strong>EMPLOYEE ID:</strong> <span id="cardMemberId" style="color:#d4af37;font-weight:700;"></span></div>
+              </div>
+            </div>
+            <div class="id-right-verify">
+              <div class="id-qr-box">
+                <img id="idQrPreviewImg" src="https://qrserver.com" width="76" height="76" alt="Verify Law Essence" />
+              </div>
+              <div class="id-sign-block">
+                <img id="idSignPreviewImg" src="" alt="Authorized Sign" style="max-height:36px;max-width:110px;display:none;margin:0 auto 2px;" />
+                <div id="idSignFallbackText" style="font-family:'Georgia',serif;font-style:italic;font-size:0.95rem;color:#ffffff;">Ved Dixit</div>
+                <div style="border-top:1px solid #6b7280;padding-top:2px;font-size:0.65rem;color:#d4af37;font-weight:700;">Authorized Signatory</div>
+              </div>
             </div>
           </div>
         </div>
@@ -532,15 +628,15 @@
 
   <footer><p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p></footer>
 
-  <script src="footer.js?v=79"></script>
-  <script src="branches-data.js?v=79"></script>
-  <script src="premium-data.js?v=79"></script>
-  <script src="inquiries-data.js?v=79"></script>
-  <script src="notices-data.js?v=79"></script>
-  <script src="members-data.js?v=79"></script>
-  <script src="news-data.js?v=79"></script>
-  <script src="portal-auth.js?v=79"></script>
-  <script src="portal-admin.js?v=79"></script>
-  <script src="premium-guard.js?v=79"></script>
+  <script src="footer.js?v=80"></script>
+  <script src="branches-data.js?v=80"></script>
+  <script src="premium-data.js?v=80"></script>
+  <script src="inquiries-data.js?v=80"></script>
+  <script src="notices-data.js?v=80"></script>
+  <script src="members-data.js?v=80"></script>
+  <script src="news-data.js?v=80"></script>
+  <script src="portal-auth.js?v=80"></script>
+  <script src="portal-admin.js?v=80"></script>
+  <script src="premium-guard.js?v=80"></script>
 </body>
 </html>
