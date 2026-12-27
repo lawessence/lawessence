@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law Essence Portal | Premium, Employee &amp; Admin</title>
   <link rel="icon" type="image/png" href="logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=78" />
-  <link rel="stylesheet" href="portal.css?v=78" />
+  <link rel="stylesheet" href="style.css?v=79" />
+  <link rel="stylesheet" href="portal.css?v=79" />
+  <script src="https://cloudflare.com"></script>
   <style>
     .prem-admin-split {
       display: grid;
@@ -22,49 +23,160 @@
       padding: 18px;
       overflow-x: auto;
     }
-    .letterhead-grid {
+    .lh-mode-switch {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .lh-mode-btn {
+      padding: 9px 16px;
+      border: 1.5px solid #181818;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lh-mode-btn.active {
+      background: #0a0a0a;
+      color: #d4af37;
+      border-color: #0a0a0a;
+    }
+    .lh-studio-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 22px;
       align-items: start;
     }
-    .letterhead-paper {
-      background: #ffffff;
-      border: 1.5px solid #181818;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-      padding: 36px 40px;
-      min-height: 540px;
+    .lh-page-block {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 4px solid #111;
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+    .sig-pad-wrap {
+      background: #0a0a0a;
+      border: 1.5px solid #d4af37;
+      border-radius: 5px;
+      padding: 8px;
+      margin-top: 6px;
+    }
+    #sigPadCanvas {
+      width: 100%;
+      height: 110px;
+      background: #000000;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .lh-preview-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-height: 780px;
+      overflow-y: auto;
+      padding: 6px;
+      background: #e5e7eb;
+      border-radius: 6px;
+    }
+    .a4-black-sheet {
+      width: 100%;
+      aspect-ratio: 210 / 297;
+      background-color: #000000;
+      color: #ffffff;
+      position: relative;
+      padding: 26px 28px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      font-family: 'Times New Roman', Georgia, serif;
-      color: #111111;
+      overflow: hidden;
     }
-    .lh-header {
-      border-bottom: 3px double #7a1c1c;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+    .a4-watermark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-repeat: repeat;
+      background-size: 135px 18px;
+    }
+    .a4-content-layer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .a4-top-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #9ca3af;
     }
-    .lh-body {
-      flex: 1;
-      font-size: 1rem;
-      line-height: 1.75;
-      white-space: pre-wrap;
+    .a4-top-row img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fff;
+      flex-shrink: 0;
     }
-    .lh-footer {
-      border-top: 1.5px solid #7a1c1c;
-      padding-top: 10px;
-      margin-top: 24px;
+    .a4-brand-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+    .a4-brand-motto {
       font-size: 0.78rem;
-      color: #4b5563;
+      color: #d1d5db;
+      margin-top: 2px;
+    }
+    .a4-contact-right {
+      text-align: right;
+      font-size: 0.65rem;
+      color: #e5e7eb;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .a4-meta-left {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+    .a4-subject {
       text-align: center;
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 0.85rem;
+      margin: 14px 0 10px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .a4-body-text {
+      flex: 1;
+      font-size: 0.76rem;
+      line-height: 1.65;
+      color: #ffffff;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .a4-sign-footer {
+      align-self: flex-end;
+      text-align: right;
+      margin-top: 14px;
+      font-size: 0.72rem;
+      color: #ffffff;
     }
     @media (max-width: 1024px) {
-      .prem-admin-split, .letterhead-grid { grid-template-columns: 1fr; }
+      .prem-admin-split, .lh-studio-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -172,11 +284,10 @@
             <span class="notif-badge" id="premReqRedBadge" style="display:none;">0</span>
           </button>
           <button type="button" class="admin-side-btn" data-tab="tabNotices">3. Official Notices</button>
-          <button type="button" class="admin-side-btn" data-tab="tabLetterhead">4. Letterhead Notice</button>
-          <button type="button" class="admin-side-btn" data-tab="tabPdfs">5. Upload PDFs</button>
-          <button type="button" class="admin-side-btn" data-tab="tabModeration">6. Moderate Posts</button>
+          <button type="button" class="admin-side-btn" data-tab="tabPdfs">4. Upload PDFs</button>
+          <button type="button" class="admin-side-btn" data-tab="tabModeration">5. Moderate Posts</button>
           <button type="button" class="admin-side-btn" data-tab="tabConcerns" id="sideTabConcerns">
-            <span>7. User Concerns</span>
+            <span>6. User Concerns</span>
             <span class="notif-badge" id="concernRedBadge" style="display:none;">0</span>
           </button>
         </aside>
@@ -246,78 +357,82 @@
           </div>
 
           <div class="workspace-card admin-panel" id="tabNotices" style="display:none;">
-            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">3. Upload New Official Office Notice</h2>
-            <form id="uploadNoticeForm">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-                <div class="field-group"><label for="noticeTitleInput">Notice Heading / Title</label><input type="text" id="noticeTitleInput" required /></div>
-                <div class="field-group"><label for="noticeBadgeInput">Notice Tag / Label</label><input type="text" id="noticeBadgeInput" value="Official Notice" required /></div>
-              </div>
-              <div class="field-group"><label for="noticeSummaryInput">Notice Summary / Description</label><textarea id="noticeSummaryInput" rows="3" required></textarea></div>
-              <div class="field-group"><label for="noticePdfInput">Attach Official Notice PDF (Optional)</label><input type="file" id="noticePdfInput" accept="application/pdf" /></div>
-              <button type="submit" class="btn-primary" id="publishNoticeBtn">Publish Official Notice Live &rarr;</button>
-              <div id="adminNoticeStatus" class="status-banner"></div>
-            </form>
-            <table class="data-table"><thead><tr><th>Date</th><th>Notice Title</th><th>Attachment</th><th>Action</th></tr></thead><tbody id="noticesTableBody"></tbody></table>
-          </div>
+            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:12px;">3. Official Office Notices</h2>
 
-          <div class="workspace-card admin-panel" id="tabLetterhead" style="display:none;">
-            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">4. Official Letterhead Notice Composer</h2>
-            <p style="font-size:0.9rem;color:#4b5563;margin-bottom:18px;">Type your official office notice directly onto the Law Essence letterhead, preview it live, and print/save or publish.</p>
-            <div class="letterhead-grid">
-              <form id="letterheadNoticeForm">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                  <div class="field-group"><label for="lhRefInput">Reference No.</label><input type="text" id="lhRefInput" value="LE/OFF/2026/001" required /></div>
-                  <div class="field-group"><label for="lhDateInput">Date</label><input type="date" id="lhDateInput" required /></div>
-                </div>
-                <div class="field-group"><label for="lhSubjectInput">Notice Subject / Heading *</label><input type="text" id="lhSubjectInput" placeholder="e.g. OFFICIAL NOTIFICATION — APPOINTMENT OF CONVENOR" required /></div>
-                <div class="field-group"><label for="lhBodyInput">Notice Content *</label><textarea id="lhBodyInput" rows="10" placeholder="Type the complete official notice text here..." required></textarea></div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                  <div class="field-group"><label for="lhSignNameInput">Signatory Name</label><input type="text" id="lhSignNameInput" value="Ved Dixit" required /></div>
-                  <div class="field-group"><label for="lhSignRoleInput">Signatory Designation</label><input type="text" id="lhSignRoleInput" value="Founder & Managing Editor" required /></div>
-                </div>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <button type="button" class="btn-secondary" id="printLetterheadBtn">Print / Save as PDF</button>
-                  <button type="submit" class="btn-primary" id="publishLetterheadBtn">Publish to Official Notices &rarr;</button>
-                </div>
-                <div id="lhPublishStatus" class="status-banner"></div>
-              </form>
+            <div class="lh-mode-switch">
+              <button type="button" class="lh-mode-btn active" id="btnModeLetterhead">&#9997; Type on Black A4 Letterhead (Auto-PDF)</button>
+              <button type="button" class="lh-mode-btn" id="btnModeStandardNotice">&#128206; Upload Ready PDF / Text Notice</button>
+            </div>
 
-              <div class="letterhead-paper" id="letterheadPreviewPaper">
-                <div>
-                  <div class="lh-header">
-                    <div style="display:flex;align-items:center;gap:12px;">
-                      <img src="logo.png?v=3" width="54" height="54" alt="Law Essence" style="border-radius:50%;border:1.5px solid #7a1c1c;" />
-                      <div>
-                        <div style="font-family:'Cinzel',serif;font-weight:700;font-size:1.35rem;letter-spacing:1.5px;color:#111;">LAW ESSENCE</div>
-                        <div style="font-size:0.78rem;color:#7a1c1c;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;">Building a smarter legal generation</div>
+            <div id="letterheadNoticeSection">
+              <div class="lh-studio-grid">
+                <form id="letterheadPdfForm">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div class="field-group"><label for="lhLetterNo">LETTER NUMBER *</label><input type="text" id="lhLetterNo" value="LE/2026/001" required /></div>
+                    <div class="field-group"><label for="lhDateVal">DATE *</label><input type="date" id="lhDateVal" required /></div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div class="field-group"><label for="lhBadgeVal">Notice Tag</label><input type="text" id="lhBadgeVal" value="Official Notice" required /></div>
+                    <div class="field-group"><label for="lhSubjectVal">Notice Title / Subject *</label><input type="text" id="lhSubjectVal" placeholder="e.g. OFFICIAL NOTIFICATION" required /></div>
+                  </div>
+
+                  <div id="lhPagesContainer">
+                    <div class="lh-page-block" data-page="1">
+                      <label style="font-weight:700;font-size:0.82rem;display:block;margin-bottom:6px;">PAGE 1 TEXT (White text on Black A4 Letterhead) *</label>
+                      <textarea class="lh-page-textarea" rows="8" placeholder="Type notice content for Page 1..." required></textarea>
+                    </div>
+                  </div>
+
+                  <div style="margin-bottom:14px;">
+                    <button type="button" class="btn-secondary" id="addLhPageBtn">+ Add Extra Page</button>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div class="field-group"><label for="lhSignName">Signatory Name</label><input type="text" id="lhSignName" value="Ved Dixit" required /></div>
+                    <div class="field-group"><label for="lhSignRole">Signatory Designation</label><input type="text" id="lhSignRole" value="Founder & Managing Editor" required /></div>
+                  </div>
+
+                  <div class="field-group">
+                    <label>Draw Signature (White Ink) or Upload Signature Image</label>
+                    <div class="sig-pad-wrap">
+                      <canvas id="sigPadCanvas" width="420" height="110"></canvas>
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="btn-secondary" id="clearSigBtn" style="padding:4px 10px;font-size:0.78rem;">Clear Drawn Sign</button>
+                        <input type="file" id="uploadSigImgInput" accept="image/*" style="color:#fff;font-size:0.78rem;" />
                       </div>
                     </div>
-                    <div style="text-align:right;font-size:0.76rem;color:#374151;font-family:'Inter',sans-serif;">
-                      <div>lawessence.pages.dev</div>
-                      <div>+91-9410779900</div>
-                    </div>
                   </div>
-                  <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:16px;font-weight:700;">
-                    <span id="prevLhRef">Ref: LE/OFF/2026/001</span>
-                    <span id="prevLhDate">Date: —</span>
-                  </div>
-                  <div id="prevLhSubject" style="text-align:center;font-weight:700;text-decoration:underline;font-size:1.05rem;margin-bottom:16px;text-transform:uppercase;">OFFICIAL NOTICE</div>
-                  <div class="lh-body" id="prevLhBody">Type your official notice on the left to see the live letterhead preview here...</div>
-                </div>
+
+                  <button type="submit" class="btn-primary" id="publishLhPdfBtn" style="width:100%;">Generate Black A4 Letterhead PDF &amp; Publish Live &rarr;</button>
+                  <div id="lhStatusBanner" class="status-banner"></div>
+                </form>
+
                 <div>
-                  <div style="text-align:right;margin-top:28px;font-size:0.9rem;">
-                    <div style="font-weight:700;" id="prevLhSignName">Ved Dixit</div>
-                    <div style="color:#4b5563;" id="prevLhSignRole">Founder &amp; Managing Editor</div>
-                    <div style="color:#7a1c1c;font-weight:700;font-size:0.82rem;">Law Essence</div>
-                  </div>
-                  <div class="lh-footer">Office of Law Essence &bull; Official Digital Repository &amp; Legal Research Initiative</div>
+                  <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;color:#4b5563;margin-bottom:6px;">Live Black A4 Letterhead Preview (Full-Bleed Watermark)</div>
+                  <div class="lh-preview-stack" id="lhPreviewStack"></div>
                 </div>
               </div>
             </div>
+
+            <div id="standardNoticeSection" style="display:none;">
+              <form id="uploadNoticeForm">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                  <div class="field-group"><label for="noticeTitleInput">Notice Heading / Title</label><input type="text" id="noticeTitleInput" required /></div>
+                  <div class="field-group"><label for="noticeBadgeInput">Notice Tag / Label</label><input type="text" id="noticeBadgeInput" value="Official Notice" required /></div>
+                </div>
+                <div class="field-group"><label for="noticeSummaryInput">Notice Summary / Description</label><textarea id="noticeSummaryInput" rows="3" required></textarea></div>
+                <div class="field-group"><label for="noticePdfInput">Attach Official Notice PDF (Optional)</label><input type="file" id="noticePdfInput" accept="application/pdf" /></div>
+                <button type="submit" class="btn-primary" id="publishNoticeBtn">Publish Official Notice Live &rarr;</button>
+                <div id="adminNoticeStatus" class="status-banner"></div>
+              </form>
+            </div>
+
+            <h3 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin:28px 0 8px;">Published Official Notices</h3>
+            <table class="data-table"><thead><tr><th>Date</th><th>Notice Title</th><th>Attachment</th><th>Action</th></tr></thead><tbody id="noticesTableBody"></tbody></table>
           </div>
 
           <div class="workspace-card admin-panel" id="tabPdfs" style="display:none;">
-            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">5. Admin Direct Upload — Bare Act / Notes / Research (PDF)</h2>
+            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:14px;">4. Admin Direct Upload — Bare Act / Notes / Research (PDF)</h2>
             <form id="adminDirectPdfForm">
               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
                 <div class="field-group"><label for="adminDocSection">Target Section</label><select id="adminDocSection" required><option value="bareact">Bare Acts &amp; Legislation</option><option value="notes">Legal Notes &amp; Study Material</option><option value="research">Research &amp; Legal Analysis</option></select></div>
@@ -333,13 +448,13 @@
           </div>
 
           <div class="workspace-card admin-panel" id="tabModeration" style="display:none;">
-            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">6. Live Posts &amp; PDFs Moderation</h2>
+            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">5. Live Posts &amp; PDFs Moderation</h2>
             <div id="takedownStatus" class="status-banner"></div>
             <table class="data-table"><thead><tr><th>Section &amp; Tier</th><th>Title</th><th>Author</th><th>Action</th></tr></thead><tbody id="postsModerationBody"></tbody></table>
           </div>
 
           <div class="workspace-card admin-panel" id="tabConcerns" style="display:none;">
-            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">7. User Concerns &amp; Inquiries Inbox</h2>
+            <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:10px;">6. User Concerns &amp; Inquiries Inbox</h2>
             <div id="concernsInboxContainer"></div>
           </div>
         </div>
@@ -417,15 +532,15 @@
 
   <footer><p class="copyright">&copy; 2026 Law Essence. All rights reserved.</p></footer>
 
-  <script src="footer.js?v=78"></script>
-  <script src="branches-data.js?v=78"></script>
-  <script src="premium-data.js?v=78"></script>
-  <script src="inquiries-data.js?v=78"></script>
-  <script src="notices-data.js?v=78"></script>
-  <script src="members-data.js?v=78"></script>
-  <script src="news-data.js?v=78"></script>
-  <script src="portal-auth.js?v=78"></script>
-  <script src="portal-admin.js?v=78"></script>
-  <script src="premium-guard.js?v=78"></script>
+  <script src="footer.js?v=79"></script>
+  <script src="branches-data.js?v=79"></script>
+  <script src="premium-data.js?v=79"></script>
+  <script src="inquiries-data.js?v=79"></script>
+  <script src="notices-data.js?v=79"></script>
+  <script src="members-data.js?v=79"></script>
+  <script src="news-data.js?v=79"></script>
+  <script src="portal-auth.js?v=79"></script>
+  <script src="portal-admin.js?v=79"></script>
+  <script src="premium-guard.js?v=79"></script>
 </body>
 </html>
