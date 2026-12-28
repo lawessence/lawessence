@@ -1,4 +1,4 @@
-/* Black A4 Letterhead Studio with Inline Signatory Block & Dark Maroon Accents */
+/* Black A4 Letterhead Studio — Real A4 Canvas Preview, White Accents, Top-Right QR & Rich Text */
 (function initBlackLetterheadStudio() {
   var btnLh = document.getElementById("btnModeLetterhead"), btnStd = document.getElementById("btnModeStandardNotice");
   var secLh = document.getElementById("letterheadNoticeSection"), secStd = document.getElementById("standardNoticeSection");
@@ -16,16 +16,71 @@
   var lhDateEl = document.getElementById("lhDateVal");
   lhDateEl.value = formatIsoDate(new Date());
 
-  var wmCanvas = document.createElement("canvas");
-  wmCanvas.width = 178; wmCanvas.height = 20;
-  var wmCtx = wmCanvas.getContext("2d");
-  wmCtx.save();
-  wmCtx.scale(1.22, 1);
-  wmCtx.fillStyle = "#262626";
-  wmCtx.font = "bold 12px Arial, sans-serif";
-  wmCtx.fillText("LAW ESSENCE", 6, 15);
-  wmCtx.restore();
-  var wmTileUrl = wmCanvas.toDataURL("image/png");
+  var cachedLogoImg = null;
+  var logoLoader = new Image();
+  logoLoader.crossOrigin = "anonymous";
+  logoLoader.onload = function() { cachedLogoImg = logoLoader; renderLhPreview(); };
+  logoLoader.src = "logo.png?v=3";
+
+  var cachedQrCanvas = document.createElement("canvas");
+  cachedQrCanvas.width = 240; cachedQrCanvas.height = 240;
+  if (typeof LE_QR !== "undefined") {
+    LE_QR.draw(cachedQrCanvas, "https://" + "lawessence.pages.dev");
+  }
+
+  var activeFontSize = 25;
+
+  function buildToolbarHtml() {
+    return '<div class="lh-rich-toolbar" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap;background:#111;padding:6px 8px;border-radius:4px;">' +
+      '<button type="button" class="lh-fmt-btn" data-fmt="bold" style="background:#262626;color:#fff;border:1px solid #525252;padding:3px 10px;border-radius:3px;font-weight:800;cursor:pointer;">B</button>' +
+      '<button type="button" class="lh-fmt-btn" data-fmt="underline" style="background:#262626;color:#fff;border:1px solid #525252;padding:3px 10px;border-radius:3px;text-decoration:underline;font-weight:700;cursor:pointer;">U</button>' +
+      '<span style="color:#9ca3af;font-size:0.75rem;margin-left:6px;">Font Size:</span>' +
+      '<select class="lh-fontsize-sel" style="background:#262626;color:#fff;border:1px solid #525252;padding:3px 6px;border-radius:3px;font-size:0.78rem;">' +
+        '<option value="22">Small (22px)</option>' +
+        '<option value="25" selected>Normal (25px)</option>' +
+        '<option value="28">Medium (28px)</option>' +
+        '<option value="32">Large (32px)</option>' +
+      '</select>' +
+    '</div>';
+  }
+
+  function applyFormatTag(textarea, marker) {
+    var start = textarea.selectionStart, end = textarea.selectionEnd;
+    var val = textarea.value;
+    var selected = val.substring(start, end) || "text";
+    var wrapped = marker + selected + marker;
+    textarea.value = val.substring(0, start) + wrapped + val.substring(end);
+    textarea.focus();
+    textarea.selectionStart = start + marker.length;
+    textarea.selectionEnd = start + marker.length + selected.length;
+    renderLhPreview();
+  }
+
+  function bindBlockControls(blockEl) {
+    var ta = blockEl.querySelector("textarea");
+    ta.addEventListener("input", renderLhPreview);
+    blockEl.querySelectorAll(".lh-fmt-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        applyFormatTag(ta, btn.dataset.fmt === "bold" ? "**" : "__");
+      });
+    });
+    var fsSel = blockEl.querySelector(".lh-fontsize-sel");
+    if (fsSel) {
+      fsSel.value = String(activeFontSize);
+      fsSel.addEventListener("change", function() {
+        activeFontSize = Number(fsSel.value) || 25;
+        document.querySelectorAll(".lh-fontsize-sel").forEach(function(s) { s.value = String(activeFontSize); });
+        renderLhPreview();
+      });
+    }
+  }
+
+  var firstBlock = document.querySelector("#lhPagesContainer .lh-page-block");
+  if (firstBlock && !firstBlock.querySelector(".lh-rich-toolbar")) {
+    var firstTa = firstBlock.querySelector("textarea");
+    firstTa.insertAdjacentHTML("beforebegin", buildToolbarHtml());
+    bindBlockControls(firstBlock);
+  }
 
   var sigCanvas = document.getElementById("sigPadCanvas");
   var sigCtx = sigCanvas.getContext("2d");
@@ -33,7 +88,15 @@
   sigCtx.lineWidth = 5;
   sigCtx.lineCap = "round";
   sigCtx.lineJoin = "round";
-  var drawing = false, hasDrawnSig = false, uploadedSigDataUrl = null;
+  var drawing = false, hasDrawnSig = false, uploadedSigDataUrl = null, cachedSigImg = null;
+
+  function updateCachedSigImg(url) {
+    if (!url) { cachedSigImg = null; renderLhPreview(); return; }
+    var im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = function() { cachedSigImg = im; renderLhPreview(); };
+    im.src = url;
+  }
 
   function getSigPos(e) {
     var rect = sigCanvas.getBoundingClientRect();
@@ -46,7 +109,7 @@
   }
   function startDraw(e) { drawing = true; hasDrawnSig = true; var p = getSigPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); }
   function moveDraw(e) { if (!drawing) return; e.preventDefault(); var p = getSigPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); }
-  function endDraw() { if (drawing) { drawing = false; renderLhPreview(); } }
+  function endDraw() { if (drawing) { drawing = false; updateCachedSigImg(trimHighResSignatureCanvas(sigCanvas)); } }
 
   sigCanvas.addEventListener("mousedown", startDraw);
   sigCanvas.addEventListener("mousemove", moveDraw);
@@ -60,7 +123,7 @@
     hasDrawnSig = false;
     uploadedSigDataUrl = null;
     document.getElementById("uploadSigImgInput").value = "";
-    renderLhPreview();
+    updateCachedSigImg(null);
   });
 
   document.getElementById("uploadSigImgInput").addEventListener("change", function(e) {
@@ -76,7 +139,7 @@
         var scale = Math.min((sigCanvas.width - 40) / im.width, (sigCanvas.height - 20) / im.height);
         var dw = im.width * scale, dh = im.height * scale;
         sigCtx.drawImage(im, (sigCanvas.width - dw) / 2, (sigCanvas.height - dh) / 2, dw, dh);
-        renderLhPreview();
+        updateCachedSigImg(uploadedSigDataUrl);
       };
       im.src = uploadedSigDataUrl;
     };
@@ -94,23 +157,43 @@
         '<label style="font-weight:700;font-size:0.82rem;margin:0;">MANUAL EXTRA SECTION ' + count + '</label>' +
         '<button type="button" class="btn-danger" style="padding:3px 8px;font-size:0.75rem;" onclick="this.closest(\'.lh-page-block\').remove();window.refreshLhPreview();">Remove</button>' +
       '</div>' +
+      buildToolbarHtml() +
       '<textarea class="lh-page-textarea" rows="8" placeholder="Type additional notice content..." required></textarea>';
     pagesContainer.appendChild(div);
-    div.querySelector("textarea").addEventListener("input", renderLhPreview);
+    bindBlockControls(div);
     renderLhPreview();
   });
 
-  function getActiveSigDataUrl() {
-    if (uploadedSigDataUrl) return uploadedSigDataUrl;
-    if (hasDrawnSig) return trimHighResSignatureCanvas(sigCanvas);
-    return null;
+  function parseStyledSegments(rawLine) {
+    var segments = [];
+    var regex = /(\*\*[^*]+\*\*|__[^_]+__)/g;
+    var lastIdx = 0, match;
+    while ((match = regex.exec(rawLine)) !== null) {
+      if (match.index > lastIdx) {
+        segments.push({ text: rawLine.slice(lastIdx, match.index), bold: false, underline: false });
+      }
+      var token = match[0];
+      if (token.indexOf("**") === 0) {
+        segments.push({ text: token.slice(2, -2), bold: true, underline: false });
+      } else {
+        segments.push({ text: token.slice(2, -2), bold: false, underline: true });
+      }
+      lastIdx = regex.lastIndex;
+    }
+    if (lastIdx < rawLine.length) {
+      segments.push({ text: rawLine.slice(lastIdx), bold: false, underline: false });
+    }
+    return segments;
+  }
+
+  function stripMarkers(str) {
+    return str.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1");
   }
 
   function wrapCenteredSubjectLines(ctx, text, maxW) {
     var clean = (text || "OFFICIAL NOTICE").toUpperCase().trim();
     var words = clean.split(/\s+/);
-    var lines = [];
-    var line = "";
+    var lines = [], line = "";
     for (var i = 0; i < words.length; i++) {
       var testLine = line ? (line + " " + words[i]) : words[i];
       if (ctx.measureText(testLine).width > maxW && line !== "") {
@@ -132,13 +215,14 @@
     mCtx.font = "bold 28px Arial, sans-serif";
     var subjLines = wrapCenteredSubjectLines(mCtx, subjText, maxTextW);
 
-    mCtx.font = "25px Arial, sans-serif";
-    var lineH = 39;
+    var fontSize = activeFontSize;
+    var lineH = Math.round(fontSize * 1.56);
+    mCtx.font = fontSize + "px Arial, sans-serif";
 
-    var firstPageStartY = 322 + (subjLines.length * 38) + 32;
+    var firstPageStartY = 330 + (subjLines.length * 38) + 34;
     var nextPageStartY = 148;
     var bottomLimitNormal = 1650;
-    var bottomLimitWithSign = 1435; // Reserves ~215px immediately after text for signature + designation
+    var bottomLimitWithSign = 1435;
 
     var pages = [[]];
     var curY = firstPageStartY;
@@ -153,11 +237,10 @@
     }
 
     function breakLongWord(word) {
-      var chunks = [];
-      var chunk = "";
+      var chunks = [], chunk = "";
       for (var c = 0; c < word.length; c++) {
         var test = chunk + word[c];
-        if (mCtx.measureText(test).width > maxTextW && chunk.length > 0) {
+        if (mCtx.measureText(stripMarkers(test)).width > maxTextW && chunk.length > 0) {
           chunks.push(chunk);
           chunk = word[c];
         } else {
@@ -173,18 +256,13 @@
         pages.push([]);
         curY = nextPageStartY;
       }
-
       var paragraphs = (blockText || "").split("\n");
       paragraphs.forEach(function(para) {
-        if (para.trim() === "") {
-          pushLine("");
-          return;
-        }
-
+        if (para.trim() === "") { pushLine(""); return; }
         var rawWords = para.split(" ");
         var words = [];
         rawWords.forEach(function(w) {
-          if (mCtx.measureText(w).width > maxTextW) {
+          if (mCtx.measureText(stripMarkers(w)).width > maxTextW) {
             breakLongWord(w).forEach(function(part) { words.push(part); });
           } else {
             words.push(w);
@@ -194,7 +272,7 @@
         var line = "";
         for (var i = 0; i < words.length; i++) {
           var testLine = line ? (line + " " + words[i]) : words[i];
-          if (mCtx.measureText(testLine).width > maxTextW && line !== "") {
+          if (mCtx.measureText(stripMarkers(testLine)).width > maxTextW && line !== "") {
             pushLine(line);
             line = words[i];
           } else {
@@ -221,73 +299,7 @@
     };
   }
 
-  function renderLhPreview() {
-    var previewStack = document.getElementById("lhPreviewStack");
-    var letterNo = document.getElementById("lhLetterNo").value.trim() || "LE/2026/001";
-    var dParts = (lhDateEl.value || formatIsoDate(new Date())).split("-");
-    var dispDate = formatDisplayDate(new Date(Number(dParts[0]), Number(dParts[1]) - 1, Number(dParts[2])));
-    var subj = document.getElementById("lhSubjectVal").value.trim() || "OFFICIAL NOTICE";
-    var signName = document.getElementById("lhSignName").value.trim() || "Ved Dixit";
-    var signRole = document.getElementById("lhSignRole").value.trim() || "Founder & Managing Editor";
-    var sigImgUrl = getActiveSigDataUrl();
-    var rawBlocks = Array.from(pagesContainer.querySelectorAll(".lh-page-textarea")).map(function(t) { return t.value; });
-    var result = buildAutoPaginatedPages(rawBlocks, subj);
-    var paginatedTexts = result.pages;
-
-    previewStack.innerHTML = paginatedTexts.map(function(pageText, idx) {
-      var isFirst = idx === 0;
-      var isLast = idx === paginatedTexts.length - 1;
-      var headerHtml = isFirst ? (
-        '<div style="border-top:2px solid #7a1c1c;padding-top:10px;">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:2px solid #7a1c1c;">' +
-            '<div style="display:flex;align-items:center;gap:10px;">' +
-              '<img src="logo.png?v=3" alt="" style="width:48px;height:48px;border-radius:50%;border:1.5px solid #7a1c1c;background:#fff;" />' +
-              '<div>' +
-                '<div style="font-family:\'Cinzel\',serif;font-weight:700;font-size:1.35rem;letter-spacing:2px;color:#fff;line-height:1.05;">LAW ESSENCE</div>' +
-                '<div style="font-size:0.68rem;color:#d1d5db;letter-spacing:0.6px;font-weight:500;">Building a smarter legal generation</div>' +
-              '</div>' +
-            '</div>' +
-            '<div style="text-align:right;font-size:0.58rem;color:#d1d5db;line-height:1.45;">' +
-              '<div>moderation.team.lawessence@gmail.com</div>' +
-              '<div>+91-9410779900 &bull; lawessence.pages.dev</div>' +
-            '</div>' +
-          '</div>' +
-          '<div style="display:flex;justify-content:space-between;font-size:0.65rem;font-weight:700;color:#fff;padding:7px 0;border-bottom:1px solid #333;">' +
-            '<span>LETTER NUMBER- ' + letterNo + '</span>' +
-            '<span>DATE- ' + dispDate + '</span>' +
-          '</div>' +
-          '<div class="a4-subject" style="margin:14px 0 12px;letter-spacing:0.6px;line-height:1.35;text-decoration-color:#7a1c1c;">' + subj + '</div>' +
-        '</div>'
-      ) : (
-        '<div style="display:flex;justify-content:space-between;font-size:0.65rem;color:#9ca3af;border-bottom:1.5px solid #7a1c1c;padding-bottom:6px;margin-bottom:12px;">' +
-          '<span>LAW ESSENCE &bull; ' + letterNo + '</span><span>Page ' + (idx + 1) + ' of ' + paginatedTexts.length + '</span>' +
-        '</div>'
-      );
-
-      // Signatory block comes directly after the text ends (flex:none instead of flex:1 on body text)
-      var signHtml = isLast ? (
-        '<div class="a4-sign-footer" style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-top:20px;">' +
-          (sigImgUrl ? '<img src="' + sigImgUrl + '" style="height:38px;width:auto;max-width:130px;object-fit:contain;margin-bottom:4px;" />' : '') +
-          '<div style="font-weight:700;color:#fff;">' + signName + '</div>' +
-          '<div style="color:#d1d5db;">' + signRole + '</div>' +
-          '<div style="color:#b91c1c;font-size:0.64rem;font-weight:700;">Law Essence</div>' +
-        '</div>'
-      ) : '';
-
-      return '<div class="a4-black-sheet" style="background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:14.28% 17px;border-bottom:2px solid #7a1c1c;">' +
-        '<div class="a4-content-layer" style="justify-content:flex-start;">' + headerHtml + '<div class="a4-body-text" style="flex:none;">' + (pageText || (isFirst ? "Type notice content..." : "")) + '</div>' + signHtml + '</div>' +
-      '</div>';
-    }).join("");
-  }
-
-  window.refreshLhPreview = renderLhPreview;
-  ["lhLetterNo", "lhDateVal", "lhBadgeVal", "lhSubjectVal", "lhSignName", "lhSignRole"].forEach(function(id) {
-    document.getElementById(id).addEventListener("input", renderLhPreview);
-  });
-  pagesContainer.querySelector(".lh-page-textarea").addEventListener("input", renderLhPreview);
-  renderLhPreview();
-
-  function drawWatermarkedA4Canvas(pageText, isFirst, isLast, meta, logoImg, sigImg) {
+  function drawWatermarkedA4Canvas(pageText, isFirst, isLast, meta, logoImg, sigImg, quality) {
     var w = 1240, h = 1754;
     var c = document.createElement("canvas");
     c.width = w; c.height = h;
@@ -300,9 +312,7 @@
     ctx.fillStyle = "#262626";
     ctx.font = "bold 17px Arial, sans-serif";
     ctx.textAlign = "center";
-    var cols = 7;
-    var colW = w / cols;
-    var stepY = 23;
+    var cols = 7, colW = w / cols, stepY = 23;
     for (var y = 18; y < h + 20; y += stepY) {
       for (var col = 0; col < cols; col++) {
         ctx.save();
@@ -317,12 +327,12 @@
     var padX = 82;
     var maxTextW = w - padX * 2;
     var cursorY = 76;
-    var accentMaroon = "#7a1c1c";
+    var accentWhite = "#ffffff";
 
     if (isFirst) {
-      // Top Dark Maroon Bar
-      ctx.fillStyle = accentMaroon;
-      ctx.fillRect(padX, 52, maxTextW, 5);
+      // Top White Bar
+      ctx.fillStyle = accentWhite;
+      ctx.fillRect(padX, 52, maxTextW, 4);
 
       if (logoImg) {
         ctx.save();
@@ -330,8 +340,8 @@
         ctx.fillStyle = "#ffffff"; ctx.fillRect(padX, cursorY, 112, 112);
         ctx.drawImage(logoImg, padX, cursorY, 112, 112);
         ctx.restore();
-        ctx.strokeStyle = accentMaroon;
-        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = accentWhite;
+        ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(padX + 56, cursorY + 56, 56, 0, Math.PI * 2); ctx.stroke();
       }
 
@@ -344,35 +354,50 @@
       ctx.font = "23px Arial, sans-serif";
       ctx.fillText("Building a smarter legal generation", padX + 138, cursorY + 92);
 
-      ctx.textAlign = "right";
-      ctx.fillStyle = "#e5e7eb";
-      ctx.font = "18px Arial, sans-serif";
-      ctx.fillText("E-MAIL: moderation.team.lawessence@gmail.com", w - padX, cursorY + 34);
-      ctx.fillText("Contact: +91-9410779900", w - padX, cursorY + 64);
-      ctx.fillStyle = "#d1d5db";
-      ctx.font = "bold 18px Arial, sans-serif";
-      ctx.fillText("lawessence.pages.dev", w - padX, cursorY + 94);
+      // Top-Right Scannable Website QR Code (Balanced 96x96px size)
+      var qrSize = 96;
+      var qrX = w - padX - qrSize;
+      var qrY = cursorY + 8;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(qrX - 4, qrY - 4, qrSize + 8, qrSize + 8);
+      ctx.drawImage(cachedQrCanvas, qrX, qrY, qrSize, qrSize);
 
+      // Crisp White Header Divider Line
       cursorY += 134;
-      ctx.strokeStyle = accentMaroon;
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = accentWhite;
+      ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
 
-      cursorY += 36;
+      // Metadata Row Below Line: Letter No & Date (Left) | Email & Contact (Right)
+      cursorY += 34;
       ctx.textAlign = "left";
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 22px Arial, sans-serif";
+      ctx.font = "bold 21px Arial, sans-serif";
       ctx.fillText("LETTER NUMBER- " + meta.letterNo, padX, cursorY);
 
       ctx.textAlign = "right";
-      ctx.fillText("DATE- " + meta.dispDate, w - padX, cursorY);
+      ctx.fillStyle = "#e5e7eb";
+      ctx.font = "18px Arial, sans-serif";
+      ctx.fillText("E-MAIL: moderation.team.lawessence@gmail.com", w - padX, cursorY);
+
+      cursorY += 32;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 21px Arial, sans-serif";
+      ctx.fillText("DATE- " + meta.dispDate, padX, cursorY);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#e5e7eb";
+      ctx.font = "18px Arial, sans-serif";
+      ctx.fillText("Contact: +91-9410779900", w - padX, cursorY);
 
       cursorY += 18;
-      ctx.strokeStyle = "#333333";
+      ctx.strokeStyle = "#404040";
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
 
-      cursorY += 58;
+      // Multi-Line Centered White-Underlined Subject Heading
+      cursorY += 56;
       ctx.textAlign = "center";
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 28px Arial, sans-serif";
@@ -380,8 +405,8 @@
       subjLines.forEach(function(sLine, sIdx) {
         ctx.fillText(sLine, w / 2, cursorY);
         var lineW = ctx.measureText(sLine).width;
-        ctx.strokeStyle = accentMaroon;
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = accentWhite;
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo((w - lineW) / 2, cursorY + 8);
         ctx.lineTo((w + lineW) / 2, cursorY + 8);
@@ -389,32 +414,47 @@
         if (sIdx < subjLines.length - 1) cursorY += 38;
       });
       ctx.textAlign = "left";
-      cursorY += 54;
+      cursorY += 52;
     } else {
-      ctx.fillStyle = "#9ca3af";
+      ctx.fillStyle = "#d1d5db";
       ctx.font = "bold 19px Arial, sans-serif";
       ctx.fillText("LAW ESSENCE  •  LETTER NUMBER- " + meta.letterNo, padX, cursorY);
       ctx.textAlign = "right";
       ctx.fillText("Page " + meta.pageNum + " of " + meta.totalPages, w - padX, cursorY);
       ctx.textAlign = "left";
       cursorY += 18;
-      ctx.strokeStyle = accentMaroon;
+      ctx.strokeStyle = accentWhite;
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
       cursorY += 54;
     }
 
-    // Notice Body Text
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "25px Arial, sans-serif";
-    var lineH = 39;
+    // Body Text with Bold, Underline & Dynamic Font Size
+    var fontSize = activeFontSize;
+    var lineH = Math.round(fontSize * 1.56);
     var lines = (pageText || "").split("\n");
     lines.forEach(function(lineStr) {
-      ctx.fillText(lineStr, padX, cursorY);
+      var segs = parseStyledSegments(lineStr);
+      var drawX = padX;
+      segs.forEach(function(seg) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = (seg.bold ? "bold " : "") + fontSize + "px Arial, sans-serif";
+        ctx.fillText(seg.text, drawX, cursorY);
+        var segW = ctx.measureText(seg.text).width;
+        if (seg.underline && segW > 0) {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(drawX, cursorY + 5);
+          ctx.lineTo(drawX + segW, cursorY + 5);
+          ctx.stroke();
+        }
+        drawX += segW;
+      });
       cursorY += lineH;
     });
 
-    // Signatory & Designation Positioned Directly After Body Text Ends
+    // Signatory & Designation Immediately Below Text Ends
     if (isLast) {
       var signStartY = cursorY + 32;
       ctx.textAlign = "right";
@@ -433,18 +473,53 @@
       ctx.fillStyle = "#d1d5db";
       ctx.font = "21px Arial, sans-serif";
       ctx.fillText(meta.signRole, w - padX, signStartY + 30);
-      ctx.fillStyle = "#b91c1c";
+      ctx.fillStyle = "#ffffff";
       ctx.font = "bold 19px Arial, sans-serif";
       ctx.fillText("Law Essence", w - padX, signStartY + 58);
       ctx.textAlign = "left";
     }
 
-    // Bottom Dark Maroon Accent Bar
-    ctx.fillStyle = accentMaroon;
+    // Bottom Crisp White Accent Bar
+    ctx.fillStyle = accentWhite;
     ctx.fillRect(padX, h - 54, maxTextW, 4);
 
-    return c.toDataURL("image/jpeg", 0.90);
+    return c.toDataURL("image/jpeg", quality || 0.90);
   }
+
+  function renderLhPreview() {
+    var previewStack = document.getElementById("lhPreviewStack");
+    var letterNo = document.getElementById("lhLetterNo").value.trim() || "LE/2026/001";
+    var dParts = (lhDateEl.value || formatIsoDate(new Date())).split("-");
+    var dispDate = formatDisplayDate(new Date(Number(dParts[0]), Number(dParts[1]) - 1, Number(dParts[2])));
+    var subj = document.getElementById("lhSubjectVal").value.trim() || "OFFICIAL NOTICE";
+    var signName = document.getElementById("lhSignName").value.trim() || "Ved Dixit";
+    var signRole = document.getElementById("lhSignRole").value.trim() || "Founder & Managing Editor";
+    var rawBlocks = Array.from(pagesContainer.querySelectorAll(".lh-page-textarea")).map(function(t) { return t.value; });
+    var result = buildAutoPaginatedPages(rawBlocks, subj);
+    var paginatedTexts = result.pages;
+
+    previewStack.innerHTML = paginatedTexts.map(function(pageText, idx) {
+      var actualSheetDataUrl = drawWatermarkedA4Canvas(
+        pageText,
+        idx === 0,
+        idx === paginatedTexts.length - 1,
+        { letterNo: letterNo, dispDate: dispDate, subj: subj, subjLines: result.subjLines, signName: signName, signRole: signRole, pageNum: idx + 1, totalPages: paginatedTexts.length },
+        cachedLogoImg,
+        cachedSigImg,
+        0.78
+      );
+      return '<div style="position:relative;">' +
+        '<div style="font-size:0.72rem;font-weight:700;color:#111;margin-bottom:4px;">Actual A4 Page ' + (idx + 1) + ' of ' + paginatedTexts.length + '</div>' +
+        '<img src="' + actualSheetDataUrl + '" alt="A4 Page ' + (idx + 1) + '" style="width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 8px 22px rgba(0,0,0,0.35);" />' +
+      '</div>';
+    }).join("");
+  }
+
+  window.refreshLhPreview = renderLhPreview;
+  ["lhLetterNo", "lhDateVal", "lhBadgeVal", "lhSubjectVal", "lhSignName", "lhSignRole"].forEach(function(id) {
+    document.getElementById(id).addEventListener("input", renderLhPreview);
+  });
+  renderLhPreview();
 
   document.getElementById("letterheadPdfForm").addEventListener("submit", async function(e) {
     e.preventDefault();
@@ -464,18 +539,11 @@
       var result = buildAutoPaginatedPages(rawBlocks, subj);
       var paginatedTexts = result.pages;
 
-      var logoImg = await new Promise(function(res) {
+      var logoImg = cachedLogoImg || await new Promise(function(res) {
         var im = new Image(); im.crossOrigin = "anonymous";
         im.onload = function() { res(im); }; im.onerror = function() { res(null); };
         im.src = "logo.png?v=3";
       });
-
-      var sigUrl = getActiveSigDataUrl();
-      var sigImg = sigUrl ? await new Promise(function(res) {
-        var im = new Image(); im.crossOrigin = "anonymous";
-        im.onload = function() { res(im); }; im.onerror = function() { res(null); };
-        im.src = sigUrl;
-      }) : null;
 
       var pageJpegs = paginatedTexts.map(function(pText, idx) {
         return drawWatermarkedA4Canvas(
@@ -484,7 +552,8 @@
           idx === paginatedTexts.length - 1,
           { letterNo: letterNo, dispDate: dispDate, subj: subj, subjLines: result.subjLines, signName: signName, signRole: signRole, pageNum: idx + 1, totalPages: paginatedTexts.length },
           logoImg,
-          sigImg
+          cachedSigImg,
+          0.92
         );
       });
 
@@ -495,7 +564,7 @@
       await publishToSite(pdfPath, pdfBase64, "Publish Black A4 Letterhead Notice PDF: " + subj);
       await new Promise(function(r) { setTimeout(r, 1200); });
 
-      var firstSnippet = (paginatedTexts[0] || "").trim().slice(0, 180);
+      var firstSnippet = stripMarkers(paginatedTexts[0] || "").trim().slice(0, 180);
       noticesList.unshift({
         id: slug,
         badge: badge + " • PDF",
