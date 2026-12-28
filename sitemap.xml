@@ -1,30 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://sitemaps.org">
   <url>
     <loc>https://lawessence.pages.dev/</loc>
-  </url>
-  <url>
-    <loc>https://lawessence.pages.dev/article.html</loc>
-  </url>
-  <url>
-    <loc>https://lawessence.pages.dev/bare-acts.html</loc>
-  </url>
-  <url>
-    <loc>https://lawessence.pages.dev/contact.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://lawessence.pages.dev/news.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://lawessence.pages.dev/notes.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lawessence.pages.dev/bare-acts.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lawessence.pages.dev/research.html</loc>
-  </url>
-  <url>
-    <loc>https://lawessence.pages.dev/terms.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lawessence.pages.dev/updates.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lawessence.pages.dev/contact.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lawessence.pages.dev/terms.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://lawessence.pages.dev/article.html?id=bombay-high-court-quashes-policy-shielding-state-from-manual-scavenging-liability-as-brics-chief-justices-forum-opens-4637</loc>
+    <lastmod>2026-09-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lawessence.pages.dev/article.html?id=rbi-power-to-supersede-multi-state-cooperative-bank-boards-extends-beyond-six-months-without-state-consultation-3722</loc>
+    <lastmod>2026-09-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lawessence.pages.dev/article.html?id=top-court-sets-aside-425-crore-customs-penalty-built-on-ai-generated-fake-precedents-and-overturns-21-year-old-conviction-7370</loc>
+    <lastmod>2026-09-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lawessence.pages.dev/article.html?id=supreme-court-quashes-firs-against-neet-ug-protestors-and-raises-district-judge-retirement-age-7098</loc>
+    <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lawessence.pages.dev/notes-pdfs/criminal-law-notes-part-1-5379.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lawessence.pages.dev/notes-pdfs/constitutional-law-notes-part-1-9983.pdf</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
