@@ -74,12 +74,62 @@ async function publishToSite(path, base64Content, message) {
   }
 }
 
+function xmlEscape(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+
+async function saveSitemapXml() {
+  var todayIso = formatIsoDate(new Date());
+  var staticPages = [
+    { path: "/", priority: "1.0", freq: "daily" },
+    { path: "/news.html", priority: "0.9", freq: "daily" },
+    { path: "/notes.html", priority: "0.8", freq: "weekly" },
+    { path: "/bare-acts.html", priority: "0.8", freq: "weekly" },
+    { path: "/research.html", priority: "0.8", freq: "weekly" },
+    { path: "/updates.html", priority: "0.7", freq: "weekly" },
+    { path: "/contact.html", priority: "0.5", freq: "monthly" },
+    { path: "/terms.html", priority: "0.4", freq: "yearly" }
+  ];
+
+  var urlsXml = staticPages.map(function(pg) {
+    return "  <url>\n" +
+      "    <loc>" + OFFICIAL_PORTAL_URL + pg.path + "</loc>\n" +
+      "    <lastmod>" + todayIso + "</lastmod>\n" +
+      "    <changefreq>" + pg.freq + "</changefreq>\n" +
+      "    <priority>" + pg.priority + "</priority>\n" +
+      "  </url>";
+  });
+
+  postsList.forEach(function(item) {
+    if (!item || !item.id) return;
+    var lastMod = (item.postedDate && /^\d{4}-\d{2}-\d{2}$/.test(item.postedDate)) ? item.postedDate : todayIso;
+    var targetPath = item.pdfUrl ? ("/" + item.pdfUrl.replace(/^\/+/, "")) : ("/article.html?id=" + encodeURIComponent(item.id));
+    urlsXml.push(
+      "  <url>\n" +
+      "    <loc>" + xmlEscape(OFFICIAL_PORTAL_URL + targetPath) + "</loc>\n" +
+      "    <lastmod>" + lastMod + "</lastmod>\n" +
+      "    <changefreq>monthly</changefreq>\n" +
+      "    <priority>0.8</priority>\n" +
+      "  </url>"
+    );
+  });
+
+  var fullSitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://sitemaps.org">\n' +
+    urlsXml.join("\n") + '\n' +
+    '</urlset>\n';
+
+  await publishToSite("sitemap.xml", encodeUtf8Base64(fullSitemap), "Auto-update sitemap.xml");
+}
+
 async function savePremiumData(msg) {
   var code = "const PREMIUM_USERS = " + JSON.stringify(premiumUsersList, null, 2) + ";\nconst PREMIUM_REQUESTS = " + JSON.stringify(premiumReqsList, null, 2) + ";\n";
   await publishToSite("premium-data.js", encodeUtf8Base64(code), msg);
 }
 async function savePostsList(msg) {
   await publishToSite("news-data.js", encodeUtf8Base64("const ALL_LEGAL_NEWS = " + JSON.stringify(postsList, null, 2) + ";\n"), msg);
+  await new Promise(function(r) { setTimeout(r, 1000); });
+  await saveSitemapXml();
 }
 
 document.getElementById("premiumBuyForm").addEventListener("submit", async function(e) {
@@ -429,7 +479,7 @@ document.getElementById("publishContentForm").addEventListener("submit", async f
     var isPrem = (currentMode === "notes" || currentMode === "research") && document.getElementById("empAccessTierSelect").value === "premium";
     postsList.unshift({ id: slug, section: currentMode, isPremium: isPrem, postedDate: formatIsoDate(chosenDate), year: String(chosenDate.getFullYear()), category: document.getElementById("categoryInput").value.trim(), date: formatDisplayDate(chosenDate), author: member.name + " (" + member.role + ")", title: rawTitle, summary: summaryText, image: bannerPath, pdfUrl: pdfPath, content: paragraphs });
     await savePostsList("Publish " + currentMode);
-    statusBox.className = "status-banner status-success"; statusBox.textContent = 'Published live! "' + rawTitle + '" is now live.'; statusBox.style.display = "block";
+    statusBox.className = "status-banner status-success"; statusBox.textContent = 'Published live & sitemap updated! "' + rawTitle + '" is now live.'; statusBox.style.display = "block";
     document.getElementById("publishContentForm").reset(); loadedBannerImg = null; croppedBannerBase64 = null; selectedPdfBase64 = null; document.getElementById("cropControlsBar").style.display = "none";
   } catch (err) { statusBox.className = "status-banner status-error"; statusBox.textContent = err.message; statusBox.style.display = "block"; }
   finally { submitBtn.disabled = false; submitBtn.textContent = "Publish Live to Website →"; }
