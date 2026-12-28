@@ -16,5 +16,23 @@ const LAW_ESSENCE_MEMBERS = [
       "research": true,
       "bareact": true
     }
+  },
+  {
+    "memberId": "lwes-ntl0002",
+    "empNumber": "ntl0002",
+    "branchCode": "ntl",
+    "branchName": "Nainital (ntl)",
+    "name": "Team Law Essence",
+    "role": "Office",
+    "username": "@teamlawessence.ntl0002",
+    "password": "Team Law Essence",
+    "photoUrl": "id-photos/lwes-ntl0002-0397.jpg",
+    "active": true,
+    "permissions": {
+      "news": true,
+      "notes": true,
+      "research": true,
+      "bareact": true
+    }
   }
 ];
