@@ -183,3 +183,9 @@
       '<a href="' + xUrl + '" target="_blank" rel="noopener" title="X (@lawessence_)">' + xSvg + '</a>' +
     '</div>';
 })();
+(function loadCentralSeo() {
+  var s = document.createElement("script");
+  s.src = "seo.js?v=1";
+  document.body.appendChild(s);
+})();
+
