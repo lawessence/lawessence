@@ -3,4 +3,4 @@ Allow: /
 Disallow: /portal.html
 Disallow: /premium.html
 
-Sitemap: https://lawessence.pages.dev
+Sitemap: https://lawessence.pages.dev/sitemap.xml
