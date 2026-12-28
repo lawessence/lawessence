@@ -184,5 +184,78 @@
     })();
   </script>
   <script src="premium-guard.js?v=77"></script>
+  <script>
+  (function injectArticleSeo() {
+    var params = new URLSearchParams(window.location.search);
+    var id = params.get("id");
+    if (!id || typeof ALL_LEGAL_NEWS === "undefined") return;
+    var post = ALL_LEGAL_NEWS.find(function(item) { return item.id === id; });
+    if (!post) return;
+
+    var siteOrigin = "https://" + "lawessence.pages.dev";
+    var pageUrl = siteOrigin + "/article.html?id=" + encodeURIComponent(post.id);
+    var imgUrl = post.image ? (siteOrigin + "/" + post.image.replace(/^\/+/, "")) : (siteOrigin + "/logo.png");
+
+    document.title = post.title + " | Law Essence";
+
+    function setMeta(attrName, attrVal, content) {
+      var el = document.querySelector('meta[' + attrName + '="' + attrVal + '"]');
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attrName, attrVal);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    }
+
+    setMeta("name", "description", post.summary || post.title);
+    setMeta("property", "og:title", post.title);
+    setMeta("property", "og:description", post.summary || post.title);
+    setMeta("property", "og:url", pageUrl);
+    setMeta("property", "og:image", imgUrl);
+    setMeta("property", "og:type", "article");
+
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", pageUrl);
+
+    var schema = {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": post.title,
+      "description": post.summary || post.title,
+      "image": [imgUrl],
+      "datePublished": post.postedDate || "2026-07-01",
+      "dateModified": post.postedDate || "2026-07-01",
+      "author": {
+        "@type": "Person",
+        "name": post.author || "Law Essence Editorial Team"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Law Essence",
+        "logo": {
+          "@type": "ImageObject",
+          "url": siteOrigin + "/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": pageUrl
+      }
+    };
+
+    var ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify(schema);
+    document.head.appendChild(ld);
+  })();
+</script>
+
 </body>
+  
 </html>
