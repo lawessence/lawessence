@@ -1,5 +1,22 @@
 const ALL_LEGAL_NEWS = [
   {
+    "id": "union-law-ministry-notifies-appointment-of-eight-new-chief-justices-across-state-high-courts-2181",
+    "section": "news",
+    "isPremium": false,
+    "postedDate": "2026-09-05",
+    "year": "2026",
+    "category": "Appointments",
+    "date": "September 5, 2026",
+    "author": "Team Law Essence (Office)",
+    "title": "Union Law Ministry Notifies Appointment of Eight New Chief Justices Across State High Courts",
+    "summary": "Following Presidential approval of Supreme Court Collegium recommendations, the Central Government notified the appointment of eight High Court Chief Justices, including new heads for the Bombay, Calcutta, and Patna High Courts.",
+    "image": "images/union-law-ministry-notifies-appointment-of-eight-new-chief-justices-across-state-high-courts-2181.jpg",
+    "pdfUrl": null,
+    "content": [
+      "In one of the largest single-day judicial administrative reshuffles of the year, the Union Ministry of Law and Justice on September 5, 2026, issued formal warrants of appointment for eight new Chief Justices across various state High Courts. Acting on proposals finalized by the Supreme Court Collegium and approved by the President of India under Article 217 of the Constitution, the notifications installed new judicial heads for the High Courts of Bombay, Calcutta, Patna, Rajasthan, Madhya Pradesh, Chhattisgarh, Punjab & Haryana, and Jammu & Kashmir and Ladakh.\nLegal observers noted that filling these key leadership vacancies simultaneously was aimed at streamlining administrative governance, accelerating the clearance of long-pending case backlogs, and expediting recommendations for filling remaining High Court judge vacancies across major states."
+    ]
+  },
+  {
     "id": "bombay-high-court-quashes-policy-shielding-state-from-manual-scavenging-liability-as-brics-chief-justices-forum-opens-4637",
     "section": "news",
     "isPremium": false,
