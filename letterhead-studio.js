@@ -1,4 +1,4 @@
-/* Full-Width Exact A4 Letterhead Studio — True Proportions & Bottom Signatory Bar */
+/* Full-Width Exact A4 Letterhead Studio — Clean Metadata & Visible Page-Break Markers */
 (function initBlackLetterheadStudio() {
   var btnLh = document.getElementById("btnModeLetterhead"), btnStd = document.getElementById("btnModeStandardNotice");
   var secLh = document.getElementById("letterheadNoticeSection"), secStd = document.getElementById("standardNoticeSection");
@@ -16,7 +16,6 @@
   var lhDateEl = document.getElementById("lhDateVal");
   lhDateEl.value = formatIsoDate(new Date());
 
-  // Reorganize layout: Full-width vertical stack so the Black A4 Letterhead has full width and exact PDF proportions
   var studioGrid = document.querySelector("#letterheadNoticeSection .lh-studio-grid");
   var lhForm = document.getElementById("letterheadPdfForm");
   var previewStack = document.getElementById("lhPreviewStack");
@@ -27,7 +26,6 @@
     studioGrid.style.flexDirection = "column";
     studioGrid.style.gap = "18px";
 
-    // Top Metadata Row (4 fields side-by-side across full width)
     var formChildren = Array.from(lhForm.children);
     var rowMeta1 = formChildren[0];
     var rowMeta2 = formChildren[1];
@@ -41,17 +39,14 @@
     }
     lhForm.insertBefore(topMetaBar, lhForm.firstChild);
 
-    // Hide cramped left textarea & add-page button
     var pagesContainer = document.getElementById("lhPagesContainer");
     var addPageBtn = document.getElementById("addLhPageBtn");
     if (pagesContainer) pagesContainer.style.display = "none";
     if (addPageBtn && addPageBtn.parentElement) addPageBtn.parentElement.style.display = "none";
 
-    // Move full-width A4 Letterhead Editor directly between Top Metadata Bar and Bottom Signatory Bar
     previewCol.style.width = "100%";
     lhForm.insertBefore(previewCol, topMetaBar.nextSibling);
 
-    // Organize Signatory Name, Designation, Signature Pad & Submit Button into a clean 2-column Bottom Bar
     var remainingItems = Array.from(lhForm.children).filter(function(el) {
       return el !== topMetaBar && el !== previewCol && el !== pagesContainer && !(addPageBtn && el === addPageBtn.parentElement);
     });
@@ -116,7 +111,7 @@
       '<option value="28">Medium (28px)</option>' +
       '<option value="32">Large (32px)</option>' +
     '</select>' +
-    '<span style="font-size:0.75rem;color:#9ca3af;margin-left:6px;">Click directly inside the A4 letterhead below to type &amp; format</span>' +
+    '<span style="font-size:0.75rem;color:#9ca3af;margin-left:6px;">Click inside the black A4 sheet to type</span>' +
     '<span id="livePageCountPill" style="margin-left:auto;background:#ffffff;color:#000000;font-weight:800;font-size:0.76rem;padding:4px 12px;border-radius:20px;">1 Page</span>';
   previewStack.parentElement.insertBefore(toolbarDiv, previewStack);
 
@@ -327,7 +322,6 @@
     return { letterNo: letterNo, dispDate: dispDate, subj: subj, signName: signName, signRole: signRole };
   }
 
-  // Exact proportional A4 sheet (820px wide -> 0.661 scale of 1240x1754 PDF canvas)
   function buildInteractiveEditorSheet() {
     var meta = getMetaValues();
     var previewFontPx = Math.round(activeFontSize * 0.661);
@@ -350,18 +344,21 @@
             '</div>' +
             '<div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:0.86rem;padding:12px 0;border-bottom:1px solid #404040;line-height:1.6;">' +
               '<div style="font-weight:700;color:#fff;white-space:nowrap;">' +
-                '<div>LETTER NUMBER- <span id="visLetterNo">' + meta.letterNo + '</span></div>' +
+                '<div id="visLetterNo">' + meta.letterNo + '</div>' +
                 '<div>DATE- <span id="visDispDate">' + meta.dispDate + '</span></div>' +
               '</div>' +
-              '<div style="text-align:right;color:#e5e7eb;font-size:0.78rem;white-space:nowrap;">' +
-                '<div>E-MAIL: moderation.team.lawessence@gmail.com</div>' +
+              '<div style="text-align:right;color:#e5e7eb;font-size:0.8rem;white-space:nowrap;">' +
+                '<div>moderation.team.lawessence@gmail.com</div>' +
                 '<div>Contact: +91-9410779900</div>' +
               '</div>' +
             '</div>' +
             '<div id="visSubjectTitle" style="text-align:center;font-weight:700;text-decoration:underline;text-decoration-color:#ffffff;font-size:1.15rem;margin:24px 0 20px;text-transform:uppercase;color:#ffffff;letter-spacing:0.6px;line-height:1.4;">' + meta.subj + '</div>' +
           '</div>' +
 
-          '<div id="directA4EditableBody" contenteditable="true" spellcheck="true" style="min-height:460px;outline:none;font-family:Arial,sans-serif;font-size:' + previewFontPx + 'px;line-height:1.56;color:#ffffff;white-space:pre-wrap;word-break:break-word;cursor:text;padding:4px 2px;">' + masterHtml + '</div>' +
+          '<div style="position:relative;">' +
+            '<div id="pageBreakOverlayLayer" style="position:absolute;top:0;left:-14px;right:-14px;pointer-events:none;z-index:5;"></div>' +
+            '<div id="directA4EditableBody" contenteditable="true" spellcheck="true" style="position:relative;z-index:2;min-height:460px;outline:none;font-family:Arial,sans-serif;font-size:' + previewFontPx + 'px;line-height:1.56;color:#ffffff;white-space:pre-wrap;word-break:break-word;cursor:text;padding:4px 2px;">' + masterHtml + '</div>' +
+          '</div>' +
 
           '<div id="visSignFooter" style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-top:26px;font-size:0.96rem;line-height:1.45;">' +
             (activeSigDataUrl ? '<img id="visSigImg" src="' + activeSigDataUrl + '" style="height:54px;width:auto;max-width:170px;object-fit:contain;margin-bottom:6px;" />' : '') +
@@ -383,7 +380,7 @@
 
     liveEditorEl.addEventListener("input", function() {
       masterHtml = liveEditorEl.innerHTML;
-      updateLivePaginationBadge();
+      updateLivePaginationGuides();
     });
 
     liveEditorEl.addEventListener("keydown", function(e) {
@@ -391,16 +388,16 @@
         e.preventDefault();
         document.execCommand("bold", false, null);
         masterHtml = liveEditorEl.innerHTML;
-        updateLivePaginationBadge();
+        updateLivePaginationGuides();
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "u") {
         e.preventDefault();
         document.execCommand("underline", false, null);
         masterHtml = liveEditorEl.innerHTML;
-        updateLivePaginationBadge();
+        updateLivePaginationGuides();
       }
     });
 
-    updateLivePaginationBadge();
+    updateLivePaginationGuides();
   }
 
   function syncVisualHeaderAndFooter() {
@@ -416,21 +413,47 @@
         '<div style="color:#d1d5db;font-size:0.88rem;">' + meta.signRole + '</div>' +
         '<div style="color:#ffffff;font-size:0.82rem;font-weight:700;">Law Essence</div>';
     }
-    updateLivePaginationBadge();
+    updateLivePaginationGuides();
   }
 
-  function updateLivePaginationBadge() {
+  // Draws clear visual horizontal Page Break Dividers right where each A4 page ends
+  function updateLivePaginationGuides() {
     if (!liveEditorEl) return;
     var meta = getMetaValues();
     var richParas = extractFormattedParagraphs(liveEditorEl);
     var res = buildRichPaginatedPages(richParas, meta.subj);
     var total = res.pages.length;
+
     var pill = document.getElementById("livePageCountPill");
     if (pill) {
       pill.textContent = total + (total === 1 ? " Page" : " Pages (Auto-Split)");
       pill.style.background = total > 1 ? "#7a1c1c" : "#ffffff";
       pill.style.color = total > 1 ? "#ffffff" : "#000000";
     }
+
+    var overlay = document.getElementById("pageBreakOverlayLayer");
+    if (!overlay) return;
+    if (total <= 1) {
+      overlay.innerHTML = "";
+      return;
+    }
+
+    var previewFontPx = Math.round(activeFontSize * 0.661);
+    var previewLineH = previewFontPx * 1.56;
+    var cumLines = 0;
+    var markersHtml = "";
+
+    for (var p = 0; p < total - 1; p++) {
+      cumLines += res.pages[p].length;
+      var topPx = Math.round(cumLines * previewLineH);
+      markersHtml +=
+        '<div style="position:absolute;top:' + topPx + 'px;left:0;right:0;border-top:2px dashed #f87171;display:flex;justify-content:center;align-items:center;">' +
+          '<span style="background:#7a1c1c;color:#ffffff;font-size:0.68rem;font-weight:800;letter-spacing:0.8px;padding:2px 12px;border-radius:12px;margin-top:-11px;border:1px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.6);">' +
+            '&#9986; END OF PAGE ' + (p + 1) + ' &bull; PAGE ' + (p + 2) + ' STARTS BELOW' +
+          '</span>' +
+        '</div>';
+    }
+    overlay.innerHTML = markersHtml;
   }
 
   document.getElementById("wysiwygBoldBtn").addEventListener("mousedown", function(e) {
@@ -439,7 +462,7 @@
       liveEditorEl.focus();
       document.execCommand("bold", false, null);
       masterHtml = liveEditorEl.innerHTML;
-      updateLivePaginationBadge();
+      updateLivePaginationGuides();
     }
   });
 
@@ -449,7 +472,7 @@
       liveEditorEl.focus();
       document.execCommand("underline", false, null);
       masterHtml = liveEditorEl.innerHTML;
-      updateLivePaginationBadge();
+      updateLivePaginationGuides();
     }
   });
 
@@ -457,7 +480,7 @@
     activeFontSize = Number(this.value) || 25;
     if (liveEditorEl) {
       liveEditorEl.style.fontSize = Math.round(activeFontSize * 0.661) + "px";
-      updateLivePaginationBadge();
+      updateLivePaginationGuides();
     }
   });
 
@@ -533,16 +556,17 @@
       ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
 
+      // Clean Metadata Row: Reference Number only (Left) & Email Address only (Right)
       cursorY += 34;
       ctx.textAlign = "left";
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 21px Arial, sans-serif";
-      ctx.fillText("LETTER NUMBER- " + meta.letterNo, padX, cursorY);
+      ctx.fillText(meta.letterNo, padX, cursorY);
 
       ctx.textAlign = "right";
       ctx.fillStyle = "#e5e7eb";
-      ctx.font = "18px Arial, sans-serif";
-      ctx.fillText("E-MAIL: moderation.team.lawessence@gmail.com", w - padX, cursorY);
+      ctx.font = "19px Arial, sans-serif";
+      ctx.fillText("moderation.team.lawessence@gmail.com", w - padX, cursorY);
 
       cursorY += 32;
       ctx.textAlign = "left";
@@ -552,7 +576,7 @@
 
       ctx.textAlign = "right";
       ctx.fillStyle = "#e5e7eb";
-      ctx.font = "18px Arial, sans-serif";
+      ctx.font = "19px Arial, sans-serif";
       ctx.fillText("Contact: +91-9410779900", w - padX, cursorY);
 
       cursorY += 18;
@@ -581,7 +605,7 @@
     } else {
       ctx.fillStyle = "#d1d5db";
       ctx.font = "bold 19px Arial, sans-serif";
-      ctx.fillText("LAW ESSENCE  •  LETTER NUMBER- " + meta.letterNo, padX, cursorY);
+      ctx.fillText("LAW ESSENCE  •  " + meta.letterNo, padX, cursorY);
       ctx.textAlign = "right";
       ctx.fillText("Page " + meta.pageNum + " of " + meta.totalPages, w - padX, cursorY);
       ctx.textAlign = "left";
@@ -707,4 +731,3 @@
     }
   });
 })();
-
