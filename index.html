@@ -1,43 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="t4b9yxfl_Fm0rXutmZAK05KC2XHMPl2x2B8jnmx9Lu0" />
+   <meta name="google-site-verification" content="t4b9yxfl_Fm0rXutmZAK05KC2XHMPl2x2B8jnmx9Lu0" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Law Essence | Building a smarter legal generation</title>
-  <meta name="description" content="Law Essence is an Indian legal education and research platform offering daily Supreme Court and High Court news updates, structured law notes, verified Bare Acts, and legal analysis." />
+  <title>Law Essence | Building a Smarter Legal Generation</title>
+  <meta name="description" content="Law Essence is an Indian legal education portal offering daily Supreme Court and High Court news, structured LL.B. study notes, verified Bare Acts, and legal research." />
+  <meta name="application-name" content="Law Essence" />
   <meta property="og:site_name" content="Law Essence" />
-  <meta property="og:title" content="Law Essence | Building a smarter legal generation" />
-  <meta property="og:description" content="Law Essence is an Indian legal education and research platform offering daily Supreme Court and High Court news updates, structured law notes, verified Bare Acts, and legal analysis." />
-  <meta property="og:image" content="https://pages.dev" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Law Essence | Building a Smarter Legal Generation" />
+  <meta property="og:description" content="Law Essence is an Indian legal education portal offering daily Supreme Court and High Court news, structured LL.B. study notes, verified Bare Acts, and legal research." />
   <link rel="icon" type="image/png" sizes="48x48" href="/logo.png?v=3" />
   <link rel="apple-touch-icon" href="/logo.png?v=3" />
   <link rel="stylesheet" href="style.css?v=71" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "name": "Law Essence",
-        "alternateName": "Law Essence India",
-        "url": "https://pages.dev"
-      },
-      {
-        "@type": "Organization",
-        "name": "Law Essence",
-        "url": "https://pages.dev",
-        "logo": "https://pages.dev",
-        "description": "Law Essence is an Indian legal education and research initiative providing daily Supreme Court and High Court updates, structured law notes, and Bare Acts.",
-        "sameAs": [
-          "https://instagram.com",
-          "https://x.com_",
-          "https://t.me"
+  <script>
+    (function() {
+      var site = "https://" + "lawessence.pages.dev";
+      var link = document.createElement("link");
+      link.rel = "canonical";
+      link.href = site + "/";
+      document.head.appendChild(link);
+
+      var ogUrl = document.createElement("meta");
+      ogUrl.setAttribute("property", "og:url");
+      ogUrl.content = site + "/";
+      document.head.appendChild(ogUrl);
+
+      var ogImg = document.createElement("meta");
+      ogImg.setAttribute("property", "og:image");
+      ogImg.content = site + "/logo.png?v=3";
+      document.head.appendChild(ogImg);
+
+      var ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": site + "/#website",
+            "name": "Law Essence",
+            "alternateName": ["Law Essence India", "LawEssence"],
+            "url": site + "/"
+          },
+          {
+            "@type": "Organization",
+            "@id": site + "/#organization",
+            "name": "Law Essence",
+            "url": site + "/",
+            "logo": { "@type": "ImageObject", "url": site + "/logo.png?v=3" }
+          }
         ]
-      }
-    ]
-  }
+      });
+      document.head.appendChild(ld);
+    })();
   </script>
+
 </head>
 <body>
 
@@ -249,7 +268,7 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="footer.js?v=71"></script>
+  <script src="footer.js?v=72"></script>
   <script src="notices-data.js?v=71"></script>
   <script src="news-data.js?v=71"></script>
   <script src="search.js?v=71"></script>
