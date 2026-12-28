@@ -7,7 +7,7 @@
   var PAGE_META = {
     "index.html": {
       title: "Law Essence | Building a Smarter Legal Generation",
-      desc: "Law Essence is an Indian legal education and research platform offering daily Supreme Court and High Court news updates, structured law notes, verified Bare Acts, and legal analysis.",
+      desc: "Law Essence is an Indian legal education portal offering daily Supreme Court and High Court news, structured LL.B. study notes, verified Bare Acts, and legal research.",
       type: "WebSite",
       crumb: "Home"
     },
@@ -154,6 +154,7 @@
 
   document.title = cfg.title;
   setMeta("name", "description", cfg.desc);
+  setMeta("name", "application-name", "Law Essence");
   setMeta("name", "robots", cfg.noindex ? "noindex, nofollow" : "index, follow");
   setMeta("property", "og:site_name", "Law Essence");
   setMeta("property", "og:title", cfg.title);
@@ -167,25 +168,54 @@
   setMeta("name", "twitter:image", LOGO_URL);
   setCanonical(canonicalUrl);
 
-  if (!cfg.noindex && path !== "index.html") {
-    injectJsonLd({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": cfg.type || "WebPage",
-          "name": cfg.title,
-          "description": cfg.desc,
-          "url": canonicalUrl,
-          "isPartOf": { "@type": "WebSite", "name": "Law Essence", "url": SITE_ORIGIN + "/" }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_ORIGIN + "/" },
-            { "@type": "ListItem", "position": 2, "name": cfg.crumb, "item": canonicalUrl }
-          ]
-        }
-      ]
-    });
+  if (!cfg.noindex) {
+    if (path === "index.html") {
+      injectJsonLd({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": SITE_ORIGIN + "/#website",
+            "name": "Law Essence",
+            "alternateName": ["Law Essence India", "LawEssence"],
+            "url": SITE_ORIGIN + "/",
+            "publisher": { "@id": SITE_ORIGIN + "/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": SITE_ORIGIN + "/#organization",
+            "name": "Law Essence",
+            "url": SITE_ORIGIN + "/",
+            "logo": { "@type": "ImageObject", "url": LOGO_URL },
+            "description": cfg.desc,
+            "sameAs": [
+              "https://instagram.com",
+              "https://x.com_",
+              "https://t.me"
+            ]
+          }
+        ]
+      });
+    } else {
+      injectJsonLd({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": cfg.type || "WebPage",
+            "name": cfg.title,
+            "description": cfg.desc,
+            "url": canonicalUrl,
+            "isPartOf": { "@type": "WebSite", "name": "Law Essence", "url": SITE_ORIGIN + "/" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_ORIGIN + "/" },
+              { "@type": "ListItem", "position": 2, "name": cfg.crumb, "item": canonicalUrl }
+            ]
+          }
+        ]
+      });
+    }
   }
 })();
