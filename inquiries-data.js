@@ -7,6 +7,6 @@ const ALL_INQUIRIES = [
     "email": "kirandixit25@gmail.com",
     "concern": "Hellow world help plaj",
     "attachmentUrl": "inquiries/1798462979948-img-20261228-wa0026.jpg",
-    "unread": true
+    "unread": false
   }
 ];
