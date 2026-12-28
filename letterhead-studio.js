@@ -1,4 +1,4 @@
-/* Full-Width Exact A4 Letterhead Studio — Clean Metadata & Visible Page-Break Markers */
+/* Full-Width Exact A4 Letterhead Studio — Fixed Form Submission & Page-Break Markers */
 (function initBlackLetterheadStudio() {
   var btnLh = document.getElementById("btnModeLetterhead"), btnStd = document.getElementById("btnModeStandardNotice");
   var secLh = document.getElementById("letterheadNoticeSection"), secStd = document.getElementById("standardNoticeSection");
@@ -39,9 +39,13 @@
     }
     lhForm.insertBefore(topMetaBar, lhForm.firstChild);
 
+    // Clear hidden required textarea completely so HTML5 form validation never blocks submission
     var pagesContainer = document.getElementById("lhPagesContainer");
     var addPageBtn = document.getElementById("addLhPageBtn");
-    if (pagesContainer) pagesContainer.style.display = "none";
+    if (pagesContainer) {
+      pagesContainer.innerHTML = "";
+      pagesContainer.style.display = "none";
+    }
     if (addPageBtn && addPageBtn.parentElement) addPageBtn.parentElement.style.display = "none";
 
     previewCol.style.width = "100%";
@@ -416,7 +420,6 @@
     updateLivePaginationGuides();
   }
 
-  // Draws clear visual horizontal Page Break Dividers right where each A4 page ends
   function updateLivePaginationGuides() {
     if (!liveEditorEl) return;
     var meta = getMetaValues();
@@ -556,7 +559,6 @@
       ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(padX, cursorY); ctx.lineTo(w - padX, cursorY); ctx.stroke();
 
-      // Clean Metadata Row: Reference Number only (Left) & Email Address only (Right)
       cursorY += 34;
       ctx.textAlign = "left";
       ctx.fillStyle = "#ffffff";
@@ -668,14 +670,21 @@
     return c.toDataURL("image/jpeg", 0.92);
   }
 
-  document.getElementById("letterheadPdfForm").addEventListener("submit", async function(e) {
-    e.preventDefault();
+  async function handleGenerateAndPublish() {
     var btn = document.getElementById("publishLhPdfBtn"), status = document.getElementById("lhStatusBanner");
+    var meta = getMetaValues();
+    var plainText = (liveEditorEl ? liveEditorEl.textContent : "").trim();
+    if (!plainText || plainText === "Type your official notice directly here...") {
+      status.className = "status-banner status-error";
+      status.textContent = "Please type your notice content on the black A4 letterhead before publishing.";
+      status.style.display = "block";
+      return;
+    }
+
     btn.disabled = true; btn.textContent = "Building Black A4 PDF & Uploading...";
     status.style.display = "none";
 
     try {
-      var meta = getMetaValues();
       var badge = document.getElementById("lhBadgeVal").value.trim() || "Official Notice";
       var richParas = extractFormattedParagraphs(liveEditorEl);
       var result = buildRichPaginatedPages(richParas, meta.subj);
@@ -705,7 +714,7 @@
       await publishToSite(pdfPath, pdfBase64, "Publish Black A4 Letterhead Notice PDF: " + meta.subj);
       await new Promise(function(r) { setTimeout(r, 1200); });
 
-      var plainFirst = (liveEditorEl ? liveEditorEl.textContent : "").trim().slice(0, 180);
+      var plainFirst = plainText.slice(0, 180);
       noticesList.unshift({
         id: slug,
         badge: badge + " • PDF",
@@ -729,5 +738,11 @@
       btn.disabled = false;
       btn.textContent = "Generate Black A4 Letterhead PDF & Publish Live →";
     }
+  }
+
+  lhForm.setAttribute("novalidate", "novalidate");
+  lhForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    handleGenerateAndPublish();
   });
 })();
