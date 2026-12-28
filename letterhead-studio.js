@@ -1,4 +1,4 @@
-/* Full-Width Exact A4 Letterhead Studio — Fixed Form Submission & Page-Break Markers */
+/* Full-Width Exact A4 Letterhead Studio — True Separated A4 Page Sheets */
 (function initBlackLetterheadStudio() {
   var btnLh = document.getElementById("btnModeLetterhead"), btnStd = document.getElementById("btnModeStandardNotice");
   var secLh = document.getElementById("letterheadNoticeSection"), secStd = document.getElementById("standardNoticeSection");
@@ -39,7 +39,6 @@
     }
     lhForm.insertBefore(topMetaBar, lhForm.firstChild);
 
-    // Clear hidden required textarea completely so HTML5 form validation never blocks submission
     var pagesContainer = document.getElementById("lhPagesContainer");
     var addPageBtn = document.getElementById("addLhPageBtn");
     if (pagesContainer) {
@@ -99,7 +98,7 @@
   previewStack.style.maxHeight = "none";
   previewStack.style.overflow = "visible";
   previewStack.style.padding = "22px";
-  previewStack.style.background = "#e5e7eb";
+  previewStack.style.background = "#d1d5db";
   previewStack.style.alignItems = "center";
 
   var toolbarDiv = document.createElement("div");
@@ -115,12 +114,13 @@
       '<option value="28">Medium (28px)</option>' +
       '<option value="32">Large (32px)</option>' +
     '</select>' +
-    '<span style="font-size:0.75rem;color:#9ca3af;margin-left:6px;">Click inside the black A4 sheet to type</span>' +
+    '<span style="font-size:0.75rem;color:#9ca3af;margin-left:6px;">Each black sheet below is an exact A4 PDF page</span>' +
     '<span id="livePageCountPill" style="margin-left:auto;background:#ffffff;color:#000000;font-weight:800;font-size:0.76rem;padding:4px 12px;border-radius:20px;">1 Page</span>';
   previewStack.parentElement.insertBefore(toolbarDiv, previewStack);
 
   var activeFontSize = 25;
-  var masterHtml = "<div>Type your official notice directly here...</div>";
+  var masterEditorHost = document.createElement("div");
+  masterEditorHost.innerHTML = "<div>Type your official notice directly on Page 1 below...</div>";
 
   // Signature Pad
   var sigCanvas = document.getElementById("sigPadCanvas");
@@ -133,10 +133,10 @@
 
   function updateCachedSigImg(url) {
     activeSigDataUrl = url;
-    if (!url) { cachedSigImg = null; syncVisualHeaderAndFooter(); return; }
+    if (!url) { cachedSigImg = null; renderSeparatedA4Sheets(); return; }
     var im = new Image();
     im.crossOrigin = "anonymous";
-    im.onload = function() { cachedSigImg = im; syncVisualHeaderAndFooter(); };
+    im.onload = function() { cachedSigImg = im; renderSeparatedA4Sheets(); };
     im.src = url;
   }
 
@@ -314,8 +314,6 @@
     return { pages: pages, subjLines: subjLines };
   }
 
-  var liveEditorEl = null;
-
   function getMetaValues() {
     var letterNo = document.getElementById("lhLetterNo").value.trim() || "LE/2026/001";
     var dParts = (lhDateEl.value || formatIsoDate(new Date())).split("-");
@@ -326,172 +324,230 @@
     return { letterNo: letterNo, dispDate: dispDate, subj: subj, signName: signName, signRole: signRole };
   }
 
-  function buildInteractiveEditorSheet() {
-    var meta = getMetaValues();
-    var previewFontPx = Math.round(activeFontSize * 0.661);
-
-    previewStack.innerHTML =
-      '<div id="interactiveA4Sheet" style="width:100%;max-width:820px;min-height:1160px;background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:14.28% 16px;color:#ffffff;padding:36px 54px;border-radius:3px;box-shadow:0 12px 32px rgba(0,0,0,0.45);display:flex;flex-direction:column;justify-content:space-between;position:relative;">' +
-        '<div>' +
-          '<div style="border-top:3px solid #ffffff;padding-top:16px;">' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:2px solid #ffffff;">' +
-              '<div style="display:flex;align-items:center;gap:16px;">' +
-                '<img src="logo.png?v=3" alt="" style="width:74px;height:74px;border-radius:50%;border:2px solid #ffffff;background:#fff;flex-shrink:0;" />' +
-                '<div>' +
-                  '<div style="font-family:Georgia,serif;font-weight:700;font-size:2.2rem;letter-spacing:1.5px;color:#fff;line-height:1.05;white-space:nowrap;">LAW ESSENCE</div>' +
-                  '<div style="font-size:0.95rem;color:#d1d5db;letter-spacing:0.3px;margin-top:4px;">Building a smarter legal generation</div>' +
-                '</div>' +
-              '</div>' +
-              '<div style="background:#fff;padding:4px;border-radius:3px;line-height:0;flex-shrink:0;">' +
-                '<img src="' + qrDataUrl + '" alt="QR" style="width:64px;height:64px;" />' +
-              '</div>' +
-            '</div>' +
-            '<div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:0.86rem;padding:12px 0;border-bottom:1px solid #404040;line-height:1.6;">' +
-              '<div style="font-weight:700;color:#fff;white-space:nowrap;">' +
-                '<div id="visLetterNo">' + meta.letterNo + '</div>' +
-                '<div>DATE- <span id="visDispDate">' + meta.dispDate + '</span></div>' +
-              '</div>' +
-              '<div style="text-align:right;color:#e5e7eb;font-size:0.8rem;white-space:nowrap;">' +
-                '<div>moderation.team.lawessence@gmail.com</div>' +
-                '<div>Contact: +91-9410779900</div>' +
-              '</div>' +
-            '</div>' +
-            '<div id="visSubjectTitle" style="text-align:center;font-weight:700;text-decoration:underline;text-decoration-color:#ffffff;font-size:1.15rem;margin:24px 0 20px;text-transform:uppercase;color:#ffffff;letter-spacing:0.6px;line-height:1.4;">' + meta.subj + '</div>' +
-          '</div>' +
-
-          '<div style="position:relative;">' +
-            '<div id="pageBreakOverlayLayer" style="position:absolute;top:0;left:-14px;right:-14px;pointer-events:none;z-index:5;"></div>' +
-            '<div id="directA4EditableBody" contenteditable="true" spellcheck="true" style="position:relative;z-index:2;min-height:460px;outline:none;font-family:Arial,sans-serif;font-size:' + previewFontPx + 'px;line-height:1.56;color:#ffffff;white-space:pre-wrap;word-break:break-word;cursor:text;padding:4px 2px;">' + masterHtml + '</div>' +
-          '</div>' +
-
-          '<div id="visSignFooter" style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-top:26px;font-size:0.96rem;line-height:1.45;">' +
-            (activeSigDataUrl ? '<img id="visSigImg" src="' + activeSigDataUrl + '" style="height:54px;width:auto;max-width:170px;object-fit:contain;margin-bottom:6px;" />' : '') +
-            '<div id="visSignName" style="font-weight:700;color:#fff;">' + meta.signName + '</div>' +
-            '<div id="visSignRole" style="color:#d1d5db;font-size:0.88rem;">' + meta.signRole + '</div>' +
-            '<div style="color:#ffffff;font-size:0.82rem;font-weight:700;">Law Essence</div>' +
-          '</div>' +
-        '</div>' +
-        '<div style="border-bottom:3px solid #ffffff;margin-top:34px;"></div>' +
-      '</div>';
-
-    liveEditorEl = document.getElementById("directA4EditableBody");
-
-    liveEditorEl.addEventListener("focus", function() {
-      if (liveEditorEl.textContent.trim() === "Type your official notice directly here...") {
-        liveEditorEl.innerHTML = "";
-      }
-    });
-
-    liveEditorEl.addEventListener("input", function() {
-      masterHtml = liveEditorEl.innerHTML;
-      updateLivePaginationGuides();
-    });
-
-    liveEditorEl.addEventListener("keydown", function(e) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
-        e.preventDefault();
-        document.execCommand("bold", false, null);
-        masterHtml = liveEditorEl.innerHTML;
-        updateLivePaginationGuides();
-      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "u") {
-        e.preventDefault();
-        document.execCommand("underline", false, null);
-        masterHtml = liveEditorEl.innerHTML;
-        updateLivePaginationGuides();
-      }
-    });
-
-    updateLivePaginationGuides();
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  function syncVisualHeaderAndFooter() {
-    var meta = getMetaValues();
-    var lNo = document.getElementById("visLetterNo"); if (lNo) lNo.textContent = meta.letterNo;
-    var dEl = document.getElementById("visDispDate"); if (dEl) dEl.textContent = meta.dispDate;
-    var sEl = document.getElementById("visSubjectTitle"); if (sEl) sEl.textContent = meta.subj;
-    var fEl = document.getElementById("visSignFooter");
-    if (fEl) {
-      fEl.innerHTML =
-        (activeSigDataUrl ? '<img src="' + activeSigDataUrl + '" style="height:54px;width:auto;max-width:170px;object-fit:contain;margin-bottom:6px;" />' : '') +
-        '<div style="font-weight:700;color:#fff;">' + meta.signName + '</div>' +
-        '<div style="color:#d1d5db;font-size:0.88rem;">' + meta.signRole + '</div>' +
-        '<div style="color:#ffffff;font-size:0.82rem;font-weight:700;">Law Essence</div>';
+  function runsLineToHtml(lineRuns) {
+    if (!lineRuns || lineRuns.length === 0) return "<br/>";
+    return lineRuns.map(function(seg) {
+      var t = escapeHtml(seg.text);
+      if (seg.bold) t = "<b>" + t + "</b>";
+      if (seg.underline) t = "<u>" + t + "</u>";
+      return t;
+    }).join("");
+  }
+
+  // Save/Restore Caret Character Offset across Separated A4 Page Sheets
+  function getCaretCharacterOffset(pageEditors) {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return null;
+    var range = sel.getRangeAt(0);
+    var offset = 0;
+    for (var i = 0; i < pageEditors.length; i++) {
+      var ed = pageEditors[i];
+      if (ed.contains(range.startContainer)) {
+        var preRange = range.cloneRange();
+        preRange.selectNodeContents(ed);
+        preRange.setEnd(range.startContainer, range.startOffset);
+        offset += preRange.toString().length;
+        return offset;
+      } else {
+        offset += ed.textContent.length;
+      }
     }
-    updateLivePaginationGuides();
+    return null;
   }
 
-  function updateLivePaginationGuides() {
-    if (!liveEditorEl) return;
+  function setCaretCharacterOffset(pageEditors, targetOffset) {
+    if (targetOffset === null || targetOffset < 0) return;
+    var remaining = targetOffset;
+    for (var i = 0; i < pageEditors.length; i++) {
+      var ed = pageEditors[i];
+      var len = ed.textContent.length;
+      if (remaining <= len || i === pageEditors.length - 1) {
+        var walker = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT, null, false);
+        var node, acc = 0;
+        while ((node = walker.nextNode())) {
+          var nLen = node.nodeValue.length;
+          if (acc + nLen >= remaining) {
+            var sel = window.getSelection();
+            var r = document.createRange();
+            r.setStart(node, Math.min(nLen, Math.max(0, remaining - acc)));
+            r.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(r);
+            return;
+          }
+          acc += nLen;
+        }
+        ed.focus();
+        return;
+      }
+      remaining -= len;
+    }
+  }
+
+  function syncMasterFromEditors() {
+    var editors = Array.from(previewStack.querySelectorAll(".a4-page-editable"));
+    if (editors.length === 0) return;
+    var combined = document.createElement("div");
+    editors.forEach(function(ed) {
+      Array.from(ed.childNodes).forEach(function(ch) {
+        combined.appendChild(ch.cloneNode(true));
+      });
+    });
+    masterEditorHost.innerHTML = combined.innerHTML;
+  }
+
+  function renderSeparatedA4Sheets(preserveCaret) {
+    var existingEditors = Array.from(previewStack.querySelectorAll(".a4-page-editable"));
+    var savedOffset = preserveCaret ? getCaretCharacterOffset(existingEditors) : null;
+
     var meta = getMetaValues();
-    var richParas = extractFormattedParagraphs(liveEditorEl);
+    var richParas = extractFormattedParagraphs(masterEditorHost);
     var res = buildRichPaginatedPages(richParas, meta.subj);
-    var total = res.pages.length;
+    var pages = res.pages;
+    var totalPages = pages.length;
 
     var pill = document.getElementById("livePageCountPill");
     if (pill) {
-      pill.textContent = total + (total === 1 ? " Page" : " Pages (Auto-Split)");
-      pill.style.background = total > 1 ? "#7a1c1c" : "#ffffff";
-      pill.style.color = total > 1 ? "#ffffff" : "#000000";
+      pill.textContent = totalPages + (totalPages === 1 ? " Page" : " Pages");
+      pill.style.background = totalPages > 1 ? "#7a1c1c" : "#ffffff";
+      pill.style.color = totalPages > 1 ? "#ffffff" : "#000000";
     }
 
-    var overlay = document.getElementById("pageBreakOverlayLayer");
-    if (!overlay) return;
-    if (total <= 1) {
-      overlay.innerHTML = "";
-      return;
-    }
+    var scale = 0.661; // 820px width vs 1240px PDF width
+    var previewFontPx = (activeFontSize * scale).toFixed(2);
+    var previewLineH = (activeFontSize * 1.56 * scale).toFixed(2);
+    var sheetHeightPx = Math.round(1754 * scale); // Exact 1160px A4 height
 
-    var previewFontPx = Math.round(activeFontSize * 0.661);
-    var previewLineH = previewFontPx * 1.56;
-    var cumLines = 0;
-    var markersHtml = "";
+    previewStack.innerHTML = pages.map(function(pageLines, idx) {
+      var isFirst = idx === 0;
+      var isLast = idx === totalPages - 1;
+      var pageBodyHtml = pageLines.map(function(lr) { return "<div>" + runsLineToHtml(lr) + "</div>"; }).join("");
+      if (!pageBodyHtml) pageBodyHtml = "<div><br/></div>";
 
-    for (var p = 0; p < total - 1; p++) {
-      cumLines += res.pages[p].length;
-      var topPx = Math.round(cumLines * previewLineH);
-      markersHtml +=
-        '<div style="position:absolute;top:' + topPx + 'px;left:0;right:0;border-top:2px dashed #f87171;display:flex;justify-content:center;align-items:center;">' +
-          '<span style="background:#7a1c1c;color:#ffffff;font-size:0.68rem;font-weight:800;letter-spacing:0.8px;padding:2px 12px;border-radius:12px;margin-top:-11px;border:1px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.6);">' +
-            '&#9986; END OF PAGE ' + (p + 1) + ' &bull; PAGE ' + (p + 2) + ' STARTS BELOW' +
-          '</span>' +
-        '</div>';
+      var headerHtml = isFirst ? (
+        '<div style="border-top:3px solid #ffffff;padding-top:16px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:2px solid #ffffff;">' +
+            '<div style="display:flex;align-items:center;gap:16px;">' +
+              '<img src="logo.png?v=3" alt="" style="width:74px;height:74px;border-radius:50%;border:2px solid #ffffff;background:#fff;flex-shrink:0;" />' +
+              '<div>' +
+                '<div style="font-family:Georgia,serif;font-weight:700;font-size:2.2rem;letter-spacing:1.5px;color:#fff;line-height:1.05;white-space:nowrap;">LAW ESSENCE</div>' +
+                '<div style="font-size:0.95rem;color:#d1d5db;letter-spacing:0.3px;margin-top:4px;">Building a smarter legal generation</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="background:#fff;padding:4px;border-radius:3px;line-height:0;flex-shrink:0;">' +
+              '<img src="' + qrDataUrl + '" alt="QR" style="width:64px;height:64px;" />' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:0.86rem;padding:12px 0;border-bottom:1px solid #404040;line-height:1.6;">' +
+            '<div style="font-weight:700;color:#fff;white-space:nowrap;">' +
+              '<div>' + meta.letterNo + '</div>' +
+              '<div>DATE- ' + meta.dispDate + '</div>' +
+            '</div>' +
+            '<div style="text-align:right;color:#e5e7eb;font-size:0.8rem;white-space:nowrap;">' +
+              '<div>moderation.team.lawessence@gmail.com</div>' +
+              '<div>Contact: +91-9410779900</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="text-align:center;font-weight:700;text-decoration:underline;text-decoration-color:#ffffff;font-size:1.15rem;margin:22px 0 18px;text-transform:uppercase;color:#ffffff;letter-spacing:0.6px;line-height:1.38;">' + escapeHtml(meta.subj) + '</div>' +
+        '</div>'
+      ) : (
+        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;font-weight:700;color:#d1d5db;border-bottom:1.5px solid #ffffff;padding-bottom:8px;margin-bottom:20px;">' +
+          '<span>LAW ESSENCE &bull; ' + escapeHtml(meta.letterNo) + '</span>' +
+          '<span>Page ' + (idx + 1) + ' of ' + totalPages + '</span>' +
+        '</div>'
+      );
+
+      var signHtml = isLast ? (
+        '<div style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-top:22px;font-size:0.96rem;line-height:1.45;">' +
+          (activeSigDataUrl ? '<img src="' + activeSigDataUrl + '" style="height:54px;width:auto;max-width:170px;object-fit:contain;margin-bottom:6px;" />' : '') +
+          '<div style="font-weight:700;color:#fff;">' + escapeHtml(meta.signName) + '</div>' +
+          '<div style="color:#d1d5db;font-size:0.88rem;">' + escapeHtml(meta.signRole) + '</div>' +
+          '<div style="color:#ffffff;font-size:0.82rem;font-weight:700;">Law Essence</div>' +
+        '</div>'
+      ) : '';
+
+      return '<div style="width:100%;max-width:820px;margin-bottom:22px;">' +
+        '<div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;color:#111;margin-bottom:5px;letter-spacing:0.5px;">' +
+          '<span>PAGE ' + (idx + 1) + ' OF ' + totalPages + ' (EXACT A4 SHEET)</span>' +
+          '<span>' + (isLast ? 'END OF DOCUMENT' : 'CONTINUES ON PAGE ' + (idx + 2) + ' ↓') + '</span>' +
+        '</div>' +
+        '<div class="a4-real-sheet" style="width:100%;height:' + sheetHeightPx + 'px;background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:14.28% 16px;color:#ffffff;padding:34px 54px;border-radius:3px;box-shadow:0 12px 32px rgba(0,0,0,0.45);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">' +
+          '<div>' +
+            headerHtml +
+            '<div class="a4-page-editable" contenteditable="true" spellcheck="true" style="outline:none;font-family:Arial,sans-serif;font-size:' + previewFontPx + 'px;line-height:' + previewLineH + 'px;color:#ffffff;word-break:break-word;cursor:text;">' + pageBodyHtml + '</div>' +
+            signHtml +
+          '</div>' +
+          '<div style="border-bottom:3px solid #ffffff;"></div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    var newEditors = Array.from(previewStack.querySelectorAll(".a4-page-editable"));
+    newEditors.forEach(function(ed) {
+      ed.addEventListener("focus", function() {
+        if (masterEditorHost.textContent.trim() === "Type your official notice directly on Page 1 below...") {
+          masterEditorHost.innerHTML = "<div><br/></div>";
+          renderSeparatedA4Sheets(false);
+          var firstEd = previewStack.querySelector(".a4-page-editable");
+          if (firstEd) firstEd.focus();
+        }
+      });
+
+      ed.addEventListener("input", function() {
+        syncMasterFromEditors();
+        renderSeparatedA4Sheets(true);
+      });
+
+      ed.addEventListener("keydown", function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
+          e.preventDefault();
+          document.execCommand("bold", false, null);
+          syncMasterFromEditors();
+          renderSeparatedA4Sheets(true);
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "u") {
+          e.preventDefault();
+          document.execCommand("underline", false, null);
+          syncMasterFromEditors();
+          renderSeparatedA4Sheets(true);
+        }
+      });
+    });
+
+    if (preserveCaret && savedOffset !== null) {
+      setCaretCharacterOffset(newEditors, savedOffset);
     }
-    overlay.innerHTML = markersHtml;
   }
 
   document.getElementById("wysiwygBoldBtn").addEventListener("mousedown", function(e) {
     e.preventDefault();
-    if (liveEditorEl) {
-      liveEditorEl.focus();
-      document.execCommand("bold", false, null);
-      masterHtml = liveEditorEl.innerHTML;
-      updateLivePaginationGuides();
-    }
+    document.execCommand("bold", false, null);
+    syncMasterFromEditors();
+    renderSeparatedA4Sheets(true);
   });
 
   document.getElementById("wysiwygUnderBtn").addEventListener("mousedown", function(e) {
     e.preventDefault();
-    if (liveEditorEl) {
-      liveEditorEl.focus();
-      document.execCommand("underline", false, null);
-      masterHtml = liveEditorEl.innerHTML;
-      updateLivePaginationGuides();
-    }
+    document.execCommand("underline", false, null);
+    syncMasterFromEditors();
+    renderSeparatedA4Sheets(true);
   });
 
   document.getElementById("wysiwygFontSizeSel").addEventListener("change", function() {
     activeFontSize = Number(this.value) || 25;
-    if (liveEditorEl) {
-      liveEditorEl.style.fontSize = Math.round(activeFontSize * 0.661) + "px";
-      updateLivePaginationGuides();
-    }
+    renderSeparatedA4Sheets(false);
   });
 
   ["lhLetterNo", "lhDateVal", "lhBadgeVal", "lhSubjectVal", "lhSignName", "lhSignRole"].forEach(function(id) {
-    document.getElementById(id).addEventListener("input", syncVisualHeaderAndFooter);
+    document.getElementById(id).addEventListener("input", function() {
+      renderSeparatedA4Sheets(false);
+    });
   });
 
-  buildInteractiveEditorSheet();
+  renderSeparatedA4Sheets(false);
 
   function drawWatermarkedA4Canvas(pageLinesRuns, isFirst, isLast, meta, logoImg, sigImg) {
     var w = 1240, h = 1754;
@@ -673,8 +729,8 @@
   async function handleGenerateAndPublish() {
     var btn = document.getElementById("publishLhPdfBtn"), status = document.getElementById("lhStatusBanner");
     var meta = getMetaValues();
-    var plainText = (liveEditorEl ? liveEditorEl.textContent : "").trim();
-    if (!plainText || plainText === "Type your official notice directly here...") {
+    var plainText = masterEditorHost.textContent.trim();
+    if (!plainText || plainText === "Type your official notice directly on Page 1 below...") {
       status.className = "status-banner status-error";
       status.textContent = "Please type your notice content on the black A4 letterhead before publishing.";
       status.style.display = "block";
@@ -686,7 +742,7 @@
 
     try {
       var badge = document.getElementById("lhBadgeVal").value.trim() || "Official Notice";
-      var richParas = extractFormattedParagraphs(liveEditorEl);
+      var richParas = extractFormattedParagraphs(masterEditorHost);
       var result = buildRichPaginatedPages(richParas, meta.subj);
       var paginatedPages = result.pages;
 
