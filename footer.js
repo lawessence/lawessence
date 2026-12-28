@@ -188,4 +188,11 @@
   s.src = "seo.js?v=1";
   document.body.appendChild(s);
 })();
+(function loadMobileAndSeoFixes() {
+  ["seo.js?v=2", "mobile-fix.js?v=1"].forEach(function(src) {
+    var s = document.createElement("script");
+    s.src = src;
+    document.body.appendChild(s);
+  });
+})();
 
