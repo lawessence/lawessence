@@ -5,7 +5,7 @@
   iconLink.href = "logo.png?v=3";
   document.head.appendChild(iconLink);
 
-  // Compact mobile news cards (hide summary on phones so only photo + headline show) + clean search dropdown
+  // Override style.css mobile rules with !important + hide news summaries on phone
   var mobileStyle = document.createElement("style");
   mobileStyle.textContent =
     "@media (max-width: 900px) {" +
@@ -13,6 +13,8 @@
       ".update-body h3 { font-size: 0.98rem !important; line-height: 1.35 !important; margin-bottom: 0 !important; }" +
       ".update-body { padding: 12px 14px !important; }" +
       ".updates-grid { gap: 14px !important; }" +
+      ".nav-right.le-drawer-ready { display: flex !important; position: fixed !important; top: 0 !important; left: -320px !important; width: 280px !important; height: 100vh !important; background: #000000 !important; border-right: 3px solid #7a1c1c !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; padding: 14px 18px 32px !important; gap: 12px !important; z-index: 99999 !important; overflow-y: auto !important; transition: left 0.25s ease !important; box-sizing: border-box !important; visibility: visible !important; opacity: 1 !important; transform: none !important; }" +
+      ".nav-right.le-drawer-ready.le-drawer-open { left: 0px !important; }" +
       ".search-results-box { position: static !important; width: 100% !important; max-height: 260px !important; overflow-y: auto !important; margin-top: 6px !important; }" +
     "}";
   document.head.appendChild(mobileStyle);
@@ -52,7 +54,7 @@
 
     var backdrop = document.createElement("div");
     backdrop.className = "mobile-nav-backdrop";
-    backdrop.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:1050;";
+    backdrop.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:90000;";
     document.body.appendChild(backdrop);
 
     var isDrawerOpen = false;
@@ -67,11 +69,14 @@
       var searchInp = navRight.querySelector(".nav-search input");
 
       if (isMobile) {
-        // Move drawer directly onto document.body so navbar's sticky stacking context NEVER traps it under the gray backdrop
         if (navRight.parentNode === navbar) {
           navbar.insertBefore(navPlaceholder, navRight);
           document.body.appendChild(navRight);
         }
+        navRight.classList.add("le-drawer-ready");
+        if (isDrawerOpen) navRight.classList.add("le-drawer-open");
+        else navRight.classList.remove("le-drawer-open");
+
         navbar.style.cssText = "background:#000;color:#fff;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:3px solid #c41e3a;position:sticky;top:0;z-index:1000;width:100%;box-sizing:border-box;";
         toggleBtn.style.display = "inline-flex";
         searchShortcutBtn.style.display = "inline-flex";
@@ -79,7 +84,6 @@
         if (brandNav) {
           brandNav.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:1.18rem;letter-spacing:1.2px;color:#fff;white-space:nowrap;";
         }
-        navRight.style.cssText = "position:fixed;top:0;left:" + (isDrawerOpen ? "0px" : "-310px") + ";width:280px;height:100dvh;background:#000000;border-right:3px solid #7a1c1c;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px 18px 32px;gap:12px;z-index:2000;overflow-y:auto;transition:left 0.25s ease;box-sizing:border-box;";
         if (ul) ul.style.cssText = "list-style:none;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;margin:0;padding:0;";
         listItems.forEach(function(li) { li.style.width = "100%"; });
         links.forEach(function(a) {
@@ -90,6 +94,7 @@
         if (searchInp) searchInp.style.cssText = "width:100%;padding:11px 36px 11px 14px;border-radius:5px;border:1.5px solid #333;background:#141414;color:#fff;font-size:16px;box-sizing:border-box;";
       } else {
         isDrawerOpen = false;
+        navRight.classList.remove("le-drawer-ready", "le-drawer-open");
         if (navPlaceholder.parentNode === navbar && navRight.parentNode !== navbar) {
           navbar.insertBefore(navRight, navPlaceholder);
           navPlaceholder.remove();
@@ -112,20 +117,20 @@
 
     function openDrawer(focusSearch) {
       isDrawerOpen = true;
-      navRight.style.left = "0px";
+      navRight.classList.add("le-drawer-ready", "le-drawer-open");
       backdrop.style.display = "block";
       document.body.style.overflow = "hidden";
       if (focusSearch) {
         var searchInput = document.getElementById("siteSearchInput");
         if (searchInput) {
-          setTimeout(function() { searchInput.focus(); }, 250);
+          setTimeout(function() { searchInput.focus(); }, 260);
         }
       }
     }
 
     function closeDrawer() {
       isDrawerOpen = false;
-      navRight.style.left = "-310px";
+      navRight.classList.remove("le-drawer-open");
       backdrop.style.display = "none";
       document.body.style.overflow = "";
     }
@@ -138,7 +143,7 @@
     backdrop.addEventListener("click", closeDrawer);
   }
 
-  // Ensure live search works reliably on mobile & all pages
+  // Live search on mobile & all pages
   var sInput = document.getElementById("siteSearchInput");
   var sResults = document.getElementById("searchResultsBox");
   var sBtn = document.querySelector(".nav-search button");
@@ -272,6 +277,6 @@
 
 (function loadCentralSeo() {
   var s = document.createElement("script");
-  s.src = "seo.js?v=3";
+  s.src = "seo.js?v=4";
   document.body.appendChild(s);
 })();
