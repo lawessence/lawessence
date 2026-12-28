@@ -5,6 +5,18 @@
   iconLink.href = "logo.png?v=3";
   document.head.appendChild(iconLink);
 
+  // Compact mobile news cards (hide summary on phones so only photo + headline show) + clean search dropdown
+  var mobileStyle = document.createElement("style");
+  mobileStyle.textContent =
+    "@media (max-width: 900px) {" +
+      ".update-body p, .news-card p, .article-summary, .update-card p { display: none !important; }" +
+      ".update-body h3 { font-size: 0.98rem !important; line-height: 1.35 !important; margin-bottom: 0 !important; }" +
+      ".update-body { padding: 12px 14px !important; }" +
+      ".updates-grid { gap: 14px !important; }" +
+      ".search-results-box { position: static !important; width: 100% !important; max-height: 260px !important; overflow-y: auto !important; margin-top: 6px !important; }" +
+    "}";
+  document.head.appendChild(mobileStyle);
+
   var navbar = document.querySelector(".navbar");
   var navRight = document.querySelector(".nav-right");
   var brandNav = document.querySelector(".brand-nav");
@@ -40,10 +52,11 @@
 
     var backdrop = document.createElement("div");
     backdrop.className = "mobile-nav-backdrop";
-    backdrop.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:990;";
+    backdrop.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:1050;";
     document.body.appendChild(backdrop);
 
     var isDrawerOpen = false;
+    var navPlaceholder = document.createComment("nav-right-home");
 
     function applyResponsiveLayout() {
       var isMobile = window.innerWidth <= 900;
@@ -54,6 +67,11 @@
       var searchInp = navRight.querySelector(".nav-search input");
 
       if (isMobile) {
+        // Move drawer directly onto document.body so navbar's sticky stacking context NEVER traps it under the gray backdrop
+        if (navRight.parentNode === navbar) {
+          navbar.insertBefore(navPlaceholder, navRight);
+          document.body.appendChild(navRight);
+        }
         navbar.style.cssText = "background:#000;color:#fff;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:3px solid #c41e3a;position:sticky;top:0;z-index:1000;width:100%;box-sizing:border-box;";
         toggleBtn.style.display = "inline-flex";
         searchShortcutBtn.style.display = "inline-flex";
@@ -61,17 +79,21 @@
         if (brandNav) {
           brandNav.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:1.18rem;letter-spacing:1.2px;color:#fff;white-space:nowrap;";
         }
-        navRight.style.cssText = "position:fixed;top:0;left:" + (isDrawerOpen ? "0" : "-300px") + ";width:270px;height:100vh;background:#000;border-right:3px solid #7a1c1c;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px 18px 28px;gap:12px;z-index:1100;overflow-y:auto;transition:left 0.25s ease;";
+        navRight.style.cssText = "position:fixed;top:0;left:" + (isDrawerOpen ? "0px" : "-310px") + ";width:280px;height:100dvh;background:#000000;border-right:3px solid #7a1c1c;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px 18px 32px;gap:12px;z-index:2000;overflow-y:auto;transition:left 0.25s ease;box-sizing:border-box;";
         if (ul) ul.style.cssText = "list-style:none;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;margin:0;padding:0;";
         listItems.forEach(function(li) { li.style.width = "100%"; });
         links.forEach(function(a) {
           var isActive = a.classList.contains("active");
           a.style.cssText = "display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding:12px 16px;font-size:1rem;font-weight:600;border-radius:5px;border:1px solid " + (isActive ? "#7a1c1c" : "#262626") + ";background:" + (isActive ? "#7a1c1c" : "#141414") + ";color:#ffffff;box-sizing:border-box;";
         });
-        if (searchBox) searchBox.style.cssText = "position:relative;display:flex;width:100%;margin-top:8px;";
-        if (searchInp) searchInp.style.cssText = "width:100%;padding:11px 36px 11px 14px;border-radius:5px;border:1.5px solid #333;background:#141414;color:#fff;font-size:0.95rem;box-sizing:border-box;";
+        if (searchBox) searchBox.style.cssText = "position:relative;display:flex;flex-direction:column;width:100%;margin-top:8px;";
+        if (searchInp) searchInp.style.cssText = "width:100%;padding:11px 36px 11px 14px;border-radius:5px;border:1.5px solid #333;background:#141414;color:#fff;font-size:16px;box-sizing:border-box;";
       } else {
         isDrawerOpen = false;
+        if (navPlaceholder.parentNode === navbar && navRight.parentNode !== navbar) {
+          navbar.insertBefore(navRight, navPlaceholder);
+          navPlaceholder.remove();
+        }
         navbar.style.cssText = "";
         toggleBtn.style.display = "none";
         searchShortcutBtn.style.display = "none";
@@ -90,31 +112,95 @@
 
     function openDrawer(focusSearch) {
       isDrawerOpen = true;
-      navRight.style.left = "0";
+      navRight.style.left = "0px";
       backdrop.style.display = "block";
       document.body.style.overflow = "hidden";
       if (focusSearch) {
         var searchInput = document.getElementById("siteSearchInput");
         if (searchInput) {
-          setTimeout(function() { searchInput.focus(); }, 220);
+          setTimeout(function() { searchInput.focus(); }, 250);
         }
       }
     }
 
     function closeDrawer() {
       isDrawerOpen = false;
-      navRight.style.left = "-300px";
+      navRight.style.left = "-310px";
       backdrop.style.display = "none";
       document.body.style.overflow = "";
     }
 
     applyResponsiveLayout();
     window.addEventListener("resize", applyResponsiveLayout);
-    toggleBtn.addEventListener("click", function() { openDrawer(false); });
-    searchShortcutBtn.addEventListener("click", function() { openDrawer(true); });
+    toggleBtn.addEventListener("click", function(e) { e.stopPropagation(); openDrawer(false); });
+    searchShortcutBtn.addEventListener("click", function(e) { e.stopPropagation(); openDrawer(true); });
     closeBtn.addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
   }
+
+  // Ensure live search works reliably on mobile & all pages
+  var sInput = document.getElementById("siteSearchInput");
+  var sResults = document.getElementById("searchResultsBox");
+  var sBtn = document.querySelector(".nav-search button");
+  if (sInput && sResults) {
+    function handleLiveSearch() {
+      var q = sInput.value.trim().toLowerCase();
+      if (!q) {
+        sResults.innerHTML = "";
+        sResults.style.display = "none";
+        return;
+      }
+      var pool = [];
+      if (typeof ALL_LEGAL_NEWS !== "undefined") {
+        ALL_LEGAL_NEWS.forEach(function(item) {
+          pool.push({
+            title: item.title || "",
+            meta: (item.section || "news").toUpperCase() + " • " + (item.date || ""),
+            href: item.pdfUrl ? item.pdfUrl : ("article.html?id=" + encodeURIComponent(item.id)),
+            text: ((item.title || "") + " " + (item.category || "") + " " + (item.summary || "")).toLowerCase()
+          });
+        });
+      }
+      if (typeof OFFICIAL_NOTICES !== "undefined") {
+        OFFICIAL_NOTICES.forEach(function(n) {
+          pool.push({
+            title: n.title || "",
+            meta: "NOTICE • " + (n.date || ""),
+            href: n.pdfUrl || n.link || "updates.html",
+            text: ((n.title || "") + " " + (n.summary || "")).toLowerCase()
+          });
+        });
+      }
+      var matches = pool.filter(function(entry) { return entry.text.indexOf(q) !== -1; }).slice(0, 8);
+      sResults.style.display = "block";
+      if (matches.length === 0) {
+        sResults.innerHTML = '<div style="padding:10px 12px;color:#555;font-size:0.86rem;background:#fff;">No results found for "' + q.replace(/</g, "&lt;") + '"</div>';
+        return;
+      }
+      sResults.innerHTML = matches.map(function(m) {
+        return '<a href="' + m.href + '" style="display:block;padding:10px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#111;background:#fff;">' +
+          '<div style="font-size:0.72rem;font-weight:700;color:#7a1c1c;">' + m.meta + '</div>' +
+          '<div style="font-size:0.88rem;font-weight:700;line-height:1.3;">' + m.title + '</div>' +
+        '</a>';
+      }).join("");
+    }
+    sInput.addEventListener("input", handleLiveSearch);
+    sInput.addEventListener("keyup", handleLiveSearch);
+    sInput.addEventListener("search", handleLiveSearch);
+    if (sBtn) sBtn.addEventListener("click", function(e) { e.preventDefault(); handleLiveSearch(); });
+  }
+
+  // Auto alt-text & lazy loading for SEO
+  document.querySelectorAll("img").forEach(function(img) {
+    if (!img.getAttribute("alt")) {
+      var card = img.closest("article, .card, .update-card");
+      var h = card ? card.querySelector("h3, h2") : null;
+      img.setAttribute("alt", h ? (h.textContent.trim() + " — Law Essence") : "Law Essence Legal Portal");
+    }
+    if (!img.closest(".navbar, .hero")) {
+      img.setAttribute("loading", "lazy");
+    }
+  });
 
   var path = window.location.pathname.toLowerCase();
   if (path.indexOf("portal") !== -1) return;
@@ -183,16 +269,9 @@
       '<a href="' + xUrl + '" target="_blank" rel="noopener" title="X (@lawessence_)">' + xSvg + '</a>' +
     '</div>';
 })();
+
 (function loadCentralSeo() {
   var s = document.createElement("script");
-  s.src = "seo.js?v=1";
+  s.src = "seo.js?v=3";
   document.body.appendChild(s);
 })();
-(function loadMobileAndSeoFixes() {
-  ["seo.js?v=2", "mobile-fix.js?v=1"].forEach(function(src) {
-    var s = document.createElement("script");
-    s.src = src;
-    document.body.appendChild(s);
-  });
-})();
-
