@@ -1,5 +1,23 @@
 const ALL_LEGAL_NEWS = [
   {
+    "id": "bombay-high-court-quashes-policy-shielding-state-from-manual-scavenging-liability-as-brics-chief-justices-forum-opens-4637",
+    "section": "news",
+    "isPremium": false,
+    "postedDate": "2026-09-04",
+    "year": "2026",
+    "category": "High Court",
+    "date": "September 4, 2026",
+    "author": "Team Law Essence (Office)",
+    "title": "Bombay High Court Quashes Policy Shielding State From Manual Scavenging Liability as BRICS Chief Justices' Forum Opens",
+    "summary": "The Bombay High Court struck down a Maharashtra government policy attempting to absolve public authorities of direct liability for sewer deaths, while India inaugurated the three-day BRICS Chief Justices' Forum in New Delhi.",
+    "image": "images/bombay-high-court-quashes-policy-shielding-state-from-manual-scavenging-liability-as-brics-chief-justices-forum-opens-4637.jpg",
+    "pdfUrl": null,
+    "content": [
+      "Taking a strong stand against the persistence of hazardous manual cleaning, the Bombay High Court on September 4, 2026, struck down a Maharashtra government policy resolution that sought to shield state departments and municipal corporations from direct legal and financial accountability for manual scavenging fatalities. Observing that the continued deployment of sanitation workers into toxic sewers without protective gear violates the Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013, as well as the fundamental right to life and dignity under Article 21, the court held that state agencies cannot outsource their constitutional duty of care to private contractors.",
+      "On the institutional front, India formally inaugurated the three-day BRICS Chief Justices' Forum in New Delhi on the same day. Hosted ahead of the 18th BRICS Summit, the conclave brought together top judicial leaders from member countries to deliberate on cross-border commercial dispute resolution, judicial independence, and modernization of court systems."
+    ]
+  },
+  {
     "id": "rbi-power-to-supersede-multi-state-cooperative-bank-boards-extends-beyond-six-months-without-state-consultation-3722",
     "section": "news",
     "isPremium": false,
