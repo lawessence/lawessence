@@ -1,4 +1,4 @@
-/* Full-Width Exact A4 Letterhead Studio — True Separated A4 Page Sheets */
+/* Black A4 Letterhead Studio — Spacious Rich Editor + Live Pixel-Identical A4 PDF Pages */
 (function initBlackLetterheadStudio() {
   var btnLh = document.getElementById("btnModeLetterhead"), btnStd = document.getElementById("btnModeStandardNotice");
   var secLh = document.getElementById("letterheadNoticeSection"), secStd = document.getElementById("standardNoticeSection");
@@ -21,10 +21,26 @@
   var previewStack = document.getElementById("lhPreviewStack");
   var previewCol = previewStack.parentElement;
 
+  var cachedLogoImg = null;
+  var logoLoader = new Image();
+  logoLoader.crossOrigin = "anonymous";
+  logoLoader.onload = function() { cachedLogoImg = logoLoader; renderRealPdfPages(); };
+  logoLoader.src = "logo.png?v=3";
+
+  var cachedQrCanvas = document.createElement("canvas");
+  cachedQrCanvas.width = 240; cachedQrCanvas.height = 240;
+  if (typeof LE_QR !== "undefined") {
+    LE_QR.draw(cachedQrCanvas, "https://" + "lawessence.pages.dev");
+  }
+
+  var activeFontSize = 25;
+  var cachedSigImg = null;
+  var editorBox = null;
+
   if (studioGrid && lhForm && previewCol) {
     studioGrid.style.display = "flex";
     studioGrid.style.flexDirection = "column";
-    studioGrid.style.gap = "18px";
+    studioGrid.style.gap = "16px";
 
     var formChildren = Array.from(lhForm.children);
     var rowMeta1 = formChildren[0];
@@ -47,11 +63,41 @@
     }
     if (addPageBtn && addPageBtn.parentElement) addPageBtn.parentElement.style.display = "none";
 
-    previewCol.style.width = "100%";
-    lhForm.insertBefore(previewCol, topMetaBar.nextSibling);
+    // Side-by-side 50/50 split: Large Rich Text Editor on Left | Real Rendered A4 PDF Pages on Right
+    var splitWorkspace = document.createElement("div");
+    splitWorkspace.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;";
 
+    var leftEditorCard = document.createElement("div");
+    leftEditorCard.style.cssText = "background:#ffffff;border:1.5px solid #111111;border-radius:6px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.08);";
+    leftEditorCard.innerHTML =
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#111111;color:#fff;padding:10px 14px;">' +
+        '<span style="font-size:0.76rem;font-weight:700;letter-spacing:0.5px;color:#d1d5db;">FORMAT:</span>' +
+        '<button type="button" id="wysiwygBoldBtn" title="Bold (Ctrl+B)" style="background:#262626;color:#fff;border:1px solid #737373;padding:5px 14px;border-radius:4px;font-weight:800;font-size:0.9rem;cursor:pointer;">B</button>' +
+        '<button type="button" id="wysiwygUnderBtn" title="Underline (Ctrl+U)" style="background:#262626;color:#fff;border:1px solid #737373;padding:5px 14px;border-radius:4px;text-decoration:underline;font-weight:700;font-size:0.9rem;cursor:pointer;">U</button>' +
+        '<span style="font-size:0.76rem;color:#d1d5db;margin-left:6px;">Size:</span>' +
+        '<select id="wysiwygFontSizeSel" style="background:#262626;color:#fff;border:1px solid #737373;padding:5px 10px;border-radius:4px;font-size:0.84rem;font-weight:600;cursor:pointer;">' +
+          '<option value="22">Small (22px)</option>' +
+          '<option value="25" selected>Normal (25px)</option>' +
+          '<option value="28">Medium (28px)</option>' +
+          '<option value="32">Large (32px)</option>' +
+        '</select>' +
+      '</div>' +
+      '<div id="spaciousRichEditor" contenteditable="true" spellcheck="true" style="min-height:640px;max-height:760px;overflow-y:auto;padding:18px 20px;font-family:Arial,sans-serif;font-size:1rem;line-height:1.65;color:#111827;outline:none;white-space:pre-wrap;word-break:break-word;">Type or paste your notice text here, highlight any words, and click B or U...</div>';
+
+    previewCol.style.width = "100%";
+    previewStack.style.maxHeight = "760px";
+    previewStack.style.overflowY = "auto";
+    previewStack.style.padding = "14px";
+    previewStack.style.background = "#d1d5db";
+    previewStack.style.borderRadius = "6px";
+
+    splitWorkspace.appendChild(leftEditorCard);
+    splitWorkspace.appendChild(previewCol);
+    lhForm.insertBefore(splitWorkspace, topMetaBar.nextSibling);
+
+    // Bottom Bar for Signatory Name, Designation, Signature Pad & Publish Button
     var remainingItems = Array.from(lhForm.children).filter(function(el) {
-      return el !== topMetaBar && el !== previewCol && el !== pagesContainer && !(addPageBtn && el === addPageBtn.parentElement);
+      return el !== topMetaBar && el !== splitWorkspace && el !== pagesContainer && !(addPageBtn && el === addPageBtn.parentElement);
     });
     var bottomSignBar = document.createElement("div");
     bottomSignBar.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;background:#f8fafc;border:1.5px solid #cbd5e1;padding:16px;border-radius:6px;";
@@ -69,58 +115,9 @@
     bottomSignBar.appendChild(rightSignPad);
     var submitBtn = document.getElementById("publishLhPdfBtn");
     if (submitBtn) lhForm.insertBefore(bottomSignBar, submitBtn);
+
+    editorBox = document.getElementById("spaciousRichEditor");
   }
-
-  var cachedLogoImg = null;
-  var logoLoader = new Image();
-  logoLoader.crossOrigin = "anonymous";
-  logoLoader.onload = function() { cachedLogoImg = logoLoader; };
-  logoLoader.src = "logo.png?v=3";
-
-  var cachedQrCanvas = document.createElement("canvas");
-  cachedQrCanvas.width = 240; cachedQrCanvas.height = 240;
-  if (typeof LE_QR !== "undefined") {
-    LE_QR.draw(cachedQrCanvas, "https://" + "lawessence.pages.dev");
-  }
-  var qrDataUrl = cachedQrCanvas.toDataURL("image/png");
-
-  var wmCanvas = document.createElement("canvas");
-  wmCanvas.width = 178; wmCanvas.height = 20;
-  var wmCtx = wmCanvas.getContext("2d");
-  wmCtx.save();
-  wmCtx.scale(1.22, 1);
-  wmCtx.fillStyle = "#262626";
-  wmCtx.font = "bold 12px Arial, sans-serif";
-  wmCtx.fillText("LAW ESSENCE", 6, 15);
-  wmCtx.restore();
-  var wmTileUrl = wmCanvas.toDataURL("image/png");
-
-  previewStack.style.maxHeight = "none";
-  previewStack.style.overflow = "visible";
-  previewStack.style.padding = "22px";
-  previewStack.style.background = "#d1d5db";
-  previewStack.style.alignItems = "center";
-
-  var toolbarDiv = document.createElement("div");
-  toolbarDiv.style.cssText = "position:sticky;top:10px;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#111111;color:#fff;padding:10px 16px;border-radius:6px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,0.35);border:1.5px solid #ffffff;";
-  toolbarDiv.innerHTML =
-    '<span style="font-size:0.78rem;font-weight:700;letter-spacing:0.5px;color:#d1d5db;">TEXT FORMAT:</span>' +
-    '<button type="button" id="wysiwygBoldBtn" title="Bold (Ctrl+B)" style="background:#262626;color:#fff;border:1px solid #737373;padding:5px 14px;border-radius:4px;font-weight:800;font-size:0.9rem;cursor:pointer;">B</button>' +
-    '<button type="button" id="wysiwygUnderBtn" title="Underline (Ctrl+U)" style="background:#262626;color:#fff;border:1px solid #737373;padding:5px 14px;border-radius:4px;text-decoration:underline;font-weight:700;font-size:0.9rem;cursor:pointer;">U</button>' +
-    '<span style="font-size:0.78rem;color:#d1d5db;margin-left:8px;">Font Size:</span>' +
-    '<select id="wysiwygFontSizeSel" style="background:#262626;color:#fff;border:1px solid #737373;padding:5px 10px;border-radius:4px;font-size:0.84rem;font-weight:600;cursor:pointer;">' +
-      '<option value="22">Small (22px)</option>' +
-      '<option value="25" selected>Normal (25px)</option>' +
-      '<option value="28">Medium (28px)</option>' +
-      '<option value="32">Large (32px)</option>' +
-    '</select>' +
-    '<span style="font-size:0.75rem;color:#9ca3af;margin-left:6px;">Each black sheet below is an exact A4 PDF page</span>' +
-    '<span id="livePageCountPill" style="margin-left:auto;background:#ffffff;color:#000000;font-weight:800;font-size:0.76rem;padding:4px 12px;border-radius:20px;">1 Page</span>';
-  previewStack.parentElement.insertBefore(toolbarDiv, previewStack);
-
-  var activeFontSize = 25;
-  var masterEditorHost = document.createElement("div");
-  masterEditorHost.innerHTML = "<div>Type your official notice directly on Page 1 below...</div>";
 
   // Signature Pad
   var sigCanvas = document.getElementById("sigPadCanvas");
@@ -129,14 +126,13 @@
   sigCtx.lineWidth = 5;
   sigCtx.lineCap = "round";
   sigCtx.lineJoin = "round";
-  var drawing = false, hasDrawnSig = false, uploadedSigDataUrl = null, cachedSigImg = null, activeSigDataUrl = null;
+  var drawing = false, hasDrawnSig = false, uploadedSigDataUrl = null;
 
   function updateCachedSigImg(url) {
-    activeSigDataUrl = url;
-    if (!url) { cachedSigImg = null; renderSeparatedA4Sheets(); return; }
+    if (!url) { cachedSigImg = null; renderRealPdfPages(); return; }
     var im = new Image();
     im.crossOrigin = "anonymous";
-    im.onload = function() { cachedSigImg = im; renderSeparatedA4Sheets(); };
+    im.onload = function() { cachedSigImg = im; renderRealPdfPages(); };
     im.src = url;
   }
 
@@ -324,232 +320,8 @@
     return { letterNo: letterNo, dispDate: dispDate, subj: subj, signName: signName, signRole: signRole };
   }
 
-  function escapeHtml(s) {
-    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  function runsLineToHtml(lineRuns) {
-    if (!lineRuns || lineRuns.length === 0) return "<br/>";
-    return lineRuns.map(function(seg) {
-      var t = escapeHtml(seg.text);
-      if (seg.bold) t = "<b>" + t + "</b>";
-      if (seg.underline) t = "<u>" + t + "</u>";
-      return t;
-    }).join("");
-  }
-
-  // Save/Restore Caret Character Offset across Separated A4 Page Sheets
-  function getCaretCharacterOffset(pageEditors) {
-    var sel = window.getSelection();
-    if (!sel || sel.rangeCount === 0) return null;
-    var range = sel.getRangeAt(0);
-    var offset = 0;
-    for (var i = 0; i < pageEditors.length; i++) {
-      var ed = pageEditors[i];
-      if (ed.contains(range.startContainer)) {
-        var preRange = range.cloneRange();
-        preRange.selectNodeContents(ed);
-        preRange.setEnd(range.startContainer, range.startOffset);
-        offset += preRange.toString().length;
-        return offset;
-      } else {
-        offset += ed.textContent.length;
-      }
-    }
-    return null;
-  }
-
-  function setCaretCharacterOffset(pageEditors, targetOffset) {
-    if (targetOffset === null || targetOffset < 0) return;
-    var remaining = targetOffset;
-    for (var i = 0; i < pageEditors.length; i++) {
-      var ed = pageEditors[i];
-      var len = ed.textContent.length;
-      if (remaining <= len || i === pageEditors.length - 1) {
-        var walker = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT, null, false);
-        var node, acc = 0;
-        while ((node = walker.nextNode())) {
-          var nLen = node.nodeValue.length;
-          if (acc + nLen >= remaining) {
-            var sel = window.getSelection();
-            var r = document.createRange();
-            r.setStart(node, Math.min(nLen, Math.max(0, remaining - acc)));
-            r.collapse(true);
-            sel.removeAllRanges();
-            sel.addRange(r);
-            return;
-          }
-          acc += nLen;
-        }
-        ed.focus();
-        return;
-      }
-      remaining -= len;
-    }
-  }
-
-  function syncMasterFromEditors() {
-    var editors = Array.from(previewStack.querySelectorAll(".a4-page-editable"));
-    if (editors.length === 0) return;
-    var combined = document.createElement("div");
-    editors.forEach(function(ed) {
-      Array.from(ed.childNodes).forEach(function(ch) {
-        combined.appendChild(ch.cloneNode(true));
-      });
-    });
-    masterEditorHost.innerHTML = combined.innerHTML;
-  }
-
-  function renderSeparatedA4Sheets(preserveCaret) {
-    var existingEditors = Array.from(previewStack.querySelectorAll(".a4-page-editable"));
-    var savedOffset = preserveCaret ? getCaretCharacterOffset(existingEditors) : null;
-
-    var meta = getMetaValues();
-    var richParas = extractFormattedParagraphs(masterEditorHost);
-    var res = buildRichPaginatedPages(richParas, meta.subj);
-    var pages = res.pages;
-    var totalPages = pages.length;
-
-    var pill = document.getElementById("livePageCountPill");
-    if (pill) {
-      pill.textContent = totalPages + (totalPages === 1 ? " Page" : " Pages");
-      pill.style.background = totalPages > 1 ? "#7a1c1c" : "#ffffff";
-      pill.style.color = totalPages > 1 ? "#ffffff" : "#000000";
-    }
-
-    var scale = 0.661; // 820px width vs 1240px PDF width
-    var previewFontPx = (activeFontSize * scale).toFixed(2);
-    var previewLineH = (activeFontSize * 1.56 * scale).toFixed(2);
-    var sheetHeightPx = Math.round(1754 * scale); // Exact 1160px A4 height
-
-    previewStack.innerHTML = pages.map(function(pageLines, idx) {
-      var isFirst = idx === 0;
-      var isLast = idx === totalPages - 1;
-      var pageBodyHtml = pageLines.map(function(lr) { return "<div>" + runsLineToHtml(lr) + "</div>"; }).join("");
-      if (!pageBodyHtml) pageBodyHtml = "<div><br/></div>";
-
-      var headerHtml = isFirst ? (
-        '<div style="border-top:3px solid #ffffff;padding-top:16px;">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:2px solid #ffffff;">' +
-            '<div style="display:flex;align-items:center;gap:16px;">' +
-              '<img src="logo.png?v=3" alt="" style="width:74px;height:74px;border-radius:50%;border:2px solid #ffffff;background:#fff;flex-shrink:0;" />' +
-              '<div>' +
-                '<div style="font-family:Georgia,serif;font-weight:700;font-size:2.2rem;letter-spacing:1.5px;color:#fff;line-height:1.05;white-space:nowrap;">LAW ESSENCE</div>' +
-                '<div style="font-size:0.95rem;color:#d1d5db;letter-spacing:0.3px;margin-top:4px;">Building a smarter legal generation</div>' +
-              '</div>' +
-            '</div>' +
-            '<div style="background:#fff;padding:4px;border-radius:3px;line-height:0;flex-shrink:0;">' +
-              '<img src="' + qrDataUrl + '" alt="QR" style="width:64px;height:64px;" />' +
-            '</div>' +
-          '</div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:0.86rem;padding:12px 0;border-bottom:1px solid #404040;line-height:1.6;">' +
-            '<div style="font-weight:700;color:#fff;white-space:nowrap;">' +
-              '<div>' + meta.letterNo + '</div>' +
-              '<div>DATE- ' + meta.dispDate + '</div>' +
-            '</div>' +
-            '<div style="text-align:right;color:#e5e7eb;font-size:0.8rem;white-space:nowrap;">' +
-              '<div>moderation.team.lawessence@gmail.com</div>' +
-              '<div>Contact: +91-9410779900</div>' +
-            '</div>' +
-          '</div>' +
-          '<div style="text-align:center;font-weight:700;text-decoration:underline;text-decoration-color:#ffffff;font-size:1.15rem;margin:22px 0 18px;text-transform:uppercase;color:#ffffff;letter-spacing:0.6px;line-height:1.38;">' + escapeHtml(meta.subj) + '</div>' +
-        '</div>'
-      ) : (
-        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;font-weight:700;color:#d1d5db;border-bottom:1.5px solid #ffffff;padding-bottom:8px;margin-bottom:20px;">' +
-          '<span>LAW ESSENCE &bull; ' + escapeHtml(meta.letterNo) + '</span>' +
-          '<span>Page ' + (idx + 1) + ' of ' + totalPages + '</span>' +
-        '</div>'
-      );
-
-      var signHtml = isLast ? (
-        '<div style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-top:22px;font-size:0.96rem;line-height:1.45;">' +
-          (activeSigDataUrl ? '<img src="' + activeSigDataUrl + '" style="height:54px;width:auto;max-width:170px;object-fit:contain;margin-bottom:6px;" />' : '') +
-          '<div style="font-weight:700;color:#fff;">' + escapeHtml(meta.signName) + '</div>' +
-          '<div style="color:#d1d5db;font-size:0.88rem;">' + escapeHtml(meta.signRole) + '</div>' +
-          '<div style="color:#ffffff;font-size:0.82rem;font-weight:700;">Law Essence</div>' +
-        '</div>'
-      ) : '';
-
-      return '<div style="width:100%;max-width:820px;margin-bottom:22px;">' +
-        '<div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;color:#111;margin-bottom:5px;letter-spacing:0.5px;">' +
-          '<span>PAGE ' + (idx + 1) + ' OF ' + totalPages + ' (EXACT A4 SHEET)</span>' +
-          '<span>' + (isLast ? 'END OF DOCUMENT' : 'CONTINUES ON PAGE ' + (idx + 2) + ' ↓') + '</span>' +
-        '</div>' +
-        '<div class="a4-real-sheet" style="width:100%;height:' + sheetHeightPx + 'px;background-color:#000000;background-image:url(' + wmTileUrl + ');background-repeat:repeat;background-size:14.28% 16px;color:#ffffff;padding:34px 54px;border-radius:3px;box-shadow:0 12px 32px rgba(0,0,0,0.45);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">' +
-          '<div>' +
-            headerHtml +
-            '<div class="a4-page-editable" contenteditable="true" spellcheck="true" style="outline:none;font-family:Arial,sans-serif;font-size:' + previewFontPx + 'px;line-height:' + previewLineH + 'px;color:#ffffff;word-break:break-word;cursor:text;">' + pageBodyHtml + '</div>' +
-            signHtml +
-          '</div>' +
-          '<div style="border-bottom:3px solid #ffffff;"></div>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-
-    var newEditors = Array.from(previewStack.querySelectorAll(".a4-page-editable"));
-    newEditors.forEach(function(ed) {
-      ed.addEventListener("focus", function() {
-        if (masterEditorHost.textContent.trim() === "Type your official notice directly on Page 1 below...") {
-          masterEditorHost.innerHTML = "<div><br/></div>";
-          renderSeparatedA4Sheets(false);
-          var firstEd = previewStack.querySelector(".a4-page-editable");
-          if (firstEd) firstEd.focus();
-        }
-      });
-
-      ed.addEventListener("input", function() {
-        syncMasterFromEditors();
-        renderSeparatedA4Sheets(true);
-      });
-
-      ed.addEventListener("keydown", function(e) {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
-          e.preventDefault();
-          document.execCommand("bold", false, null);
-          syncMasterFromEditors();
-          renderSeparatedA4Sheets(true);
-        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "u") {
-          e.preventDefault();
-          document.execCommand("underline", false, null);
-          syncMasterFromEditors();
-          renderSeparatedA4Sheets(true);
-        }
-      });
-    });
-
-    if (preserveCaret && savedOffset !== null) {
-      setCaretCharacterOffset(newEditors, savedOffset);
-    }
-  }
-
-  document.getElementById("wysiwygBoldBtn").addEventListener("mousedown", function(e) {
-    e.preventDefault();
-    document.execCommand("bold", false, null);
-    syncMasterFromEditors();
-    renderSeparatedA4Sheets(true);
-  });
-
-  document.getElementById("wysiwygUnderBtn").addEventListener("mousedown", function(e) {
-    e.preventDefault();
-    document.execCommand("underline", false, null);
-    syncMasterFromEditors();
-    renderSeparatedA4Sheets(true);
-  });
-
-  document.getElementById("wysiwygFontSizeSel").addEventListener("change", function() {
-    activeFontSize = Number(this.value) || 25;
-    renderSeparatedA4Sheets(false);
-  });
-
-  ["lhLetterNo", "lhDateVal", "lhBadgeVal", "lhSubjectVal", "lhSignName", "lhSignRole"].forEach(function(id) {
-    document.getElementById(id).addEventListener("input", function() {
-      renderSeparatedA4Sheets(false);
-    });
-  });
-
-  renderSeparatedA4Sheets(false);
-
-  function drawWatermarkedA4Canvas(pageLinesRuns, isFirst, isLast, meta, logoImg, sigImg) {
+  // Exact A4 PDF Renderer (Used for both Live Preview & Final PDF Export)
+  function drawWatermarkedA4Canvas(pageLinesRuns, isFirst, isLast, meta, logoImg, sigImg, quality) {
     var w = 1240, h = 1754;
     var c = document.createElement("canvas");
     c.width = w; c.height = h;
@@ -723,16 +495,100 @@
     ctx.fillStyle = accentWhite;
     ctx.fillRect(padX, h - 54, maxTextW, 4);
 
-    return c.toDataURL("image/jpeg", 0.92);
+    return c.toDataURL("image/jpeg", quality || 0.85);
   }
+
+  function renderRealPdfPages() {
+    if (!editorBox) return;
+    var meta = getMetaValues();
+    var isPlaceholder = editorBox.textContent.trim() === "Type or paste your notice text here, highlight any words, and click B or U...";
+    var richParas = isPlaceholder ? [[]] : extractFormattedParagraphs(editorBox);
+    var res = buildRichPaginatedPages(richParas, meta.subj);
+    var pages = res.pages;
+
+    previewStack.innerHTML = pages.map(function(pageRuns, idx) {
+      var actualPdfPageImg = drawWatermarkedA4Canvas(
+        pageRuns,
+        idx === 0,
+        idx === pages.length - 1,
+        { letterNo: meta.letterNo, dispDate: meta.dispDate, subj: meta.subj, subjLines: res.subjLines, signName: meta.signName, signRole: meta.signRole, pageNum: idx + 1, totalPages: pages.length },
+        cachedLogoImg,
+        cachedSigImg,
+        0.80
+      );
+      return '<div style="margin-bottom:14px;">' +
+        '<div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;color:#111;margin-bottom:4px;">' +
+          '<span>ACTUAL PDF PAGE ' + (idx + 1) + ' OF ' + pages.length + '</span>' +
+          '<span>' + (idx === pages.length - 1 ? 'FINAL PAGE' : 'CONTINUES ON PAGE ' + (idx + 2) + ' ↓') + '</span>' +
+        '</div>' +
+        '<img src="' + actualPdfPageImg + '" alt="PDF Page ' + (idx + 1) + '" style="width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.35);" />' +
+      '</div>';
+    }).join("");
+  }
+
+  var renderTimer = null;
+  function scheduleRealPdfRender() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(renderRealPdfPages, 120);
+  }
+
+  if (editorBox) {
+    editorBox.addEventListener("focus", function() {
+      if (editorBox.textContent.trim() === "Type or paste your notice text here, highlight any words, and click B or U...") {
+        editorBox.innerHTML = "";
+        scheduleRealPdfRender();
+      }
+    });
+    editorBox.addEventListener("input", scheduleRealPdfRender);
+    editorBox.addEventListener("keydown", function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
+        e.preventDefault();
+        document.execCommand("bold", false, null);
+        scheduleRealPdfRender();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "u") {
+        e.preventDefault();
+        document.execCommand("underline", false, null);
+        scheduleRealPdfRender();
+      }
+    });
+  }
+
+  document.getElementById("wysiwygBoldBtn").addEventListener("mousedown", function(e) {
+    e.preventDefault();
+    if (editorBox) {
+      editorBox.focus();
+      document.execCommand("bold", false, null);
+      scheduleRealPdfRender();
+    }
+  });
+
+  document.getElementById("wysiwygUnderBtn").addEventListener("mousedown", function(e) {
+    e.preventDefault();
+    if (editorBox) {
+      editorBox.focus();
+      document.execCommand("underline", false, null);
+      scheduleRealPdfRender();
+    }
+  });
+
+  document.getElementById("wysiwygFontSizeSel").addEventListener("change", function() {
+    activeFontSize = Number(this.value) || 25;
+    scheduleRealPdfRender();
+  });
+
+  ["lhLetterNo", "lhDateVal", "lhBadgeVal", "lhSubjectVal", "lhSignName", "lhSignRole"].forEach(function(id) {
+    document.getElementById(id).addEventListener("input", scheduleRealPdfRender);
+  });
+
+  renderRealPdfPages();
 
   async function handleGenerateAndPublish() {
     var btn = document.getElementById("publishLhPdfBtn"), status = document.getElementById("lhStatusBanner");
     var meta = getMetaValues();
-    var plainText = masterEditorHost.textContent.trim();
-    if (!plainText || plainText === "Type your official notice directly on Page 1 below...") {
+    var plainText = (editorBox ? editorBox.textContent : "").trim();
+    if (!plainText || plainText === "Type or paste your notice text here, highlight any words, and click B or U...") {
       status.className = "status-banner status-error";
-      status.textContent = "Please type your notice content on the black A4 letterhead before publishing.";
+      status.textContent = "Please type your notice content before publishing.";
       status.style.display = "block";
       return;
     }
@@ -742,7 +598,7 @@
 
     try {
       var badge = document.getElementById("lhBadgeVal").value.trim() || "Official Notice";
-      var richParas = extractFormattedParagraphs(masterEditorHost);
+      var richParas = extractFormattedParagraphs(editorBox);
       var result = buildRichPaginatedPages(richParas, meta.subj);
       var paginatedPages = result.pages;
 
@@ -759,7 +615,8 @@
           idx === paginatedPages.length - 1,
           { letterNo: meta.letterNo, dispDate: meta.dispDate, subj: meta.subj, subjLines: result.subjLines, signName: meta.signName, signRole: meta.signRole, pageNum: idx + 1, totalPages: paginatedPages.length },
           logoImg,
-          cachedSigImg
+          cachedSigImg,
+          0.92
         );
       });
 
